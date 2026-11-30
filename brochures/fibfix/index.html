@@ -450,36 +450,74 @@ svg.opsvg text{font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
   <div class="wrap">
     <div class="workhead">
       <div><div class="eyebrow rise">Watch it work</div><h2 class="rise d1">Rigid at both ends. <span class="gold">Flexible in the middle.</span></h2></div>
-      <div class="stagebtns rise d2" role="group" aria-label="Animation stage"><button class="sb on" data-s="0"><small>Step 1</small>Insert</button><button class="sb" data-s="1"><small>Proximal</small>Dual Helix</button><button class="sb" data-s="2"><small>Distal</small>Lock</button><button class="sb" data-s="3"><small>Middle</small>FlexZone</button><button class="sb" data-s="4"><small>Together</small>Construct</button></div>
+      <div class="stagebtns rise d2" role="group" aria-label="Animation stage"><button class="sb on" data-s="0"><small>Step 1</small>Insert</button><button class="sb" data-s="1"><small>Proximal</small>Dual Helix</button><button class="sb" data-s="2"><small>Distal</small>Lock + BOLO</button><button class="sb" data-s="3"><small>Middle</small>FlexZone</button><button class="sb" data-s="4"><small>Together</small>Construct</button></div>
     </div>
     <div class="rise d2">
       <div class="sim" id="sim"><svg viewBox="0 0 1000 400">
 <defs><linearGradient id="tn" gradientUnits="userSpaceOnUse" x1="0" y1="174" x2="0" y2="198"><stop offset="0" stop-color="#8ff0e2"/><stop offset="1" stop-color="#2b8f84"/></linearGradient>
-<filter id="gl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<filter id="gl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+<g id="anat">
 <rect x="40" y="290" width="860" height="84" rx="16" fill="#b9ad92" opacity=".25"/>
 <text x="70" y="342" fill="#f1ead8" opacity=".45" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" letter-spacing="6">TIBIA</text>
-<path id="bone" d="" stroke="#e4dac2" stroke-width="58" stroke-linecap="round" fill="none"/>
-<ellipse cx="905" cy="186" rx="48" ry="38" fill="#e4dac2"/>
-<path id="bhi" d="" stroke="#f6f0e2" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7" transform="translate(0 -18)"/>
-<path id="canal" d="" stroke="#5e5443" stroke-width="30" stroke-linecap="round" fill="none" opacity=".55"/>
+<path id="boneP" d="" stroke="#e4dac2" stroke-width="58" stroke-linecap="round" fill="none"/>
+<path id="bhiP" d="" stroke="#f6f0e2" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+<path id="canalP" d="" stroke="#5e5443" stroke-width="30" stroke-linecap="round" fill="none" opacity=".55"/>
+<g id="dist">
+<path id="boneD" d="" stroke="#dcd1b6" stroke-width="58" stroke-linecap="round" fill="none"/>
+<ellipse cx="905" cy="186" rx="48" ry="38" fill="#dcd1b6"/>
+<path id="bhiD" d="" stroke="#f6f0e2" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+<path id="canalD" d="" stroke="#5e5443" stroke-width="30" stroke-linecap="round" fill="none" opacity=".55"/>
 <path id="fx" d="" stroke="#c0392b" stroke-width="3" fill="none"/>
+<circle id="mkD" cx="690" cy="168" r="6" fill="#c0392b"/>
+</g>
+<circle id="mkP" cx="636" cy="168" r="6" fill="#c0392b"/>
+<line id="mkL" x1="636" y1="168" x2="690" y2="168" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
 <path id="fglow" d="" stroke="#7fe0d2" stroke-width="34" fill="none" filter="url(#gl)" opacity="0"/>
 <path id="nail" d="" stroke="url(#tn)" stroke-width="13" stroke-linecap="round" fill="none"/>
 <g id="slots" stroke="#0d3b36" stroke-width="2.5"></g>
-<path id="hxb" d="" stroke="#d5b863" stroke-width="3" fill="none" opacity=".45"/>
-<path id="hxf" d="" stroke="#f3de9c" stroke-width="4" fill="none"/>
+<path id="thB" d="" stroke="#9c8236" stroke-width="2" fill="none" opacity=".6"/>
+<path id="thF" d="" fill="#e2c776" stroke="#f3de9c" stroke-width="1"/>
+<path id="thS" d="" stroke="#f3de9c" stroke-width="2.5" fill="none"/>
+<g id="bites" fill="#ffe9a8" filter="url(#gl2)"></g>
 <g id="ds" stroke="#d5b863" stroke-width="8" stroke-linecap="round">
 <line x1="730" y1="138" x2="730" y2="218" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
 <line x1="778" y1="138" x2="778" y2="218" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
 <line x1="826" y1="138" x2="826" y2="218" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
 <line x1="874" y1="140" x2="874" y2="224" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
+<g id="bolo" opacity="0">
+<line id="bs1" x1="672" y1="150" x2="672" y2="379" stroke="#f1ead8" stroke-width="2.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<line id="bs2" x1="682" y1="150" x2="682" y2="379" stroke="#f1ead8" stroke-width="2.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<rect id="bb1" x="659" y="142" width="36" height="9" rx="4.5" fill="#d5b863"/>
+<rect id="bb2" x="659" y="377" width="36" height="9" rx="4.5" fill="#d5b863" opacity="0"/>
+</g>
 <g id="ar" opacity="0" stroke="#7fe0d2" stroke-width="4" fill="none"><path d="M440 236 l0 -22 m-8 8 l8 -8 8 8"/><path d="M540 236 l0 -22 m-8 8 l8 -8 8 8"/></g>
 <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" letter-spacing="3" text-anchor="middle">
+<g id="lenL" opacity="0"><path d="M604 122 H714 M604 122 l10 -7 M604 122 l10 7 M714 122 l-10 -7 M714 122 l-10 7" stroke="#7fe0d2" stroke-width="3" fill="none"/><text x="659" y="104" fill="#7fe0d2">LENGTH RESTORED</text></g>
+<g id="rotL" opacity="0"><path d="M760 252 a26 16 0 1 0 -30 -12 m0 0 l-2 -12 m2 12 l11 -4" stroke="#7fe0d2" stroke-width="3" fill="none"/><text x="800" y="290" fill="#7fe0d2" text-anchor="start" font-size="20">ROTATION HELD</text></g>
+<text id="boloT" x="702" y="398" fill="#d5b863" font-size="17" text-anchor="start" opacity="0">BOLO BUTTON &middot; SYNDESMOSIS</text>
 <g id="b1" opacity="0"><path d="M120 124 v-12 H345 v12" stroke="#d5b863" stroke-width="3" fill="none"/><text x="232" y="98" fill="#d5b863">RIGID &middot; DUAL HELIX</text></g>
 <g id="b2" opacity="0"><path d="M362 124 v-12 H618 v12" stroke="#7fe0d2" stroke-width="3" fill="none"/><text x="490" y="98" fill="#7fe0d2">FLEXZONE</text></g>
 <g id="b3" opacity="0"><path d="M700 124 v-12 H945 v12" stroke="#d5b863" stroke-width="3" fill="none"/><text x="822" y="98" fill="#d5b863">RIGID &middot; LOCKED</text></g>
 <text id="tip" x="955" y="262" fill="#d5b863" font-size="20" opacity="0" text-anchor="end">TIP ENTRY &rarr;</text>
 <text x="80" y="262" fill="#f1ead8" opacity=".6" font-size="20" text-anchor="start" letter-spacing="5">FIBULA &middot; PROXIMAL</text></g>
+</g>
+<g id="xn" opacity="0">
+<path id="xglow" d="" stroke="#7fe0d2" stroke-width="40" fill="none" filter="url(#gl)" opacity=".5"/>
+<g id="xscr" stroke="#d5b863" stroke-width="9" stroke-linecap="round"><line x1="730" y1="152" x2="730" y2="220"/><line x1="778" y1="152" x2="778" y2="220"/><line x1="826" y1="152" x2="826" y2="220"/><line x1="874" y1="152" x2="874" y2="220"/></g>
+<path id="xnail" d="" stroke="url(#tn)" stroke-width="13" stroke-linecap="round" fill="none"/>
+<g id="xslots" stroke="#0d3b36" stroke-width="2.5"></g>
+<path id="xthB" d="" stroke="#9c8236" stroke-width="2" fill="none" opacity=".6"/>
+<path id="xthF" d="" fill="#e2c776" stroke="#f3de9c" stroke-width="1"/>
+<path id="xthS" d="" stroke="#f3de9c" stroke-width="2.5" fill="none"/>
+<g id="xhd" fill="#d5b863"><rect x="721" y="142" width="18" height="10" rx="3"/><rect x="769" y="142" width="18" height="10" rx="3"/><rect x="817" y="142" width="18" height="10" rx="3"/><rect x="865" y="142" width="18" height="10" rx="3"/></g>
+</g>
+<g id="xl" opacity="0" transform="translate(0 -60)" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" text-anchor="middle">
+<path d="M520 300 v10 H637 v-10" stroke="#d5b863" stroke-width="3" fill="none"/><text x="578" y="336" fill="#d5b863" font-size="26" letter-spacing="3">RIGID</text><text x="578" y="358" fill="#f1ead8" font-size="15" letter-spacing="2" opacity=".8">THREADS</text>
+<path d="M647 300 v10 H779 v-10" stroke="#7fe0d2" stroke-width="3" fill="none"/><text x="713" y="336" fill="#7fe0d2" font-size="26" letter-spacing="3">FLEXIBLE</text><text x="713" y="358" fill="#f1ead8" font-size="15" letter-spacing="2" opacity=".8">FLEXZONE</text>
+<path d="M822 300 v10 H950 v-10" stroke="#d5b863" stroke-width="3" fill="none"/><text x="886" y="336" fill="#d5b863" font-size="26" letter-spacing="3">RIGID</text><text x="886" y="358" fill="#f1ead8" font-size="15" letter-spacing="2" opacity=".8">LOCKED</text>
+<text x="735" y="160" fill="#f1ead8" font-size="20" letter-spacing="6" opacity=".7">THE FIBFIX NAIL</text>
+</g>
 </svg><div class="prog"><i id="progBar"></i></div></div>
       <div class="hud">
         <div><div class="k">What is happening</div><div class="cap" id="cap">The nail enters through the distal tip of the fibula.</div></div>
@@ -590,38 +628,74 @@ svg.opsvg text{font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
 <script>
 
 window.SIM=(function(){
- var T=[0,3,6.5,9.5,13,17.5],$=function(i){return document.getElementById(i)};
- var bone=$('bone'),bhi=$('bhi'),canal=$('canal'),fx=$('fx'),fglow=$('fglow'),nail=$('nail'),slots=$('slots'),hxf=$('hxf'),hxb=$('hxb'),ds=$('ds').children,ar=$('ar'),b1=$('b1'),b2=$('b2'),b3=$('b3'),tip=$('tip');
- var Y=186,TIPX=935,LEN=815,FA=362,FB=618;
- for(var x=376;x<FB-8;x+=18){var l=document.createElementNS('http://www.w3.org/2000/svg','line');slots.appendChild(l)}
- var vals=['Tip entry','Rigid','Rigid','Flexible','Load sharing'];
+ var T=[0,4,7.5,11,14.5,23],$=function(i){return document.getElementById(i)};
+ var E={},ids='anat dist boneP bhiP canalP boneD bhiD canalD fx mkD mkP mkL fglow nail slots thB thF thS bites ar lenL rotL boloT b1 b2 b3 tip bolo bs1 bs2 bb1 bb2 xn xglow xnail xslots xthB xthF xthS xl'.split(' ');
+ ids.forEach(function(i){E[i]=$(i)});var ds=$('ds').children;
+ var Y=186,TIPX=935,LEN=815,FA=362,FB=618,FR=662,P=40,CORE=6.5,CREST=17,TH=222,IN0=.3,IN1=3.6;
+ function mk(g,n,tag){for(var i=0;i<n;i++)g.appendChild(document.createElementNS('http://www.w3.org/2000/svg',tag||'line'))}
+ mk(E.slots,14);mk(E.xslots,14);mk(E.bites,18,'circle');
+ var vals=['Length + rotation','Rigid','Rigid + BOLO','Flexible','Rigid · flex · rigid'];
  function st(t){var s=0;for(var k=0;k<T.length-1;k++)if(t>=T[k])s=k;return Math.min(s,4)}
  function dy(x,b){return (x>FA&&x<FB)?b*Math.sin(Math.PI*(x-FA)/(FB-FA)):0}
  function line(x0,x1,b,o){var d='';for(var x=x0;x<=x1;x+=6)d+=(d?'L':'M')+x.toFixed(1)+' '+(Y+(o||0)+dy(x,b)).toFixed(1)+' ';d+='L'+x1+' '+(Y+(o||0)+dy(x1,b)).toFixed(1);return d}
- return {T:T,rest:16,
-  caps:['The nail enters through the distal tip of the fibula and tracks the full length of the canal. No lateral plate.',
-        'Proximal: the Dual Helix thread self-taps and grips the canal for rigid proximal fixation.',
-        'Distal: low-profile screws thread directly into the nail for rigid distal fixation.',
+ function f(n){return n.toFixed(1)}
+ /* the nail: core, slots, cancellous dual-helix threads wider than the core. phase moves only while the nail advances */
+ function drawNail(core,slots,thF,thB,thS,lead,b,phase,tipx){
+  core.setAttribute('d',tipx-lead>2?line(lead,tipx,b):'');
+  var sl=slots.children;for(var i=0;i<sl.length;i++){var sx=376+i*18,on=tipx-lead>2&&sx>lead;sl[i].setAttribute('x1',sx);sl[i].setAttribute('x2',sx);sl[i].setAttribute('y1',Y-6+dy(sx,b));sl[i].setAttribute('y2',Y+6+dy(sx,b));sl[i].style.opacity=on?.7:0}
+  var x0=lead+2,x1=Math.min(lead+TH,tipx-4),F='',B='',S='',tips=[];
+  if(x1>x0+8){var off=((phase%P)+P)%P;
+   for(var c=x0-P+off;c<=x1;c+=P/2){ /* two starts: a crest every half pitch, top and bottom alternate */
+    for(var side=-1;side<=1;side+=2){var cx=c+(side>0?P/4:0);if(cx<x0+2||cx>x1-3)continue;
+     var ramp=Math.min(1,(cx-x0)/16),h=CORE+(CREST-CORE)*ramp,yc=Y+dy(cx,b);
+     /* cancellous profile: narrow crest, wide root */
+     F+='M'+f(cx-11)+' '+f(yc+side*CORE)+'L'+f(cx-1)+' '+f(yc+side*h)+'L'+f(cx+1)+' '+f(yc+side*h)+'L'+f(cx+6)+' '+f(yc+side*CORE)+'Z';
+     if(side<0){S+='M'+f(cx)+' '+f(yc-CORE)+'L'+f(cx+P/4)+' '+f(Y+dy(cx+P/4,b)+CORE)+' ';B+='M'+f(cx+P/4)+' '+f(yc+CORE)+'L'+f(cx+P/2)+' '+f(Y+dy(cx+P/2,b)-CORE)+' ';}
+     tips.push([cx,yc+side*h]);}}}
+  thF.setAttribute('d',F);thB.setAttribute('d',B);thS.setAttribute('d',S);return tips;
+ }
+ return {T:T,rest:20,
+  caps:['The nail enters through the fibula tip. Its cancellous threads, wider than the nail itself, bite the canal, pull the fibula out to length and hold rotation as it goes in.',
+        'Seated, the threads stop. The Dual Helix holds the proximal canal for rigid proximal fixation.',
+        'Distal: low-profile screws thread directly into the nail. The BOLO Button adds a second point of fixation across the syndesmosis.',
         'FlexZone: between the two rigid ends, controlled flexibility lets the construct share load with the bone.',
         'Rigid proximally. Rigid distally. Flexible in the middle, where the bone demands it.'],
   hud:function(t){return vals[st(t)]},
   render:function(t){
-   var b=0;if(t>=9.5){var w=Math.sin((t-9.5)*3.2);b=(t<13?11:7)*w;}
-   bone.setAttribute('d',line(70,880,b));bhi.setAttribute('d',line(90,860,b));canal.setAttribute('d',line(110,930,b));
-   fx.setAttribute('d','M662 '+(156)+' l6 10 -5 9 7 10 -6 11 5 10 -4 9');
-   var L=ease(cl((t-.3)/2.4))*LEN,lead=TIPX-L;
-   nail.setAttribute('d',L>2?line(lead,TIPX,b):'');
-   var sl=slots.children;for(var i=0;i<sl.length;i++){var sx=376+i*18,on=L>2&&sx>lead;sl[i].setAttribute('x1',sx);sl[i].setAttribute('x2',sx);sl[i].setAttribute('y1',Y-6+dy(sx,b));sl[i].setAttribute('y2',Y+6+dy(sx,b));sl[i].style.opacity=on?(t>9.5?1:.5):0}
-   fglow.setAttribute('d',line(FA+10,FB-10,b));fglow.style.opacity=t>9.5?(.35+.35*Math.abs(Math.sin((t-9.5)*3.2))):0;
-   var ph=t*(t>3&&t<6.5?14:5),f='',bk='',x0=lead+6,x1=Math.min(lead+225,TIPX-4);
-   if(L>2&&x1>x0+10){var pv=null;for(var x=x0;x<=x1;x+=3){var amp=4+12*((x-x0)/(x1-x0)),a=(x-x0)*.16-ph,yy=(Y+dy(x,b)+amp*Math.sin(a)).toFixed(1),fr=Math.cos(a)>=0,pt=x+' '+yy+' ';
-     if(fr){f+=(pv===true?'L':'M')+pt}else{bk+=(pv===false?'L':'M')+pt}pv=fr}}
-   hxf.setAttribute('d',f);hxb.setAttribute('d',bk);hxf.style.opacity=hxb.style.opacity=L>2?1:0;
-   hxf.setAttribute('stroke-width',t>3&&t<6.5?5:4);
-   for(var k=0;k<4;k++)ds[k].setAttribute('stroke-dashoffset',1-ease(cl((t-6.7-k*.55)/.55)));
-   ar.style.opacity=t>9.5?1:0;ar.setAttribute('transform','translate(0 '+(b*.5)+')');
-   b1.setAttribute('opacity',t>3?(t<6.5||t>13?1:.35):0);b3.setAttribute('opacity',t>6.5?(t<9.5||t>13?1:.35):0);b2.setAttribute('opacity',t>9.5?1:0);
-   tip.style.opacity=t<3.2?cl(t*2):0;
+   var p=ease(cl((t-IN0)/(IN1-IN0))),L=p*LEN,lead=TIPX-L,phase=L*.82;
+   /* length and rotation come back as the threads take hold past the fracture */
+   var g=ease(cl((p-.38)/.55)),dS=-22*(1-g),rot=24*(1-g);
+   var b=0;if(t>=11&&t<14.5){b=11*Math.sin((t-11)*3.2)}else if(t>=14.5){b=4*Math.sin((t-14.5)*3.2)}
+   E.boneP.setAttribute('d',line(70,FR-2,b));E.bhiP.setAttribute('d',line(90,FR-6,b,-18));E.canalP.setAttribute('d',line(110,FR-2,b));
+   E.boneD.setAttribute('d',line(FR+2,880,b));E.bhiD.setAttribute('d',line(FR+6,860,b,-18));E.canalD.setAttribute('d',line(FR+2,930,b));
+   E.dist.setAttribute('transform','translate('+f(dS)+' 0)');
+   E.fx.setAttribute('d','M'+(FR+1)+' 158 l6 10 -5 9 7 10 -6 11 5 10 -4 9');
+   E.mkD.setAttribute('cy',f(168+rot));E.mkL.setAttribute('x2',f(690+dS));E.mkL.setAttribute('y2',f(168+rot));
+   var al=g>.98;E.mkL.setAttribute('stroke',al?'#d5b863':'#c0392b');E.mkD.setAttribute('fill',al?'#d5b863':'#c0392b');E.mkP.setAttribute('fill',al?'#d5b863':'#c0392b');
+   var mo=t<7.5?1:t<11?1-(t-7.5)/1.5:0;mo=cl(mo);E.mkD.style.opacity=E.mkP.style.opacity=E.mkL.style.opacity=mo;
+   E.lenL.setAttribute('opacity',cl((g-.45)*3)*(t<7.5?1:cl(1-(t-7.5)*2)));
+   E.rotL.setAttribute('opacity',cl((g-.55)*3)*(t<7.5?1:cl(1-(t-7.5)*2)));
+   var tips=drawNail(E.nail,E.slots,E.thF,E.thB,E.thS,lead,b,phase,TIPX);
+   /* bites: thread crests in the proximal canal */
+   var bt=E.bites.children,j=0,pulse=t>=4&&t<7.5?.55+.45*Math.sin(t*6):(t<4?.9:.25);
+   for(var i=0;i<tips.length&&j<bt.length;i++){if(tips[i][0]<FR-8){bt[j].setAttribute('cx',f(tips[i][0]));bt[j].setAttribute('cy',f(tips[i][1]));bt[j].setAttribute('r',3);bt[j].style.opacity=pulse;j++}}
+   for(;j<bt.length;j++)bt[j].style.opacity=0;
+   E.fglow.setAttribute('d',line(FA+10,FB-10,b));E.fglow.style.opacity=t>11?(.35+.35*Math.abs(Math.sin((t-11)*3.2))):0;
+   for(var k=0;k<4;k++)ds[k].setAttribute('stroke-dashoffset',1-ease(cl((t-7.7-k*.45)/.45)));
+   var bo=cl((t-9.5)/.3);E.bolo.setAttribute('opacity',bo);var bs=ease(cl((t-9.5)/.9));E.bs1.setAttribute('stroke-dashoffset',1-bs);E.bs2.setAttribute('stroke-dashoffset',1-bs);E.bb2.setAttribute('opacity',cl((t-10.3)/.2));
+   E.boloT.setAttribute('opacity',t<9.8?0:(t<14.5?1:cl(1-(t-14.5)*2)));
+   E.ar.style.opacity=t>11&&t<14.5?1:0;E.ar.setAttribute('transform','translate(0 '+(b*.5)+')');
+   var hideTop=t>=14.5?cl(1-(t-14.5)*2):1;
+   E.b1.setAttribute('opacity',(t>4?(t<7.5?1:.35):0)*hideTop);E.b3.setAttribute('opacity',(t>7.5?(t<11?1:.35):0)*hideTop);E.b2.setAttribute('opacity',(t>11?1:0)*hideTop);
+   E.tip.style.opacity=t<IN0+.4?1:cl(1-(t-IN0-.4)*2);
+   /* the close: anatomy steps left, a second nail pulls out to the right and shows itself */
+   var a=ease(cl((t-14.7)/1)),s=1-.5*a;E.anat.setAttribute('transform','translate(0 '+f(100*a)+') scale('+f(s)+')');
+   var q=ease(cl((t-15.4)/1.3));E.xn.setAttribute('opacity',t<15.4?0:cl((t-15.4)*4));
+   var xs=.5+.02*q,xt=458*q,xy=100+3*q-46*Math.sin(Math.PI*q);E.xn.setAttribute('transform','translate('+f(xt)+' '+f(xy)+') scale('+f(xs)+')');
+   var wb=t>16.9?13*Math.sin((t-16.9)*4.4)*Math.min(1,(t-16.9)):0;
+   drawNail(E.xnail,E.xslots,E.xthF,E.xthB,E.xthS,TIPX-LEN,wb,LEN*.82,TIPX);
+   E.xglow.setAttribute('d',line(FA+10,FB-10,wb));E.xglow.style.opacity=t>16.9?(.3+.35*Math.abs(Math.sin((t-16.9)*4.4))):0;
+   E.xl.setAttribute('opacity',cl((t-16.9)*2));
   }};
 })();
 
