@@ -91,7 +91,7 @@ a.tile:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
     <span class="d">Spacer mold for the intramedullary canal. TTC and tibial procedure films, material science, UH Cleveland data.</span>
     <span class="go">Open ›</span>
   </a>
-  <a class="tile" href="fibfix/index.html?v=30">
+  <a class="tile" href="fibfix/index.html?v=31">
     <span class="k">Fusion Orthopedics</span>
     <span class="n">FibFix</span>
     <span class="d">Low-profile fibula nail, threaded in by hand. Procedure film, nail vs. plate evidence, technique.</span>
@@ -116,5 +116,10 @@ a.tile:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});window.addEventListener('pageshow',chk);})();
 </script>
 <script src="share.js?v=3" defer></script>
+<script id="hub-ver">/* the app checks for new brochures every time it opens (Scott, 11/30/2026) */
+(function(){var HUB=31;function go(){try{fetch('ver.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;
+ if(d.hub>HUB&&sessionStorage.getItem('hubv')!==String(d.hub)){sessionStorage.setItem('hubv',String(d.hub));location.replace('index.html?r='+Date.now());return}
+ [].forEach.call(document.querySelectorAll('a[href*="/index.html"]'),function(a){var h=a.getAttribute('href');if(/^https?:/.test(h))return;a.setAttribute('href',h.replace(/\?v=\d+/,'').replace(/(index\.html)/,'$1?v='+d.v))})}).catch(function(){})}catch(e){}}
+go();document.addEventListener('visibilitychange',function(){if(!document.hidden)go()})})();</script>
 </body>
 </html>
