@@ -1373,17 +1373,17 @@ return {render,DUR};
 /* ===== procedure players ===== */
 var OpProc=(function(){
   var list=[];
-  function mk(p,Film,PS,PE){
+  function mk(p,Film,PS,PE,SPD){SPD=SPD||1;
     var $=function(id){return document.getElementById(p+id)};var LEN=PE-PS;
     var box=$('Player'),play=$('Play'),scrub=$('Scrub'),chap=[].slice.call($('Chap').querySelectorAll('button')),pa=$('Audio');
     box.setAttribute('data-own-snd','1');
     try{fetch(pa.getAttribute('src')).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b&&pa.paused){pa.src=URL.createObjectURL(b);pa.load()}}).catch(function(){})}catch(e){}
     var t=6.2,playing=false,last=null,raf=null,visible=false;
-    function syncAudio(){if(soundOn&&playing){try{pa.currentTime=Math.max(0,t-PS);var q=pa.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}else{try{pa.pause()}catch(e){}}}
+    function syncAudio(){try{pa.playbackRate=SPD;pa.defaultPlaybackRate=SPD;pa.preservesPitch=true;pa.webkitPreservesPitch=true}catch(e){}if(soundOn&&playing){try{pa.currentTime=Math.max(0,t-PS);var q=pa.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}else{try{pa.pause()}catch(e){}}}
     function ui(){play.textContent=playing?'❚❚ Pause':(t>=PE-.05?'↺ Play again':'▶ Play');scrub.value=Math.round((t-PS)/LEN*1000);
       var k=0;chap.forEach(function(b,i){if(t>=+b.dataset.t-.01)k=i});chap.forEach(function(b,i){b.classList.toggle('on',i===k&&box.classList.contains('started'))})}
     function frame(ts){
-      if(playing){if(soundOn&&!pa.paused&&!pa.ended&&pa.readyState>1){t=PS+pa.currentTime}else if(last!=null){t+=Math.min(.05,(ts-last)/1000)}
+      if(playing){if(soundOn&&!pa.paused&&!pa.ended&&pa.readyState>1){t=PS+pa.currentTime}else if(last!=null){t+=Math.min(.05,(ts-last)/1000)*SPD}
         if(t>=PE){t=PE;playing=false;try{pa.pause()}catch(e){}}}
       last=ts;Film.render(t);ui();raf=visible?requestAnimationFrame(frame):null}
     function kick(){if(!raf&&visible){last=null;raf=requestAnimationFrame(frame)}}
@@ -1402,7 +1402,7 @@ var OpProc=(function(){
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;if(visible)kick();else if(playing)pause()})},{threshold:[.25]}).observe(box)}else{visible=true;kick()}
     var api={start:start,pause:pause,soundChanged:syncAudio};list.push(api);return api;
   }
-  var T=mk('pt',TtcFilm,4.4,54.6),B=mk('pb',OrFilm,4.4,54.6);
+  var T=mk('pt',TtcFilm,4.4,54.6,1.6),B=mk('pb',OrFilm,4.4,54.6);
   /* hero watch tiles: jump to the film and start it (inside the tap, so sound is allowed) */
   [].forEach.call(document.querySelectorAll('.wt'),function(b){b.setAttribute('data-own-snd','1');b.onclick=function(){
     var name=b.dataset.go,panel=document.querySelector('.panel[data-name="'+name+'"]');snd('swish');
