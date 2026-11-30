@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FibFix | Lotus Medical</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Lotus">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  /* Lotus black and gold, ivory bone. Full-screen panels that snap, one idea per panel. */
+  --black:#000000;
+  --panel:#121110;
+  --gold:#D5B863;
+  --gold-hi:#F1DC9C;
+  --bone:#EFE6D2;
+  --gray:#a39b8b;
+  --blood:#c4473d;
+  --line:rgba(213,184,99,.28);
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--black);color:#fff;font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+#deck{height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.panel{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:70px clamp(18px,5vw,72px) 64px;overflow:hidden}
+.wrap{width:100%;max-width:1180px;position:relative;z-index:2;margin-block:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:.01em;line-height:.95;text-wrap:balance;text-transform:uppercase}
+h1{font-size:clamp(46px,6.4vw,92px)}
+h2{font-size:clamp(34px,5vw,68px)}
+h3{font-size:clamp(20px,2.1vw,27px);font-weight:700;letter-spacing:.03em}
+.gold{color:var(--gold)}
+.ivory{color:var(--bone)}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:clamp(15px,1.5vw,18px);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.eyebrow::before{content:"";width:42px;height:2px;background:var(--gold)}
+.lede{font-size:clamp(17px,1.7vw,21px);line-height:1.5;color:#e6e1d6;max-width:60ch;margin-top:20px}
+.note{font-size:16px;color:var(--gray);line-height:1.5;margin-top:14px}
+.reg{font-size:.42em;vertical-align:super;color:var(--gold)}
+
+.bg{position:absolute;inset:-6%;opacity:.22;animation:drift 30s ease-in-out infinite alternate;z-index:0}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-2%,-2%)}}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 45%,rgba(0,0,0,.25) 10%,rgba(0,0,0,.92) 75%);z-index:1}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));z-index:50;box-shadow:0 0 12px var(--gold);transition:width .4s}
+#brand{position:fixed;top:12px;left:clamp(18px,3vw,36px);z-index:40;display:flex;align-items:center;gap:10px;font-family:"Marcellus",Georgia,serif;font-size:16px;letter-spacing:.32em;color:#fff}
+#brand .lmark{width:30px;height:auto}
+.lockup{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:26px}
+.lockup .lmark{width:clamp(90px,10vw,130px);height:auto;filter:drop-shadow(0 0 24px rgba(213,184,99,.35))}
+.lockup .wm{font-family:"Marcellus",Georgia,serif;font-size:clamp(34px,4.6vw,60px);letter-spacing:.2em;line-height:1;color:#fff;padding-left:.2em}
+.lockup .tl{font-family:var(--display);font-weight:600;letter-spacing:.24em;color:var(--gold);font-size:clamp(13px,1.4vw,17px)}
+#dots{position:fixed;right:clamp(10px,2vw,26px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:40}
+#dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;cursor:pointer;transition:all .3s;padding:0}
+#dots button.on{background:var(--gold);transform:scale(1.35);box-shadow:0 0 10px var(--gold)}
+button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+#next{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:40;background:none;border:0;color:var(--gold);cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+#next svg{width:28px;height:28px}
+@keyframes bob{50%{transform:translate(-50%,7px)}}
+
+/* entrances: visible at rest; .in replays */
+.in .rise{animation:rise .9s cubic-bezier(.2,.9,.25,1.15) both}
+.in .pop{animation:pop .75s cubic-bezier(.3,1.6,.4,1) both}
+.in .slideL{animation:slideL 1s cubic-bezier(.2,.9,.2,1) both}
+.in .slideR{animation:slideR 1s cubic-bezier(.2,.9,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}}
+@keyframes slideL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes slideR{from{opacity:0;transform:translateX(110px) rotate(3deg)}}
+.d1{animation-delay:.12s!important}.d2{animation-delay:.24s!important}.d3{animation-delay:.36s!important}.d4{animation-delay:.48s!important}.d5{animation-delay:.6s!important}.d6{animation-delay:.72s!important}.d7{animation-delay:.84s!important}
+
+/* 1 hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1 .l2{display:block;color:var(--bone)}
+.hero h1 .l3{display:block;color:var(--gold)}
+.sub{font-family:var(--display);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(15px,1.6vw,20px);color:var(--bone);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{border:1px solid var(--gold);color:var(--black);background:var(--gold);padding:9px 16px;font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:17px;text-transform:uppercase}
+.chip.o{background:transparent;color:var(--gold-hi);border-color:var(--line)}
+.herovid{position:relative;display:grid;place-items:center}
+.herovid img{width:min(100%,400px);max-height:80vh;aspect-ratio:360/620;object-fit:contain;filter:drop-shadow(0 0 30px rgba(213,184,99,.22))}
+.ring{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);animation:spin 26s linear infinite}
+.ring::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+
+
+.d1{animation-delay:.12s!important}.d2{animation-delay:.24s!important}.d3{animation-delay:.36s!important}.d4{animation-delay:.48s!important}.d5{animation-delay:.6s!important}.d6{animation-delay:.72s!important}.d7{animation-delay:.84s!important}
+.bg{background:radial-gradient(ellipse at 75% 30%,rgba(213,184,99,.18),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(90,140,220,.10),transparent 50%);animation:drift 30s ease-in-out infinite alternate}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,56px);align-items:center}
+.sub{font-family:var(--display);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(15px,1.6vw,20px);color:var(--bone);margin-bottom:18px}
+.hero h1 .g{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid var(--gold);color:#000;background:var(--gold);padding:9px 16px;font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:17px;text-transform:uppercase}
+.chip.o{background:transparent;color:var(--gold-hi);border-color:var(--line)}
+.heroimg{position:relative}
+.heroimg img{width:100%;max-height:56vh;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));animation:float 7s ease-in-out infinite}
+.heroimg .glow{position:absolute;inset:8%;background:radial-gradient(circle,rgba(213,184,99,.28),transparent 65%);filter:blur(30px);z-index:-1}
+@keyframes float{50%{transform:translateY(-12px)}}
+.mfr{margin-top:22px;font-family:var(--display);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:var(--gray)}
+/* sim */
+.workhead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.stagebtns{display:flex;gap:8px;flex-wrap:wrap}
+.sb{background:transparent;border:2px solid var(--line);color:#fff;padding:10px 14px;font-family:var(--display);font-weight:800;font-size:clamp(17px,1.8vw,22px);letter-spacing:.05em;cursor:pointer;transition:all .25s;text-transform:uppercase;min-width:110px;text-align:left}
+.sb small{display:block;font-size:13px;letter-spacing:.16em;color:var(--gray);font-weight:600}
+.sb.on{background:var(--gold);border-color:var(--gold);color:#000;box-shadow:0 10px 28px rgba(213,184,99,.35);transform:translateY(-3px)}
+.sb.on small{color:#3a3016}
+.sim{position:relative;background:radial-gradient(ellipse at 50% 40%,#16181c,#050505 75%);border:1px solid var(--line)}
+.sim svg{display:block;width:100%;height:auto;max-height:46vh}
+.hud{display:grid;grid-template-columns:2fr 1fr;border:1px solid var(--line);border-top:0}
+.hud>div{padding:12px 18px;border-right:1px solid var(--line)}
+.hud>div:last-child{border-right:0}
+.hud .k{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.hud .v{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.4vw,44px);color:var(--gold);margin-top:4px;line-height:1}
+.hud .cap{font-size:clamp(17px,1.8vw,22px);color:#eee;margin-top:6px;line-height:1.35;min-height:2.7em}
+.prog{height:4px;background:rgba(213,184,99,.15);position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.zl{position:absolute;left:3%;bottom:7%;transform-origin:left bottom;background:rgba(0,0,0,.72);padding:10px 22px 12px;border:1px solid var(--gold);transform:scale(.85);opacity:0;transition:opacity .45s,transform .6s cubic-bezier(.3,1.6,.4,1);text-align:center;pointer-events:none;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-hi);font-size:clamp(24px,3.4vw,44px);line-height:.95;text-shadow:0 0 24px rgba(213,184,99,.55),0 2px 6px #000}
+.zl span{font-size:.55em;color:#fff;letter-spacing:.14em}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.ft{border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(213,184,99,.10),rgba(18,17,16,.9) 60%);padding:20px;position:relative;overflow:hidden}
+.ft .n{font-family:var(--display);font-weight:800;color:var(--gold);font-size:15px;letter-spacing:.2em}
+.ft h3{margin:8px 0;color:#fff}
+.ft p{font-size:17px;color:#d7d1c4;line-height:1.45}
+.ft.hl{border-color:var(--gold)}
+.ft::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.16),transparent);transform:skewX(-18deg)}
+.in .ft::after{animation:shine 1.5s 1s ease-out}
+@keyframes shine{to{left:130%}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);align-items:center;margin-top:24px}
+.split img.pic{width:100%;max-height:52vh;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.f3 .feats{grid-template-columns:repeat(3,1fr);margin-top:14px}.f3 .ft{padding:16px}
+@media (max-width:760px){.f3 .feats{grid-template-columns:1fr 1fr}}
+/* steps */
+.steps{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(18px,3vw,40px);align-items:center;margin-top:22px}
+.stage{position:relative;aspect-ratio:16/9;border:1px solid var(--gold);background:#000;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 2.6s ease-out}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage img:first-child{opacity:1}.stage.live img:first-child:not(.on){opacity:0}
+.stage .num{position:absolute;left:12px;top:12px;background:var(--gold);color:#000;font-family:var(--display);font-weight:800;font-size:22px;padding:4px 12px;z-index:2}
+.slist{list-style:none;display:grid;gap:5px;counter-reset:s}
+.slist li{padding:9px 12px 9px 50px;position:relative;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);font-size:16.5px;line-height:1.3;color:#bdb6a8;cursor:pointer;transition:all .35s}
+.slist li::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:12px;top:8px;font-family:var(--display);font-weight:800;font-size:19px;color:var(--gray)}
+.slist li.on{border-color:var(--gold);background:rgba(213,184,99,.12);color:#fff;transform:translateX(6px)}
+.slist li.on::before{color:var(--gold)}
+/* gallery */
+.gal{display:grid;gap:14px;margin-top:24px}
+.gal figure{margin:0;border:1px solid rgba(255,255,255,.12);background:#000;display:flex;flex-direction:column;overflow:hidden}
+.gal .ph{position:relative;overflow:hidden;background:#000}
+.gal img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{padding:12px 14px;font-size:16px;line-height:1.4;color:#ddd}
+.gal figcaption b{display:block;font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:19px}
+.scan{position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(120,190,255,.18),transparent);top:-30%;pointer-events:none}
+.in .scan{animation:scan 3.2s 1s ease-in-out infinite}
+@keyframes scan{to{top:100%}}
+/* before after */
+.ba{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.bacard{border:1px solid rgba(255,255,255,.12);background:#000}
+.bacard .imgs{position:relative;aspect-ratio:427/290}
+.bacard .imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bacard .imgs img.af{animation:baf 4.4s ease-in-out infinite}
+@keyframes baf{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
+.bacard .tag{position:absolute;left:10px;top:10px;font-family:var(--display);font-weight:800;letter-spacing:.12em;font-size:14px;padding:3px 9px;background:#000;color:#fff;border:1px solid #777;z-index:2}
+.bacard .tag.a{background:var(--gold);color:#000;border-color:var(--gold);animation:baf 4.4s ease-in-out infinite}
+.bacard p{padding:10px 14px;font-family:var(--display);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(17px,1.8vw,22px)}
+.bacard p i{font-style:normal;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+/* stats */
+.mult{display:grid;gap:14px}
+.mult div{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.mult b{font-family:var(--display);font-weight:800;font-size:clamp(54px,7vw,92px);color:var(--gold);line-height:.9;flex:none;text-shadow:0 0 30px rgba(213,184,99,.3)}
+.mult span{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(19px,2vw,26px)}
+.track{height:30px;background:rgba(255,255,255,.06);position:relative;overflow:hidden;margin-top:6px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8a7330,var(--gold),var(--gold-hi));transform-origin:left}
+.track i.m{background:linear-gradient(90deg,#4b5157,#8f98a3)}
+.track em{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:2;font-style:normal;font-family:var(--display);font-weight:800;letter-spacing:.08em;font-size:15px;color:#fff;text-shadow:0 0 4px #000,0 0 8px #000;text-transform:uppercase}
+.in .track i{animation:fillx 1.8s .4s cubic-bezier(.6,0,.2,1) both}
+.in .track i.m{animation-delay:.7s}
+@keyframes fillx{from{transform:scaleX(0)}}
+.lbl{font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:clamp(18px,1.9vw,23px);margin-top:14px}
+.cite{font-size:15px;color:var(--gray);margin-top:16px;line-height:1.5}
+/* sizes */
+.sztab{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+.sztab th,.sztab td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;font-size:clamp(16px,1.6vw,20px)}
+.sztab thead th{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:15px}
+.sztab td{white-space:nowrap}.sztab td:last-child{white-space:normal}.sztab td b{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.2vw,28px);color:#fff}
+.in .sztab tbody tr{animation:rise .7s cubic-bezier(.2,.9,.25,1.1) both}
+.in .sztab tbody tr:nth-child(2){animation-delay:.12s}.in .sztab tbody tr:nth-child(3){animation-delay:.24s}.in .sztab tbody tr:nth-child(4){animation-delay:.36s}
+.fxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:20px}
+.fxgrid img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid rgba(255,255,255,.14)}
+.in .fxgrid img{animation:pop .6s cubic-bezier(.3,1.6,.4,1) both}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.names span{border:1px solid var(--line);padding:6px 11px;font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:#e8dfc8}
+/* close */
+.close{text-align:center;display:flex;flex-direction:column;align-items:center}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;width:100%;max-width:820px}
+.ct{border:1px solid var(--gold);padding:18px;text-align:left;background:rgba(213,184,99,.06)}
+.ct b{font-family:var(--display);font-size:24px;letter-spacing:.04em;display:block}
+.ct i{font-style:normal;color:var(--gold);font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.ct a,.ct span{display:block;color:#eee;text-decoration:none;font-size:16px;margin-top:6px}
+.tag2{font-family:var(--display);font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-size:clamp(14px,1.6vw,20px);margin-top:16px}
+.fine{margin-top:12px;font-size:13.5px;color:#8a8478;line-height:1.6;max-width:84ch}
+@media (max-width:900px){.hero,.split,.steps{grid-template-columns:1fr}.ba{grid-template-columns:1fr 1fr}#dots{display:none}.hud{grid-template-columns:1fr}}
+@media (max-width:520px){.contacts,.ba{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#deck{scroll-behavior:auto}}
+
+#home{position:fixed;top:10px;right:clamp(14px,2.4vw,30px);z-index:60;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:.14em;font-size:14px;text-transform:uppercase;color:#D5B863;text-decoration:none;border:1px solid rgba(213,184,99,.5);padding:6px 12px;background:rgba(0,0,0,.6)}
+
+/* real Lotus logo */
+#brand img{width:clamp(108px,10vw,140px);height:auto;display:block}
+.lockup .lmlogo{width:clamp(210px,26vw,320px);height:auto;display:block;margin:0 auto}
+.panel{padding-top:150px!important}
+@media (max-width:700px){#brand img{width:100px}.panel{padding-top:118px!important}}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style id="or-sizzle-css">
+#orSnd{position:fixed;right:300px;top:12px;z-index:60;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:.14em;font-size:14px;text-transform:uppercase;color:#D5B863;border:1px solid rgba(213,184,99,.5);padding:7px 12px;background:rgba(0,0,0,.65);cursor:pointer}
+#orSnd.off{color:#888;border-color:#555}
+.opplayer{width:min(100%,calc((100svh - 420px) * 1.7778));min-width:min(100%,520px);margin:14px auto 0;border:1px solid rgba(213,184,99,.35);background:#000;position:relative}
+.opstage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+svg.opsvg text{font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+.opstage svg.opsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.opbig{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.6);color:#D5B863;font-size:38px;cursor:pointer;display:grid;place-items:center;animation:oppulse 1.8s infinite;z-index:3}
+.opplayer.started .opbig{display:none}
+@keyframes oppulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.opctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid rgba(213,184,99,.28);flex-wrap:wrap;background:#0b0a08}
+.opctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.opctl button.g{background:#D5B863;color:#000;border-color:#D5B863}
+.opctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+.opchap{display:flex;flex-wrap:wrap;border-top:1px solid rgba(213,184,99,.28)}
+.opchap button{flex:1 1 auto;background:transparent;border:0;border-right:1px solid rgba(213,184,99,.28);color:#cfc7b6;padding:11px 8px;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:clamp(14px,1.45vw,18px);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.opchap button:last-child{border-right:0}
+.opchap button.on{background:#D5B863;color:#000}
+.mgwrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,3vw,44px);align-items:center;margin-top:24px}
+.mgbars{display:grid;gap:20px}
+.mgb .lb{display:flex;justify-content:space-between;align-items:baseline;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(17px,1.8vw,22px);margin-bottom:7px}
+.mgb .lb em{font-style:normal;font-weight:800;font-size:clamp(22px,2.4vw,32px);font-variant-numeric:tabular-nums}
+.mgb .tr{height:30px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.mgb .tr i{position:absolute;top:0;bottom:0;left:0;width:0;transition:width 1.6s cubic-bezier(.6,0,.2,1),left 1.6s cubic-bezier(.6,0,.2,1)}
+.mgb.c .tr i{background:linear-gradient(90deg,#5d5446,#9c8a66)}
+.mgb.o .tr i{background:linear-gradient(90deg,#8a7330,#D5B863,#F1DC9C);box-shadow:0 0 14px rgba(213,184,99,.45)}
+.mgb.k .tr i{background:linear-gradient(90deg,#6e6656,#cbbd9b)}
+.mgb.o em{color:#D5B863}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pr{border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(213,184,99,.10),rgba(18,17,16,.92) 60%);padding:18px;cursor:pointer;transition:border-color .3s,transform .3s}
+.pr.on{border-color:#D5B863;transform:translateY(-3px)}
+.pr b{display:block;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:clamp(22px,2.3vw,30px);text-transform:uppercase;color:#D5B863;line-height:1}
+.pr p{font-size:16.5px;color:#d7d1c4;line-height:1.4;margin-top:8px}
+.evwrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,44px);align-items:start;margin-top:22px}
+.evchart{border:1px solid rgba(213,184,99,.3);background:radial-gradient(ellipse at 50% 40%,#1a1712,#050505 75%);padding:10px}
+.evchart svg{display:block;width:100%;height:auto}
+.evcards{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.ev{border-left:4px solid #D5B863;background:rgba(213,184,99,.07);padding:11px 13px}
+.ev b{display:block;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,34px);color:#D5B863;line-height:1}
+.ev span{display:block;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:15px;color:#fff;margin-top:4px}
+.ev p{font-size:14.5px;color:#d7d1c4;line-height:1.4;margin-top:6px}
+.ev.pre{border-left-color:#8f98a3;background:rgba(255,255,255,.04)}
+.vso{margin-top:22px;border:1px solid rgba(213,184,99,.28)}
+.vso .h,.vso .r{display:grid;grid-template-columns:1fr 1.5fr 1.5fr}
+.vso .h div{padding:12px 16px;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(16px,1.7vw,21px)}
+.vso .h div:nth-child(2){background:#D5B863;color:#000}
+.vso .h div:nth-child(3){background:#2a2d31;color:#d6dbe0}
+.vso .r{border-top:1px solid rgba(213,184,99,.28);opacity:.12;transition:opacity .5s,background .5s;cursor:pointer}
+.vso .r.on{opacity:1}.vso .r.cur{background:rgba(213,184,99,.07)}
+.vso .r div{padding:13px 16px;font-size:clamp(16px,1.6vw,19px);line-height:1.35}
+.vso .r div:first-child{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#D5B863}
+.vso .r div:nth-child(3){color:#a9afb5}
+.vsoctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vsoctl button{background:transparent;border:2px solid rgba(213,184,99,.28);color:#fff;padding:9px 16px;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:17px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.vsoctl button.g{background:#D5B863;border-color:#D5B863;color:#000}
+.orcite{font-size:14.5px;color:#9a9284;margin-top:14px;line-height:1.5}
+@media (max-width:980px){.mgwrap,.evwrap{grid-template-columns:1fr}}
+@media (max-width:700px){#orSnd{right:auto;left:16px;top:auto;bottom:14px}}
+@media (max-width:620px){.evcards{grid-template-columns:1fr}.props{grid-template-columns:1fr}.vso .h,.vso .r{grid-template-columns:.8fr 1.2fr 1.2fr}}
+</style>
+<style id="ff-extra">
+.ffev{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,44px);align-items:start;margin-top:22px}
+.rr{border:1px solid rgba(213,184,99,.4);background:linear-gradient(160deg,rgba(213,184,99,.12),rgba(18,17,16,.92) 60%);padding:20px;text-align:center}
+.rr .big{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:clamp(70px,9vw,120px);line-height:.85;color:#D5B863;font-variant-numeric:tabular-nums}
+.rr .lb{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(16px,1.7vw,20px);margin-top:8px}
+.rr p{font-size:16px;color:#d7d1c4;line-height:1.4;margin-top:8px}
+.pair{margin-top:16px}
+.pair .t{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(20px,2.1vw,26px);margin-bottom:6px}
+.honest{border-left:4px solid #8f98a3;background:rgba(255,255,255,.04);padding:12px 14px;font-size:16px;line-height:1.45;color:#ddd;margin-top:14px}
+.honest b{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfd6dd;display:block;font-size:17px}
+.thr{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,44px);align-items:center;margin-top:20px}
+.thrvis{border:1px solid rgba(213,184,99,.3);background:radial-gradient(ellipse at 50% 45%,#1a1712,#050505 75%)}
+.thrvis svg{display:block;width:100%;height:auto}
+.in .push{animation:push 3.2s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes push{0%{transform:translateX(320px)}20%{transform:translateX(220px)}25%{transform:translateX(230px)}45%{transform:translateX(120px)}50%{transform:translateX(130px)}75%,100%{transform:translateX(0)}}
+.in .mallet{animation:mallet 3.2s ease-in-out infinite;transform-origin:540px 70px}
+@keyframes mallet{0%,15%{transform:rotate(-25deg)}20%{transform:rotate(0)}22%,40%{transform:rotate(-25deg)}45%{transform:rotate(0)}47%,100%{transform:rotate(-25deg)}}
+.in .screwin{animation:screwin 3.2s linear infinite}
+@keyframes screwin{0%{transform:translateX(320px)}75%,100%{transform:translateX(0)}}
+.in .spin{animation:spin2 .45s linear infinite}
+@keyframes spin2{to{transform:translateX(-14px)}}
+.fitchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fitchips span{border:1px solid rgba(213,184,99,.5);padding:7px 12px;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:16px;color:#eadfc6}
+.blist{display:grid;gap:10px}
+.blist div{padding:12px 14px;border-left:4px solid #D5B863;background:rgba(213,184,99,.08);font-size:17px;line-height:1.4;color:#eee;cursor:pointer;transition:background .3s}
+.blist div.on{background:rgba(213,184,99,.2)}
+.blist b{display:block;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:clamp(20px,2.2vw,26px);letter-spacing:.04em;color:#D5B863;text-transform:uppercase;line-height:1}
+#opPlayer{width:min(100%,calc((100svh - 470px) * 1.7778))}
+#opChap button{padding:9px 6px;font-size:clamp(13px,1.3vw,16px)}
+@media (max-width:980px){.ffev,.thr{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="brand" aria-label="Lotus Medical"><img src="../lotus-logo.webp?v=13" alt="Lotus Medical. Healing Sooner. Wellness Longer."></div>
+<nav id="dots" aria-label="Sections"></nav>
+<button id="next" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+<a id="home" href="../index.html">‹ Brochures</a>
+<button id="orSnd" aria-label="Sound on or off">Sound on</button>
+<main id="deck">
+<section class="panel" data-name="Home">
+  <div class="bg"></div><div class="vig"></div>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow rise">FibFix &middot; Fibula Nail</div>
+      <div class="sub rise d1">Low-profile intramedullary fibula nail</div>
+      <h1 class="rise d2">Fix the fibula <span class="g">from the inside.</span></h1>
+      <p class="lede rise d3">FibFix stabilizes fibula fractures and osteotomies from a minimally invasive entry at the fibula tip. No lateral plate. Minimal soft-tissue disruption.</p>
+      <div class="chips"><span class="chip pop d4">FDA cleared</span><span class="chip o pop d5">9 sizes</span><span class="chip o pop d6">MIS</span></div>
+      <div class="mfr rise d7">Fusion Orthopedics &middot; Distributed by Lotus Medical</div>
+    </div>
+    <div class="heroimg pop d3"><div class="glow"></div><img src="img/hero.webp" alt=""></div>
+  </div>
+</section><section class="panel" data-name="Watch the procedure" data-snd="whoosh">
+  <div class="wrap">
+    <div class="eyebrow rise">Watch it start to finish</div>
+    <h2 class="rise d1">From the tip. <span class="gold">Through a small incision.</span></h2>
+    <div class="opplayer rise d2" id="opPlayer">
+      <div class="opstage"><svg id="fffilm" class="opsvg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="f-bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#16130f"/><stop offset=".6" stop-color="#070706"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <radialGradient id="f-vig" cx="50%" cy="50%" r="72%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+  <radialGradient id="f-swell" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c0503c" stop-opacity=".75"/><stop offset="1" stop-color="#c0503c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="f-boneV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a68c5e"/><stop offset=".35" stop-color="#e9dcbd"/><stop offset=".65" stop-color="#f4ead2"/><stop offset="1" stop-color="#9c8256"/></linearGradient>
+  <linearGradient id="f-tiV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f5a66"/><stop offset=".4" stop-color="#d9e2ea"/><stop offset=".7" stop-color="#9aa8b6"/><stop offset="1" stop-color="#46505b"/></linearGradient>
+  <linearGradient id="f-tiH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3eaf0"/><stop offset=".5" stop-color="#9aa8b6"/><stop offset="1" stop-color="#4f5a66"/></linearGradient>
+  <linearGradient id="f-goldG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8973f"/><stop offset=".5" stop-color="#D5B863"/><stop offset="1" stop-color="#f0dc9a"/></linearGradient>
+  <linearGradient id="f-goldV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a7330"/><stop offset=".5" stop-color="#f0dc9a"/><stop offset="1" stop-color="#8a7330"/></linearGradient>
+  <pattern id="f-trab" width="6" height="5" patternUnits="userSpaceOnUse"><ellipse cx="1.7" cy="1.3" rx="1.2" ry=".7" fill="#8a7046" opacity=".22"/><circle cx="4.6" cy="3.7" r=".45" fill="#fff" opacity=".25"/></pattern>
+  <filter id="f-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="f-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0.84 0 0 0 0 0.72 0 0 0 0 0.39 0 0 0 1 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <path id="f-tib" d="M 420 -400 L 522 -400 L 528 700 C 540 800, 580 900, 590 960 C 596 990, 592 1005, 580 1008 L 430 1008 C 420 1030, 410 1062, 392 1066 C 372 1066, 366 1030, 372 990 C 380 930, 400 800, 412 700 Z"/>
+  <path id="f-fib" d="M 628 -400 L 652 -400 L 656 700 C 660 800, 672 900, 678 980 C 684 1040, 676 1080, 650 1092 C 630 1100, 616 1080, 612 1040 C 608 990, 618 900, 622 800 Z"/>
+  <path id="f-tal" d="M 432 1012 C 450 1004, 570 1004, 600 1012 C 618 1050, 606 1090, 576 1098 L 448 1098 C 420 1090, 414 1050, 432 1012 Z"/>
+  <clipPath id="f-fibClip"><use href="#f-fib"/></clipPath>
+  <clipPath id="f-proxC"><polygon points="300,-600 900,-600 900,925 660,925 612,972 300,972"/></clipPath>
+  <clipPath id="f-distC"><polygon points="300,972 612,972 660,925 900,925 900,1400 300,1400"/></clipPath>
+  <clipPath id="f-nailC"><rect x="633" y="0" width="14" height="572" rx="6"/></clipPath>
+</defs>
+<rect width="1920" height="1080" fill="url(#f-bg)"/>
+
+<g id="f-world" opacity="0"><g id="f-cam">
+  <g id="f-skin" filter="url(#f-soft)" opacity=".5">
+    <path d="M 330 -500 L 760 -500 C 780 200, 760 700, 730 900 C 740 1000, 760 1080, 720 1130 L 640 1240 C 600 1300, 420 1300, 360 1220 C 330 1150, 330 1050, 340 950 C 300 700, 300 200, 330 -500 Z" fill="#4a3a2b"/>
+  </g>
+  <ellipse id="f-swell" cx="690" cy="960" rx="150" ry="210" fill="url(#f-swell)"/>
+  <g id="f-others">
+    <use href="#f-tib" fill="url(#f-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#f-tib" fill="url(#f-trab)"/>
+    <use href="#f-tal" fill="url(#f-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#f-tal" fill="url(#f-trab)"/>
+    <ellipse cx="520" cy="1170" rx="120" ry="55" fill="url(#f-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  </g>
+  <!-- fibula: proximal + distal fragments -->
+  <g id="f-fibula">
+    <g clip-path="url(#f-proxC)"><use href="#f-fib" fill="url(#f-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#f-fib" fill="url(#f-trab)"/>
+      <g clip-path="url(#f-fibClip)"><rect id="f-canalP" x="636" y="460" width="8" height="520" fill="#3a2016" opacity="0"/></g></g>
+    <g id="f-dist"><g clip-path="url(#f-distC)"><use href="#f-fib" fill="url(#f-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#f-fib" fill="url(#f-trab)"/>
+      <g clip-path="url(#f-fibClip)"><rect id="f-canalD" x="636" y="900" width="8" height="200" fill="#3a2016" opacity="0"/></g></g>
+      <line id="f-fxD" x1="612" y1="972" x2="660" y2="925" stroke="#5b2a20" stroke-width="3"/></g>
+    <line id="f-fxP" x1="612" y1="972" x2="660" y2="925" stroke="#5b2a20" stroke-width="3"/>
+    <line id="f-call" x1="612" y1="972" x2="660" y2="925" stroke="#D5B863" stroke-width="5" opacity="0" filter="url(#f-glow)"/>
+  </g>
+  <!-- guide wire / reamers -->
+  <rect id="f-wire" x="638.5" y="0" width="3" height="900" fill="#e7ecf0" opacity="0"/>
+  <g id="f-ream" opacity="0"><rect x="636" y="0" width="8" height="1200" fill="url(#f-tiV)"/><g id="f-rhead"><rect x="633" y="-18" width="14" height="22" rx="5" fill="url(#f-tiV)"/><g id="f-rfl" stroke="#3f464d" stroke-width="1.6"></g></g></g>
+  <!-- nail -->
+  <g id="f-nail" opacity="0">
+    <rect x="633" y="0" width="14" height="572" rx="6" fill="url(#f-tiV)"/>
+    <g clip-path="url(#f-nailC)"><g id="f-thr" stroke="#2f3842" stroke-width="2.2"></g><g id="f-flex" stroke="#38414b" stroke-width="1.6"></g></g>
+    <path id="f-thrT" d="" fill="#c9d3dc" stroke="#4f5a66" stroke-width="1"/><g id="f-grip" fill="#f3dd92" filter="url(#f-glow)"></g>
+    <g fill="#2a323b"><rect x="637" y="342" width="6" height="12" rx="3"/><rect x="637" y="372" width="6" height="12" rx="3"/><rect x="637" y="402" width="6" height="12" rx="3"/>
+      <circle cx="640" cy="475" r="3"/><circle cx="640" cy="500" r="3"/><circle cx="640" cy="525" r="3"/><circle cx="640" cy="548" r="3"/></g>
+    <g id="f-handle"><rect x="637" y="572" width="6" height="90" fill="#9aa8b6"/><rect id="f-tbar" x="600" y="652" width="80" height="16" rx="6" fill="#D5B863"/></g>
+    <rect id="f-cap" x="633" y="572" width="14" height="10" rx="3" fill="#c9d3dc" opacity="0"/>
+  </g>
+  <!-- targeting arm -->
+  <g id="f-arm" opacity="0">
+    <path d="M 640 1100 L 640 1130 L 748 1130 L 748 820 L 732 820 L 732 1110 L 640 1110 Z" fill="url(#f-goldV)" stroke="#8a7330" stroke-width="1"/>
+    <g fill="#c9a94f" stroke="#8a7330" stroke-width="1"><rect x="688" y="984" width="46" height="12" rx="3"/><rect x="688" y="1009" width="46" height="12" rx="3"/><rect x="688" y="1034" width="46" height="12" rx="3"/><rect x="688" y="1056" width="46" height="12" rx="3"/><rect x="688" y="852" width="46" height="16" rx="3"/></g>
+  </g>
+  <g id="f-screws"></g>
+  <g id="f-bolo" opacity="0"><line id="f-bs1" x1="682" y1="902" x2="422" y2="902" stroke="#f1ead8" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><line id="f-bs2" x1="682" y1="909" x2="422" y2="909" stroke="#f1ead8" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect id="f-bb1" x="680" y="891" width="9" height="29" rx="4.5" fill="url(#f-goldV)" stroke="#8a7330"/><rect id="f-bb2" x="413" y="891" width="9" height="29" rx="4.5" fill="url(#f-goldV)" stroke="#8a7330" opacity="0"/></g>
+  <g id="f-drill" opacity="0"><rect x="0" y="-3" width="900" height="6" fill="url(#f-tiH)"/><rect x="300" y="-9" width="200" height="18" rx="4" fill="#4f5a66"/></g>
+  <g id="f-clamp" opacity="0">
+    <path id="f-jawA" d="M 760 880 L 668 905 L 672 914 L 770 900 Z" fill="url(#f-tiH)"/>
+    <path id="f-jawB" d="M 760 1010 L 674 990 L 670 999 L 770 1024 Z" fill="url(#f-tiH)"/>
+    <path d="M 760 880 C 860 900, 860 1000, 760 1024" fill="none" stroke="#9aa8b6" stroke-width="8"/>
+  </g>
+  <g id="f-sparks"></g>
+  <g id="f-inc" opacity="0" stroke="#7a2e22" stroke-width="3" stroke-linecap="round"><line x1="640" y1="1100" x2="640" y2="1118"/><line x1="682" y1="1000" x2="700" y2="1000"/><line x1="682" y1="1035" x2="700" y2="1035"/><line x1="676" y1="860" x2="694" y2="860"/></g>
+  <ellipse id="f-ring" cx="640" cy="950" rx="90" ry="170" fill="none" stroke="#D5B863" stroke-width="3" vector-effect="non-scaling-stroke" opacity="0"/>
+</g></g>
+<rect width="1920" height="1080" fill="url(#f-vig)" pointer-events="none"/>
+
+<g id="f-lbls" fill="#D5B863" font-size="28" font-weight="600"></g>
+<g id="f-flexHud" opacity="0">
+  <text x="960" y="938" text-anchor="middle" fill="#bdbdbd" font-size="24" letter-spacing="4">FRACTURE HEALS · NO LATERAL PLATE</text>
+  <rect x="660" y="962" width="600" height="10" rx="5" fill="#2b2b2b"/><rect id="f-progBar" x="660" y="962" width="0" height="10" rx="5" fill="url(#f-goldG)"/>
+</g>
+<text id="f-fine" x="960" y="1058" text-anchor="middle" fill="#6f6f6f" font-size="17" opacity="0">Illustration. Steps summarized from the FibFix surgical technique. Refer to the technique guide and IFU.</text>
+<g id="f-xn" opacity="0"><path id="f-xglow" d="" stroke="#7fe0d2" stroke-width="30" fill="none" opacity=".45" filter="url(#f-soft)"/><g id="f-xscr"></g><path id="f-xcore" d="" stroke="url(#f-tiH)" stroke-width="14" stroke-linecap="round" fill="none"/><path id="f-xcoreE" d="" stroke="#d9e2ea" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/><g id="f-xslot" stroke="#2a323b" stroke-width="2.4"></g><path id="f-xthr" d="" fill="#c9d3dc" stroke="#4f5a66" stroke-width="1"/></g>
+<g id="f-xl" opacity="0" font-weight="700"><g id="f-xl1"><line x1="0" y1="0" x2="40" y2="0" stroke="#D5B863" stroke-width="2"/><text x="52" y="10" fill="#D5B863" font-size="34" letter-spacing="3">RIGID</text><text x="52" y="44" fill="#cfcfcf" font-size="22" font-weight="400">Dual Helix threads</text></g><g id="f-xl2"><line x1="0" y1="0" x2="40" y2="0" stroke="#7fe0d2" stroke-width="2"/><text x="52" y="10" fill="#7fe0d2" font-size="34" letter-spacing="3">FLEXIBLE</text><text x="52" y="44" fill="#cfcfcf" font-size="22" font-weight="400">FlexZone</text></g><g id="f-xl3"><line x1="0" y1="0" x2="40" y2="0" stroke="#D5B863" stroke-width="2"/><text x="52" y="10" fill="#D5B863" font-size="34" letter-spacing="3">RIGID</text><text x="52" y="44" fill="#cfcfcf" font-size="22" font-weight="400">Locked distally</text></g></g>
+<g id="f-capg" opacity="0">
+  <text id="f-capK" x="960" y="96" text-anchor="middle" fill="#D5B863" font-size="26" font-weight="700" letter-spacing="8"></text>
+  <text id="f-capH" x="960" y="160" text-anchor="middle" fill="#fff" font-size="54" font-weight="700"></text>
+  <text id="f-capS" x="960" y="210" text-anchor="middle" fill="#b9b9b9" font-size="30"></text>
+</g>
+<g id="f-title" opacity="0">
+  <text x="960" y="450" text-anchor="middle" fill="url(#f-goldG)" font-size="150" font-weight="800" letter-spacing="8">FIBFIX™</text>
+  <rect id="f-titleRule" x="960" y="500" width="0" height="4" fill="#D5B863"/>
+  <text x="960" y="590" text-anchor="middle" fill="#fff" font-size="50" font-weight="300" letter-spacing="3">Fix the fibula from the inside</text>
+  <text x="960" y="650" text-anchor="middle" fill="#9a9a9a" font-size="30" letter-spacing="2">Low-profile intramedullary fibula nail</text>
+</g>
+<g id="f-end" opacity="0">
+  <text x="960" y="340" text-anchor="middle" fill="url(#f-goldG)" font-size="130" font-weight="800" letter-spacing="8">FIBFIX™</text>
+  <text x="960" y="440" text-anchor="middle" fill="#fff" font-size="48" font-weight="600">Rigid at both ends. Flexible in the middle.</text>
+  <text x="960" y="500" text-anchor="middle" fill="#b9b9b9" font-size="32">Threaded in by hand · 4 distal locks · 3 syndesmosis holes · 9 sizes</text>
+  <rect x="860" y="590" width="200" height="3" fill="#D5B863"/>
+  <text x="960" y="670" text-anchor="middle" fill="#D5B863" font-size="40" font-weight="700" letter-spacing="14">LOTUS MEDICAL</text>
+  <text x="960" y="720" text-anchor="middle" fill="#fff" font-size="28" font-style="italic" font-weight="300">Healing Sooner. Wellness Longer.</text>
+  <text x="960" y="1010" text-anchor="middle" fill="#6f6f6f" font-size="18">FibFix is FDA cleared (510(k) K252961). Manufactured by Fusion Orthopedics, Mesa, AZ. Distributed by Lotus Medical. Refer to the IFU.</text>
+</g>
+</svg><button class="opbig" id="opBig" aria-label="Play the procedure">▶</button></div>
+      <div class="opctl"><button class="g" id="opPlay">▶ Play</button><button id="opBack">‹ Step</button><button id="opFwd">Step ›</button><input type="range" id="opScrub" min="0" max="1000" value="0" aria-label="Scrub through the procedure"><button id="opRe">↺ Replay</button></div>
+      <div class="opchap" id="opChap"><button data-t="4.4">Fracture</button><button data-t="12.6">Reduce</button><button data-t="16">Guide wire</button><button data-t="19.4">Ream</button><button data-t="23">Thread in</button><button data-t="29.6">Lock</button><button data-t="36.8">Syndesmosis</button><button data-t="41.6">End cap</button><button data-t="44.6">Result</button></div>
+    </div>
+    <audio id="opAudio" src="procedure.m4a?v=24" preload="auto" playsinline></audio>
+  </div>
+</section><section class="panel" data-name="Watch it work">
+  <div class="wrap">
+    <div class="workhead">
+      <div><div class="eyebrow rise">Watch it work</div><h2 class="rise d1">Rigid at both ends. <span class="gold">Flexible in the middle.</span></h2></div>
+      <div class="stagebtns rise d2" role="group" aria-label="Animation stage"><button class="sb on" data-s="0"><small>Step 1</small>Insert</button><button class="sb" data-s="1"><small>Proximal</small>Dual Helix</button><button class="sb" data-s="2"><small>Distal</small>Lock + BOLO</button><button class="sb" data-s="3"><small>Middle</small>FlexZone</button><button class="sb" data-s="4"><small>Together</small>Construct</button></div>
+    </div>
+    <div class="rise d2">
+      <div class="sim" id="sim"><svg viewBox="0 0 1000 400">
+<defs><linearGradient id="tn" gradientUnits="userSpaceOnUse" x1="0" y1="174" x2="0" y2="198"><stop offset="0" stop-color="#8ff0e2"/><stop offset="1" stop-color="#2b8f84"/></linearGradient>
+<filter id="gl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+<g id="anat">
+<rect x="40" y="290" width="860" height="84" rx="16" fill="#b9ad92" opacity=".25"/>
+<text x="70" y="342" fill="#f1ead8" opacity=".45" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" letter-spacing="6">TIBIA</text>
+<path id="boneP" d="" stroke="#e4dac2" stroke-width="58" stroke-linecap="round" fill="none"/>
+<path id="bhiP" d="" stroke="#f6f0e2" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+<path id="canalP" d="" stroke="#5e5443" stroke-width="30" stroke-linecap="round" fill="none" opacity=".55"/>
+<g id="dist">
+<path id="boneD" d="" stroke="#dcd1b6" stroke-width="58" stroke-linecap="round" fill="none"/>
+<ellipse cx="905" cy="186" rx="48" ry="38" fill="#dcd1b6"/>
+<path id="bhiD" d="" stroke="#f6f0e2" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+<path id="canalD" d="" stroke="#5e5443" stroke-width="30" stroke-linecap="round" fill="none" opacity=".55"/>
+<path id="fx" d="" stroke="#c0392b" stroke-width="3" fill="none"/>
+<circle id="mkD" cx="690" cy="168" r="6" fill="#c0392b"/>
+</g>
+<circle id="mkP" cx="636" cy="168" r="6" fill="#c0392b"/>
+<line id="mkL" x1="636" y1="168" x2="690" y2="168" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="fglow" d="" stroke="#7fe0d2" stroke-width="34" fill="none" filter="url(#gl)" opacity="0"/>
+<path id="nail" d="" stroke="url(#tn)" stroke-width="13" stroke-linecap="round" fill="none"/>
+<g id="slots" stroke="#0d3b36" stroke-width="2.5"></g>
+<path id="thB" d="" stroke="#9c8236" stroke-width="2" fill="none" opacity=".6"/>
+<path id="thF" d="" fill="#e2c776" stroke="#f3de9c" stroke-width="1"/>
+<path id="thS" d="" stroke="#f3de9c" stroke-width="2.5" fill="none"/>
+<g id="bites" fill="#ffe9a8" filter="url(#gl2)"></g>
+<g id="ds" stroke="#d5b863" stroke-width="8" stroke-linecap="round">
+<line x1="730" y1="138" x2="730" y2="218" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<line x1="778" y1="138" x2="778" y2="218" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<line x1="826" y1="138" x2="826" y2="218" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<line x1="874" y1="140" x2="874" y2="224" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
+<g id="bolo" opacity="0">
+<line id="bs1" x1="672" y1="150" x2="672" y2="379" stroke="#f1ead8" stroke-width="2.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<line id="bs2" x1="682" y1="150" x2="682" y2="379" stroke="#f1ead8" stroke-width="2.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+<rect id="bb1" x="659" y="142" width="36" height="9" rx="4.5" fill="#d5b863"/>
+<rect id="bb2" x="659" y="377" width="36" height="9" rx="4.5" fill="#d5b863" opacity="0"/>
+</g>
+<g id="ar" opacity="0" stroke="#7fe0d2" stroke-width="4" fill="none"><path d="M440 236 l0 -22 m-8 8 l8 -8 8 8"/><path d="M540 236 l0 -22 m-8 8 l8 -8 8 8"/></g>
+<g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="24" letter-spacing="3" text-anchor="middle">
+<g id="lenL" opacity="0"><path d="M604 122 H714 M604 122 l10 -7 M604 122 l10 7 M714 122 l-10 -7 M714 122 l-10 7" stroke="#7fe0d2" stroke-width="3" fill="none"/><text x="659" y="104" fill="#7fe0d2">LENGTH RESTORED</text></g>
+<g id="rotL" opacity="0"><path d="M760 252 a26 16 0 1 0 -30 -12 m0 0 l-2 -12 m2 12 l11 -4" stroke="#7fe0d2" stroke-width="3" fill="none"/><text x="800" y="290" fill="#7fe0d2" text-anchor="start" font-size="20">ROTATION HELD</text></g>
+<text id="boloT" x="702" y="398" fill="#d5b863" font-size="17" text-anchor="start" opacity="0">BOLO BUTTON &middot; SYNDESMOSIS</text>
+<g id="b1" opacity="0"><path d="M120 124 v-12 H345 v12" stroke="#d5b863" stroke-width="3" fill="none"/><text x="232" y="98" fill="#d5b863">RIGID &middot; DUAL HELIX</text></g>
+<g id="b2" opacity="0"><path d="M362 124 v-12 H618 v12" stroke="#7fe0d2" stroke-width="3" fill="none"/><text x="490" y="98" fill="#7fe0d2">FLEXZONE</text></g>
+<g id="b3" opacity="0"><path d="M700 124 v-12 H945 v12" stroke="#d5b863" stroke-width="3" fill="none"/><text x="822" y="98" fill="#d5b863">RIGID &middot; LOCKED</text></g>
+<text id="tip" x="955" y="262" fill="#d5b863" font-size="20" opacity="0" text-anchor="end">TIP ENTRY &rarr;</text>
+<text x="80" y="262" fill="#f1ead8" opacity=".6" font-size="20" text-anchor="start" letter-spacing="5">FIBULA &middot; PROXIMAL</text></g>
+</g>
+<g id="xn" opacity="0">
+<path id="xglow" d="" stroke="#7fe0d2" stroke-width="40" fill="none" filter="url(#gl)" opacity=".5"/>
+<g id="xscr" stroke="#d5b863" stroke-width="9" stroke-linecap="round"><line x1="730" y1="152" x2="730" y2="220"/><line x1="778" y1="152" x2="778" y2="220"/><line x1="826" y1="152" x2="826" y2="220"/><line x1="874" y1="152" x2="874" y2="220"/></g>
+<path id="xnail" d="" stroke="url(#tn)" stroke-width="13" stroke-linecap="round" fill="none"/>
+<g id="xslots" stroke="#0d3b36" stroke-width="2.5"></g>
+<path id="xthB" d="" stroke="#9c8236" stroke-width="2" fill="none" opacity=".6"/>
+<path id="xthF" d="" fill="#e2c776" stroke="#f3de9c" stroke-width="1"/>
+<path id="xthS" d="" stroke="#f3de9c" stroke-width="2.5" fill="none"/>
+<g id="xhd" fill="#d5b863"><rect x="721" y="142" width="18" height="10" rx="3"/><rect x="769" y="142" width="18" height="10" rx="3"/><rect x="817" y="142" width="18" height="10" rx="3"/><rect x="865" y="142" width="18" height="10" rx="3"/></g>
+</g>
+<g id="xl" opacity="0" transform="translate(0 -60)" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" text-anchor="middle">
+<path d="M520 300 v10 H637 v-10" stroke="#d5b863" stroke-width="3" fill="none"/><text x="578" y="336" fill="#d5b863" font-size="26" letter-spacing="3">RIGID</text><text x="578" y="358" fill="#f1ead8" font-size="15" letter-spacing="2" opacity=".8">THREADS</text>
+<path d="M647 300 v10 H779 v-10" stroke="#7fe0d2" stroke-width="3" fill="none"/><text x="713" y="336" fill="#7fe0d2" font-size="26" letter-spacing="3">FLEXIBLE</text><text x="713" y="358" fill="#f1ead8" font-size="15" letter-spacing="2" opacity=".8">FLEXZONE</text>
+<path d="M822 300 v10 H950 v-10" stroke="#d5b863" stroke-width="3" fill="none"/><text x="886" y="336" fill="#d5b863" font-size="26" letter-spacing="3">RIGID</text><text x="886" y="358" fill="#f1ead8" font-size="15" letter-spacing="2" opacity=".8">LOCKED</text>
+<text x="735" y="160" fill="#f1ead8" font-size="20" letter-spacing="6" opacity=".7">THE FIBFIX NAIL</text>
+</g>
+</svg><div class="prog"><i id="progBar"></i></div></div>
+      <div class="hud">
+        <div><div class="k">What is happening</div><div class="cap" id="cap">The nail enters through the distal tip of the fibula.</div></div>
+        <div><div class="k">Fixation</div><div class="v" id="hudV">Tip entry</div></div>
+      </div>
+    </div>
+  </div>
+</section><section class="panel" data-name="Design">
+  <div class="wrap">
+    <div class="eyebrow rise">Design</div>
+    <h2 class="rise d1">Built for the fibula. <span class="gold">Nothing extra.</span></h2>
+    <img class="pop d2" style="display:block;margin:10px auto 0;max-height:20vh;max-width:100%" src="img/nailscrews.webp" alt="FibFix nail with distal and syndesmosis screws">
+    <div class="f3">
+      <div class="feats"><div class="ft rise d2"><div class="n">01</div><h3>Dual Helix thread</h3><p>Self-tapping, reverse-cutting thread for purchase on the way in and on the way out.</p></div><div class="ft rise d3 hl"><div class="n">02</div><h3>FlexZone</h3><p>Controlled flexibility for dynamic load sharing.</p></div><div class="ft rise d4"><div class="n">03</div><h3>Locked distally</h3><p>Up to four low-profile screws thread directly into the nail.</p></div><div class="ft rise d5"><div class="n">04</div><h3>Syndesmosis ready</h3><p>Up to three 3.5&nbsp;mm screws or the BOLO Button flexible system.</p></div><div class="ft rise d6"><div class="n">05</div><h3>End caps</h3><p>Seven sizes, 0&ndash;20&nbsp;mm, to finish flush.</p></div><div class="ft rise d7"><div class="n">06</div><h3>Ti-6Al-4V ELI</h3><p>Titanium alloy. FDA 510(k) K252961, cleared March 18, 2026.</p></div></div>
+    </div>
+  </div>
+</section><section class="panel" data-name="Threaded, not pushed" data-snd="whoosh">
+  <div class="wrap">
+    <div class="eyebrow rise">How it goes in</div>
+    <h2 class="rise d1">Threaded in. <span class="gold">Not pushed.</span></h2>
+    <div class="thr">
+      <div class="thrvis rise d2"><svg viewBox="0 0 640 360" aria-label="A smooth rod pushed with a mallet compared with the FibFix nail threaded in by hand">
+        <defs><linearGradient id="thB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead2"/><stop offset="1" stop-color="#a68c5e"/></linearGradient><linearGradient id="thT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3eaf0"/><stop offset=".5" stop-color="#9aa8b6"/><stop offset="1" stop-color="#4f5a66"/></linearGradient><clipPath id="thC"><rect x="0" y="0" width="470" height="360"/></clipPath><clipPath id="thN"><rect x="60" y="244" width="420" height="20" rx="8"/></clipPath></defs>
+        <text x="20" y="34" fill="#9aa1a8" font-family="Barlow Condensed,Arial" font-weight="800" font-size="20" letter-spacing="3">SMOOTH ROD · PUSHED</text>
+        <rect x="20" y="66" width="450" height="44" rx="20" fill="url(#thB)"/><rect x="20" y="82" width="450" height="12" fill="#3a2016"/>
+        <g clip-path="url(#thC)"><g class="push"><rect x="60" y="80" width="420" height="16" rx="7" fill="url(#thT)"/></g></g>
+        <g class="mallet"><rect x="532" y="40" width="22" height="64" rx="5" fill="#8f98a3"/><rect x="540" y="96" width="8" height="80" fill="#6b747e"/></g>
+        <text x="20" y="140" fill="#a9a29a" font-family="Barlow,Arial" font-size="17">Nothing holds length until the cross-screws go in.</text>
+        <text x="20" y="214" fill="#D5B863" font-family="Barlow Condensed,Arial" font-weight="800" font-size="20" letter-spacing="3">FIBFIX · THREADED BY HAND</text>
+        <rect x="20" y="232" width="450" height="44" rx="20" fill="url(#thB)"/><rect x="20" y="248" width="450" height="12" fill="#3a2016"/>
+        <g clip-path="url(#thC)"><g class="screwin"><rect x="60" y="244" width="420" height="20" rx="8" fill="url(#thT)"/><g clip-path="url(#thN)"><g class="spin" stroke="#2f3842" stroke-width="3">
+          <path d="M60 244l7 20M74 244l7 20M88 244l7 20M102 244l7 20M116 244l7 20M130 244l7 20M144 244l7 20M158 244l7 20M172 244l7 20M186 244l7 20M200 244l7 20M214 244l7 20M228 244l7 20M242 244l7 20"/></g></g>
+          <rect x="480" y="236" width="8" height="36" fill="#9aa8b6"/><rect x="488" y="226" width="44" height="56" rx="8" fill="#D5B863"/></g></g>
+        <text x="20" y="306" fill="#eadfc6" font-family="Barlow,Arial" font-size="17">The thread grips cortex as it advances. Length and rotation hold.</text>
+      </svg></div>
+      <div class="blist rise d3" id="ffList">
+        <div class="on"><b>Grips on the way in</b>Self-tapping, reverse-cutting Dual Helix thread engages the canal as the nail advances.</div>
+        <div><b>Holds before the screws</b>Length and rotation are held when the targeting arm goes on.</div>
+        <div><b>Feel the seat</b>Turned to its final position by hand, not tapped home.</div>
+        <div><b>Comes out the way it went in</b>Reverse-cutting threads: removal is a reversal, not an extraction.</div>
+      </div>
+    </div>
+    <div class="fitchips rise d4"><span>Elderly, osteopenic ankle</span><span>Diabetic</span><span>Smoker</span><span>Swollen or thin skin</span><span>Fibula fractures</span><span>Osteotomies</span></div>
+    <p class="orcite rise d5">Design features from the Fusion Orthopedics FibFix sell sheet (SLS022). Patient profiles are clinical considerations, not indications; refer to the IFU.</p>
+  </div>
+</section><section class="panel" data-name="Nail vs plate" data-snd="whoosh">
+  <div class="bg" style="opacity:.1"></div><div class="vig"></div>
+  <div class="wrap">
+    <div class="eyebrow rise">The evidence · fibular nails as a class</div>
+    <h2 class="rise d1">Nail or plate? <span class="gold">The trials answer.</span></h2>
+    <div class="ffev">
+      <div class="rise d2">
+        <div class="rr"><div class="big"><span id="ffRR">0.23</span></div><div class="lb">Relative risk of infection, nail vs. plate</div><p>Seven randomized trials, 586 patients. Infection risk with the nail was about a quarter of plating (p &lt; 0.0001). Function equal at 3, 6 and 12 months; union no different.</p></div>
+        <div class="honest"><b>The honest part</b>The same analysis found more hardware failure with the nail (RR 2.05), most in older patients. FibFix is built around that problem: diameters to 5.7 mm, threaded proximal purchase and four distal locks.</div>
+      </div>
+      <div class="rise d3" id="ffBars">
+        <div class="pair"><div class="t">Complications</div>
+          <div class="mgb o"><div class="lb"><span>Fibular nail</span><em data-n="15" data-u="%">15%</em></div><div class="tr"><i data-l="0" data-w="15"></i></div></div>
+          <div class="mgb c" style="margin-top:10px"><div class="lb"><span>Plate</span><em data-n="30" data-u="%">30%</em></div><div class="tr"><i data-l="0" data-w="30"></i></div></div></div>
+        <div class="pair" style="margin-top:22px"><div class="t">Union</div>
+          <div class="mgb o"><div class="lb"><span>Fibular nail</span><em data-n="99" data-u="%">99%</em></div><div class="tr"><i data-l="0" data-w="99"></i></div></div>
+          <div class="mgb c" style="margin-top:10px"><div class="lb"><span>Plate</span><em data-n="97" data-u="%">97%</em></div><div class="tr"><i data-l="0" data-w="97"></i></div></div></div>
+      </div>
+    </div>
+    <p class="orcite rise d4">Zhang J, Luo R, Chen J. J Orthop Surg Res. 2024;19:542 (meta-analysis of 7 RCTs, 586 patients). Samuel Z et al. J Am Acad Orthop Surg Glob Res Rev. 2024;8(7):e24.00119 (systematic review). Class data from fibular nails; FibFix-specific outcomes are not yet published.</p>
+  </div>
+</section><section class="panel" data-name="Real films.">
+  <div class="wrap">
+    <div class="eyebrow rise">Clinical images</div>
+    <h2 class="rise d1">Real films. <span class="gold">Real result.</span></h2>
+    <div class="gal" style="grid-template-columns:1.2fr 1fr .8fr"><figure class="rise d2"><div class="ph" style="height:46vh"><div class=scan></div><img src="img/prepost.webp" alt=""></div><figcaption><b>Pre-op / Post-op</b>MIS trimalleolar fracture fixed with FibFix.</figcaption></figure><figure class="rise d3"><div class="ph" style="height:46vh"><div class=scan></div><img src="img/fluoro.webp" alt=""></div><figcaption><b>Intraoperative fluoroscopy</b>Nail seated down the canal from the fibula tip.</figcaption></figure><figure class="rise d4"><div class="ph" style="height:46vh"><img src="img/or.webp" alt=""></div><figcaption><b>In the OR</b>Minimally invasive, fluoroscopy-guided workflow.</figcaption></figure></div>
+    
+  </div>
+</section><section class="panel" data-name="Technique">
+  <div class="wrap">
+    <div class="eyebrow rise">Surgical technique</div>
+    <h2 class="rise d1">Ten steps. <span class="gold">Minimally invasive.</span></h2>
+    <div class="steps">
+      <div class="stage rise d2" id="stp" data-player="stpL" data-ms="2700"><span class="num">01</span><img src="img/s1.webp" alt=""><img src="img/s2.webp" alt=""><img src="img/s3.webp" alt=""><img src="img/s4.webp" alt=""><img src="img/s5.webp" alt=""><img src="img/s6.webp" alt=""><img src="img/s7.webp" alt=""><img src="img/s8.webp" alt=""><img src="img/s9.webp" alt=""><img src="img/s10.webp" alt=""></div>
+      <ol class="slist rise d3" id="stpL"><li class="on">Template and size</li><li>Reduce the fracture</li><li>Place the guide wire</li><li>Open the canal</li><li>Ream and read length</li><li>Insert the nail</li><li>Attach the targeting arm</li><li>Lock distally</li><li>Syndesmosis fixation</li><li>Place the end cap</li></ol>
+    </div>
+    <p class="note rise d5">Refer to the FibFix surgical technique guide for complete instructions.</p>
+  </div>
+</section><section class="panel" data-name="Sizes">
+  <div class="wrap">
+    <div class="eyebrow rise">Sizing</div>
+    <h2 class="rise d1">Nine nails. <span class="gold">Three diameters, three lengths.</span></h2>
+    <div class="split" style="grid-template-columns:1.5fr 1fr">
+      <div class="rise d2"><table class="sztab"><thead><tr><th>Diameter</th><th>Lengths</th><th>Cannulated reamer</th><th>Solid reamer</th></tr></thead><tbody><tr><td><b>3.7</b> mm</td><td>150 &middot; 190 &middot; 230 mm</td><td>3.4 mm</td><td>2.8 mm</td></tr><tr><td><b>4.7</b> mm</td><td>150 &middot; 190 &middot; 230 mm</td><td>4.4 mm</td><td>3.2 mm</td></tr><tr><td><b>5.7</b> mm</td><td>150 &middot; 190 &middot; 230 mm</td><td>5.4 mm</td><td>3.6 mm</td></tr></tbody></table>
+      <p class="note">End caps in seven sizes, 0&ndash;20&nbsp;mm. Up to four distal locking screws and up to three 3.5&nbsp;mm syndesmosis screws or BOLO Button.</p></div>
+      <img class="pic pop d3" src="img/trio.webp" alt="">
+    </div>
+  </div>
+</section><section class="panel" data-name="Lotus Medical">
+  <div class="bg"></div><div class="vig"></div>
+  <div class="wrap close">
+    <div class="lockup pop" role="img" aria-label="Lotus Medical"><img class="lmlogo" src="../lotus-logo.webp?v=13" alt="Lotus Medical. Healing Sooner. Wellness Longer."><div class="tl">REGENERATIVE BIOLOGICS · LOWER EXTREMITY FIXATION</div></div>
+    <h2 class="rise d1">Ready for your next <span class="gold">fibula.</span></h2>
+    <div class="contacts">
+      <div class="ct rise d2"><b>Scott Stojetz</b><i>Owner / Principal</i><span>513-317-6971</span><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a></div>
+      <div class="ct rise d3"><b>John Callahan</b><i>Vice President, Sales</i><span>330-858-6718</span><a href="mailto:john@lotusmedcompany.com">john@lotusmedcompany.com</a></div>
+    </div>
+    <div class="tag2 rise d4">Integrity First. Patient First. Always.</div>
+    <p class="fine rise d5">FibFix is FDA cleared (510(k) K252961). Manufactured by Fusion Orthopedics, Mesa, AZ. Distributed by Lotus Medical. Refer to the instructions for use for indications, contraindications, warnings and precautions. Images courtesy of Fusion Orthopedics.</p>
+  </div>
+</section>
+</main>
+<script>
+
+window.SIM=(function(){
+ var T=[0,4,7.5,11,14.5,23],$=function(i){return document.getElementById(i)};
+ var E={},ids='anat dist boneP bhiP canalP boneD bhiD canalD fx mkD mkP mkL fglow nail slots thB thF thS bites ar lenL rotL boloT b1 b2 b3 tip bolo bs1 bs2 bb1 bb2 xn xglow xnail xslots xthB xthF xthS xl'.split(' ');
+ ids.forEach(function(i){E[i]=$(i)});var ds=$('ds').children;
+ var Y=186,TIPX=935,LEN=815,FA=362,FB=618,FR=662,P=40,CORE=6.5,CREST=17,TH=222,IN0=.3,IN1=3.6;
+ function mk(g,n,tag){for(var i=0;i<n;i++)g.appendChild(document.createElementNS('http://www.w3.org/2000/svg',tag||'line'))}
+ mk(E.slots,14);mk(E.xslots,14);mk(E.bites,18,'circle');
+ var vals=['Length + rotation','Rigid','Rigid + BOLO','Flexible','Rigid · flex · rigid'];
+ function st(t){var s=0;for(var k=0;k<T.length-1;k++)if(t>=T[k])s=k;return Math.min(s,4)}
+ function dy(x,b){return (x>FA&&x<FB)?b*Math.sin(Math.PI*(x-FA)/(FB-FA)):0}
+ function line(x0,x1,b,o){var d='';for(var x=x0;x<=x1;x+=6)d+=(d?'L':'M')+x.toFixed(1)+' '+(Y+(o||0)+dy(x,b)).toFixed(1)+' ';d+='L'+x1+' '+(Y+(o||0)+dy(x1,b)).toFixed(1);return d}
+ function f(n){return n.toFixed(1)}
+ /* the nail: core, slots, cancellous dual-helix threads wider than the core. phase moves only while the nail advances */
+ function drawNail(core,slots,thF,thB,thS,lead,b,phase,tipx){
+  core.setAttribute('d',tipx-lead>2?line(lead,tipx,b):'');
+  var sl=slots.children;for(var i=0;i<sl.length;i++){var sx=376+i*18,on=tipx-lead>2&&sx>lead;sl[i].setAttribute('x1',sx);sl[i].setAttribute('x2',sx);sl[i].setAttribute('y1',Y-6+dy(sx,b));sl[i].setAttribute('y2',Y+6+dy(sx,b));sl[i].style.opacity=on?.7:0}
+  var x0=lead+2,x1=Math.min(lead+TH,tipx-4),F='',B='',S='',tips=[];
+  if(x1>x0+8){var off=((phase%P)+P)%P;
+   for(var c=x0-P+off;c<=x1;c+=P/2){ /* two starts: a crest every half pitch, top and bottom alternate */
+    for(var side=-1;side<=1;side+=2){var cx=c+(side>0?P/4:0);if(cx<x0+2||cx>x1-3)continue;
+     var ramp=Math.min(1,(cx-x0)/16),h=CORE+(CREST-CORE)*ramp,yc=Y+dy(cx,b);
+     /* cancellous profile: narrow crest, wide root */
+     F+='M'+f(cx-11)+' '+f(yc+side*CORE)+'L'+f(cx-1)+' '+f(yc+side*h)+'L'+f(cx+1)+' '+f(yc+side*h)+'L'+f(cx+6)+' '+f(yc+side*CORE)+'Z';
+     if(side<0){S+='M'+f(cx)+' '+f(yc-CORE)+'L'+f(cx+P/4)+' '+f(Y+dy(cx+P/4,b)+CORE)+' ';B+='M'+f(cx+P/4)+' '+f(yc+CORE)+'L'+f(cx+P/2)+' '+f(Y+dy(cx+P/2,b)-CORE)+' ';}
+     tips.push([cx,yc+side*h]);}}}
+  thF.setAttribute('d',F);thB.setAttribute('d',B);thS.setAttribute('d',S);return tips;
+ }
+ return {T:T,rest:20,
+  caps:['The nail enters through the fibula tip. Its cancellous threads, wider than the nail itself, bite the canal, pull the fibula out to length and hold rotation as it goes in.',
+        'Seated, the threads stop. The Dual Helix holds the proximal canal for rigid proximal fixation.',
+        'Distal: low-profile screws thread directly into the nail. The BOLO Button adds a second point of fixation across the syndesmosis.',
+        'FlexZone: between the two rigid ends, controlled flexibility lets the construct share load with the bone.',
+        'Rigid proximally. Rigid distally. Flexible in the middle, where the bone demands it.'],
+  hud:function(t){return vals[st(t)]},
+  render:function(t){
+   var p=ease(cl((t-IN0)/(IN1-IN0))),L=p*LEN,lead=TIPX-L,phase=L*.82;
+   /* length and rotation come back as the threads take hold past the fracture */
+   var g=ease(cl((p-.38)/.55)),dS=-22*(1-g),rot=24*(1-g);
+   var b=0;if(t>=11&&t<14.5){b=11*Math.sin((t-11)*3.2)}else if(t>=14.5){b=4*Math.sin((t-14.5)*3.2)}
+   E.boneP.setAttribute('d',line(70,FR-2,b));E.bhiP.setAttribute('d',line(90,FR-6,b,-18));E.canalP.setAttribute('d',line(110,FR-2,b));
+   E.boneD.setAttribute('d',line(FR+2,880,b));E.bhiD.setAttribute('d',line(FR+6,860,b,-18));E.canalD.setAttribute('d',line(FR+2,930,b));
+   E.dist.setAttribute('transform','translate('+f(dS)+' 0)');
+   E.fx.setAttribute('d','M'+(FR+1)+' 158 l6 10 -5 9 7 10 -6 11 5 10 -4 9');
+   E.mkD.setAttribute('cy',f(168+rot));E.mkL.setAttribute('x2',f(690+dS));E.mkL.setAttribute('y2',f(168+rot));
+   var al=g>.98;E.mkL.setAttribute('stroke',al?'#d5b863':'#c0392b');E.mkD.setAttribute('fill',al?'#d5b863':'#c0392b');E.mkP.setAttribute('fill',al?'#d5b863':'#c0392b');
+   var mo=t<7.5?1:t<11?1-(t-7.5)/1.5:0;mo=cl(mo);E.mkD.style.opacity=E.mkP.style.opacity=E.mkL.style.opacity=mo;
+   E.lenL.setAttribute('opacity',cl((g-.45)*3)*(t<7.5?1:cl(1-(t-7.5)*2)));
+   E.rotL.setAttribute('opacity',cl((g-.55)*3)*(t<7.5?1:cl(1-(t-7.5)*2)));
+   var tips=drawNail(E.nail,E.slots,E.thF,E.thB,E.thS,lead,b,phase,TIPX);
+   /* bites: thread crests in the proximal canal */
+   var bt=E.bites.children,j=0,pulse=t>=4&&t<7.5?.55+.45*Math.sin(t*6):(t<4?.9:.25);
+   for(var i=0;i<tips.length&&j<bt.length;i++){if(tips[i][0]<FR-8){bt[j].setAttribute('cx',f(tips[i][0]));bt[j].setAttribute('cy',f(tips[i][1]));bt[j].setAttribute('r',3);bt[j].style.opacity=pulse;j++}}
+   for(;j<bt.length;j++)bt[j].style.opacity=0;
+   E.fglow.setAttribute('d',line(FA+10,FB-10,b));E.fglow.style.opacity=t>11?(.35+.35*Math.abs(Math.sin((t-11)*3.2))):0;
+   for(var k=0;k<4;k++)ds[k].setAttribute('stroke-dashoffset',1-ease(cl((t-7.7-k*.45)/.45)));
+   var bo=cl((t-9.5)/.3);E.bolo.setAttribute('opacity',bo);var bs=ease(cl((t-9.5)/.9));E.bs1.setAttribute('stroke-dashoffset',1-bs);E.bs2.setAttribute('stroke-dashoffset',1-bs);E.bb2.setAttribute('opacity',cl((t-10.3)/.2));
+   E.boloT.setAttribute('opacity',t<9.8?0:(t<14.5?1:cl(1-(t-14.5)*2)));
+   E.ar.style.opacity=t>11&&t<14.5?1:0;E.ar.setAttribute('transform','translate(0 '+(b*.5)+')');
+   var hideTop=t>=14.5?cl(1-(t-14.5)*2):1;
+   E.b1.setAttribute('opacity',(t>4?(t<7.5?1:.35):0)*hideTop);E.b3.setAttribute('opacity',(t>7.5?(t<11?1:.35):0)*hideTop);E.b2.setAttribute('opacity',(t>11?1:0)*hideTop);
+   E.tip.style.opacity=t<IN0+.4?1:cl(1-(t-IN0-.4)*2);
+   /* the close: anatomy steps left, a second nail pulls out to the right and shows itself */
+   var a=ease(cl((t-14.7)/1)),s=1-.5*a;E.anat.setAttribute('transform','translate(0 '+f(100*a)+') scale('+f(s)+')');
+   var q=ease(cl((t-15.4)/1.3));E.xn.setAttribute('opacity',t<15.4?0:cl((t-15.4)*4));
+   var xs=.5+.02*q,xt=458*q,xy=100+3*q-46*Math.sin(Math.PI*q);E.xn.setAttribute('transform','translate('+f(xt)+' '+f(xy)+') scale('+f(xs)+')');
+   var wb=t>16.9?13*Math.sin((t-16.9)*4.4)*Math.min(1,(t-16.9)):0;
+   drawNail(E.xnail,E.xslots,E.xthF,E.xthB,E.xthS,TIPX-LEN,wb,LEN*.82,TIPX);
+   E.xglow.setAttribute('d',line(FA+10,FB-10,wb));E.xglow.style.opacity=t>16.9?(.3+.35*Math.abs(Math.sin((t-16.9)*4.4))):0;
+   E.xl.setAttribute('opacity',cl((t-16.9)*2));
+  }};
+})();
+
+
+(function(){
+  var deck=document.getElementById('deck'),panels=[].slice.call(document.querySelectorAll('.panel')),dots=document.getElementById('dots'),bar=document.getElementById('bar'),nextBtn=document.getElementById('next');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,current=0;
+  window.NS='http://www.w3.org/2000/svg';
+  window.cl=function(x){return Math.max(0,Math.min(1,x))};
+  window.ease=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+  window.rnd=function(s){return function(){s=(s*9301+49297)%233280;return s/233280}};
+  panels.forEach(function(p,i){var b=document.createElement('button');b.setAttribute('aria-label',p.getAttribute('data-name'));b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
+  function go(i){i=Math.max(0,Math.min(panels.length-1,i));deck.scrollTo({top:panels[i].offsetTop,behavior:reduce?'auto':'smooth'})}
+  nextBtn.addEventListener('click',function(){go(current+1>=panels.length?0:current+1)});
+  document.addEventListener('keydown',function(e){if(['ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(current+1)}if(['ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(current-1)}});
+  function enter(i){current=i;[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});bar.style.width=((i+1)/panels.length*100)+'%';nextBtn.style.opacity=i===panels.length-1?'.35':'1';var p=panels[i];p.classList.remove('in');void p.offsetWidth;p.classList.add('in');if(window.OrEnter)OrEnter(p)}
+
+  /* generic stage sim: SIM = {T:[...], caps:[...], hud:fn(t)->string, render:fn(t)} */
+  var sim=(function(){
+    if(!window.SIM) return {start:function(){},stop:function(){}};
+    var S=window.SIM,T=S.T,btns=[].slice.call(document.querySelectorAll('.sb')),cap=document.getElementById('cap'),hv=document.getElementById('hudV'),prog=document.getElementById('progBar');
+    var t=0,last=null,raf=null,stage=-1,end=T[T.length-1];
+    function draw(){S.render(t);if(hv&&S.hud)hv.textContent=S.hud(t);prog.style.width=(t/end*100).toFixed(2)+'%';
+      var st=0;for(var k=0;k<T.length-1;k++)if(t>=T[k])st=k; st=Math.min(st,S.caps.length-1);
+      if(st!==stage){stage=st;cap.textContent=S.caps[st];btns.forEach(function(b,k){b.classList.toggle('on',k===st)})}}
+    function frame(ts){if(last==null)last=ts;t+=Math.min(.05,(ts-last)/1000);last=ts;if(t>=end)t=0;draw();raf=requestAnimationFrame(frame)}
+    btns.forEach(function(b,k){b.addEventListener('click',function(){t=T[k];draw();if(!raf&&!reduce)start(true)})});
+    function start(keep){if(reduce){t=S.rest||T[T.length-2];draw();return}if(raf)return;last=null;if(!keep)t=0;raf=requestAnimationFrame(frame)}
+    function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
+    t=S.rest||0;draw();
+    return{start:start,stop:stop};
+  })();
+
+  /* step players */
+  function player(stageId,listId,ms){
+    var st=document.getElementById(stageId);if(!st)return null;var imgs=[].slice.call(st.querySelectorAll('img')),li=listId?[].slice.call(document.querySelectorAll('#'+listId+' li')):[],num=st.querySelector('.num'),tm=null,k=0;
+    function show(i){k=i;st.classList.add('live');imgs.forEach(function(m,j){m.classList.toggle('on',j===i)});li.forEach(function(l,j){l.classList.toggle('on',j===i)});if(num)num.textContent=('0'+(i+1)).slice(-2)}
+    li.forEach(function(l,j){l.addEventListener('click',function(){clearInterval(tm);tm=null;show(j)})});
+    return{start:function(){clearInterval(tm);show(0);if(!reduce)tm=setInterval(function(){show((k+1)%imgs.length)},ms||2600)},stop:function(){clearInterval(tm);tm=null}};
+  }
+  var players={};
+  [].forEach.call(document.querySelectorAll('[data-player]'),function(s){players[s.id]=player(s.id,s.getAttribute('data-player'),+s.getAttribute('data-ms')||2600)});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)enter(panels.indexOf(e.target))})},{threshold:[.5]});
+    panels.forEach(function(p){io.observe(p)});
+    var vis=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.isIntersecting,id=e.target.id;
+      if(id==='sim'){on?sim.start():sim.stop()} else if(players[id]){on?players[id].start():players[id].stop()}})},{threshold:[.2]});
+    var s=document.getElementById('sim');if(s)vis.observe(s);
+    Object.keys(players).forEach(function(id){vis.observe(document.getElementById(id))});
+  } else { sim.start(); Object.keys(players).forEach(function(id){players[id].start()}); }
+  enter(0);
+})();
+
+</script>
+
+<script>
+/* ===== Lotus sizzle sound (Web Audio) ===== */
+var soundOn=true;try{soundOn=localStorage.getItem('lcc-sound')!=='off'}catch(e){}
+var AC=null;
+function audio(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function snd(name){
+  if(!soundOn)return;var a=audio();if(!a||a.state!=='running')return;var t0=a.currentTime+0.01,out=a.destination;
+  function tone(f,f2,d,type,v,dl){dl=dl||0;var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0+dl);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dl+d);g.gain.setValueAtTime(0.0001,t0+dl);g.gain.exponentialRampToValueAtTime(v||0.2,t0+dl+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+dl+d);o.connect(g);g.connect(out);o.start(t0+dl);o.stop(t0+dl+d+.05)}
+  function noise(d,f1,f2,v,dl,q){dl=dl||0;var len=Math.floor(a.sampleRate*d),buf=a.createBuffer(1,len,a.sampleRate),c=buf.getChannelData(0);for(var i=0;i<len;i++)c[i]=Math.random()*2-1;var s=a.createBufferSource();s.buffer=buf;var bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=q||1.2;bp.frequency.setValueAtTime(f1,t0+dl);bp.frequency.exponentialRampToValueAtTime(f2,t0+dl+d);var g=a.createGain();g.gain.setValueAtTime(0.0001,t0+dl);g.gain.exponentialRampToValueAtTime(v||.2,t0+dl+d*.3);g.gain.exponentialRampToValueAtTime(0.0001,t0+dl+d);s.connect(bp);bp.connect(g);g.connect(out);s.start(t0+dl);s.stop(t0+dl+d+.05)}
+  switch(name){
+    case 'pop':tone(320,900,.14,'sine',.2);break;
+    case 'tick':tone(1900,0,.035,'square',.035);break;
+    case 'swish':noise(.38,700,4200,.28);break;
+    case 'whoosh':noise(.65,260,2600,.4);tone(70,45,.5,'sine',.25,.05);break;
+    case 'boom':tone(70,32,1.4,'sine',.55);noise(.9,200,60,.25);noise(1.2,300,5000,.12,.05);break;
+    case 'click':tone(2500,0,.04,'square',.06);tone(1300,0,.07,'triangle',.09,.01);break;
+    case 'clank':[820,1370,2210].forEach(function(f,i){tone(f,0,.5,'sine',.08)});noise(.08,1500,5000,.2);break;
+    case 'chime':[880,1108.7,1318.5].forEach(function(f,i){tone(f,0,.8,'sine',.14,i*.09)});break;
+    case 'level':[523.3,659.3,784,1046.5].forEach(function(f,i){tone(f,0,.45,'triangle',.16,i*.09)});noise(.5,4000,9000,.06,.3);break;
+    case 'rise':tone(220,880,1.4,'sawtooth',.03);noise(1.4,400,5000,.08);break;
+  }
+}
+(function(){
+  var b=document.getElementById('orSnd');
+  function ui(){b.textContent=soundOn?'Sound on':'Sound off';b.classList.toggle('off',!soundOn)}
+  b.onclick=function(e){e.stopPropagation();soundOn=!soundOn;try{localStorage.setItem('lcc-sound',soundOn?'on':'off')}catch(x){}ui();if(soundOn){audio();setTimeout(function(){snd('pop')},30)}if(window.OpProc)OpProc.soundChanged()};ui();
+  ['touchstart','pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,function(){audio()},{passive:true})});
+  /* every button in the brochure answers with a soft tick unless it has its own sound */
+  document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||t.id==='orSnd'||t.closest('[data-own-snd]'))return;snd('tick')},true);
+})();
+</script>
+<script>
+var FfFilm=(function(){
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const P=(t,a,b)=>ease(cl((t-a)/(b-a)));
+const W=(t,a,b,f=.6)=>Math.min(cl((t-a)/f),cl((b-t)/f));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
+let seed=9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* nail threads (proximal 0..150) and FlexZone slots (150..300) in nail-local coords */
+const thr=[];for(let i=0;i<24;i++)thr.push(mk("line",{x1:633,x2:647},$("f-thr")));
+for(let y=160;y<300;y+=14)mk("line",{x1:635,y1:y,x2:645,y2:y+6},$("f-flex"));
+for(let i=-2;i<=2;i++)mk("line",{x1:633,y1:i*4-6,x2:647,y2:i*4-3},$("f-rfl"));
+
+/* screws: [worldY, xFrom(lateral), xTo, thick, t0] */
+const SC=[[990,662,620,7,32.0],[1015,664,618,7,33.1],[1040,664,620,7,34.2],[1062,660,624,7,35.3],[860,668,428,10,37.2]];
+const screws=SC.map(s=>{const g=mk("g",{opacity:0},$("f-screws"));const L=s[1]-s[2];
+  mk("rect",{x:-L,y:-s[3]/2,width:L,height:s[3],rx:2,fill:"url(#f-tiH)"},g);
+  for(let x=-L+6;x<-8;x+=7)mk("line",{x1:x,y1:-s[3]/2,x2:x+4,y2:s[3]/2,stroke:"#38414b","stroke-width":1.4},g);
+  mk("rect",{x:-2,y:-s[3]/2-3,width:8,height:s[3]+6,rx:2,fill:"#c9d3dc",stroke:"#4f5a66","stroke-width":1},g);
+  return{g,y:s[0],x1:s[1],x2:s[2],L,t0:s[4],syn:s[0]<900}});
+const debris=[];for(let i=0;i<40;i++)debris.push({b:20.6+rnd()*2.2,vx:30+rnd()*120,vy:(rnd()*2-1)*30,r:1.5+rnd()*2.5,c:mk("circle",{fill:rnd()>.4?"#7a3020":"#c9b48a"},$("f-sparks"))});
+const sparks=[];for(let i=0;i<26;i++)sparks.push({x:612+rnd()*50,y:925+rnd()*50,ph:rnd()*6.28,c:mk("circle",{r:2+rnd()*3,fill:"#f3dd92",opacity:0},$("f-sparks"))});
+
+const CH={cx:540,cy:760,k:.8,r:-6,sx:960,sy:600}, CZ={cx:560,cy:820,k:2.4,r:-90,sx:960,sy:700};
+function camT(p,t){const k=CH.k*Math.pow(CZ.k/CH.k,p)*(1+.01*Math.sin(t*.3));
+  return `translate(${lerp(CH.sx,CZ.sx,p)},${lerp(CH.sy,CZ.sy,p)}) rotate(${lerp(CH.r,CZ.r,p)}) scale(${k}) translate(${-lerp(CH.cx,CZ.cx,p)},${-lerp(CH.cy,CZ.cy,p)})`;}
+const zs=(x,y)=>[CZ.sx+CZ.k*(y-CZ.cy), CZ.sy-CZ.k*(x-CZ.cx)];
+const LB=[];function lbl(wx,wy,tx,ty,txt,a,b,anchor){const g=mk("g",{opacity:0},$("f-lbls"));const[x,y]=zs(wx,wy);
+  mk("line",{x1:x,y1:y,x2:tx,y2:ty,stroke:"#D5B863","stroke-width":2},g);mk("circle",{cx:x,cy:y,r:7},g);
+  const tt=mk("text",{x:anchor==="end"?tx-12:tx+12,y:ty+10,"text-anchor":anchor||"start"},g);tt.textContent=txt;LB.push({g,a,b});}
+lbl(636,950,1180,880,"Weber B fracture · shortened",12.6,15.4);
+lbl(640,590,330,880,"Dual Helix thread grips the canal",26.4,29.4);
+lbl(640,745,760,300,"FlexZone",27.4,29.4);
+lbl(640,1020,1580,880,"4 distal locks into the nail",35.4,36.8,"end");
+lbl(500,860,520,880,"3.5 mm syndesmosis screw",38.6,40.4);
+lbl(560,905,1240,1000,"BOLO Button · syndesmosis",40.4,42.0);
+lbl(648,948,1180,880,"Length restored · rotation held",28.0,30.0);
+lbl(640,1082,1640,300,"End cap · flush",42.4,44.2,"end");
+
+const CAPS=[
+ [[4.4,9.2],"UNSTABLE ANKLE FRACTURE","A fragile envelope. A fibula to fix.","Swollen, thin skin over the lateral ankle, right where a plate would go."],
+ [[12.6,16.0],"STEP 1","Reduce the fracture.","Restore length and rotation first."],
+ [[16.0,19.4],"STEP 2","Guide wire from the tip.","A small incision at the fibula tip, under fluoroscopy."],
+ [[19.4,23.0],"STEP 3","Open the canal. Ream.","Reamer matched to the nail: 3.4, 4.4 or 5.4 mm cannulated."],
+ [[23.0,29.6],"STEP 4","Thread it in by hand.","Cancellous threads, wider than the nail, bite the canal: length restored, rotation held."],
+ [[29.6,36.8],"STEP 5","Targeting arm on. Lock distally.","Up to four 2.8 mm screws thread into the nail."],
+ [[36.8,41.6],"STEP 6","Syndesmosis fixation.","A 3.5 mm screw and the BOLO Button: two points across the syndesmosis."],
+ [[41.6,44.6],"STEP 7","End cap. Finish flush.","Seven sizes, 0 to 20 mm."],
+ [[44.6,49.0],"THE RESULT","Fixed from the inside.","Small incisions. No lateral plate."],
+ [[49.0,54.0],"FIBFIX","Rigid at both ends. Flexible in the middle.",""]];
+
+
+/* cancellous Dual Helix threads: crests stand wider than the nail core (Scott, 11/30/2026) */
+function teeth(ph,dxf){let d="",tips=[];const P2=22,y0=4,y1=150,c=640;
+  for(let k=0;k<8;k++){for(const side of [-1,1]){const yc=y0+((k*P2+(side>0?P2/2:0)+ph)%(P2*8)+P2*8)%(P2*8);
+    if(yc<y0||yc>y1-4)continue;const ramp=Math.min(1,(yc-y0)/14),h=7+6.5*ramp,dx=dxf?dxf(yc):0,xe=c+side*7+dx,xc=c+side*h+dx;
+    d+=`M${xe} ${yc-8}L${xc} ${yc-1}L${xc} ${yc+1}L${xe} ${yc+4}Z`;tips.push([xc,yc])}}return{d,tips};}
+const gripDots=[];for(let i=0;i<16;i++)gripDots.push(mk("circle",{r:3.2,opacity:0},$("f-grip")));
+/* the nail pulled out beside the leg: threads, FlexZone that gives, screws */
+for(let y=160;y<300;y+=14)mk("line",{},$("f-xslot"));
+[[475,34],[500,34],[525,34],[548,34],[345,70]].forEach(s=>{mk("rect",{x:-s[1],y:s[0]-3.5,width:s[1]*2,height:7,rx:2,fill:"url(#f-tiH)"},$("f-xscr"));mk("rect",{x:s[1]-2,y:s[0]-7,width:8,height:14,rx:2,fill:"#c9d3dc",stroke:"#4f5a66"},$("f-xscr"))});
+function xnDraw(b){const dxf=y=>(y>160&&y<300)?b*Math.sin(Math.PI*(y-160)/140):0;let d="";for(let y=0;y<=572;y+=8)d+=(d?"L":"M")+dxf(y)+" "+y;
+  $("f-xcore").setAttribute("d",d);let e="";for(let y=0;y<=572;y+=8)e+=(e?"L":"M")+(dxf(y)-3)+" "+y;$("f-xcoreE").setAttribute("d",e);
+  let g="";for(let y=160;y<=300;y+=8)g+=(g?"L":"M")+dxf(y)+" "+y;$("f-xglow").setAttribute("d",g);
+  [...$("f-xslot").children].forEach((l,i)=>{const y=160+i*14;l.setAttribute("x1",dxf(y)-5);l.setAttribute("x2",dxf(y)+5);l.setAttribute("y1",y);l.setAttribute("y2",y+6)});
+  const T=teeth((29.0-23.4)*7.5*6,dxf);$("f-xthr").setAttribute("d",T.d.replace(/(-?\d+(\.\d+)?) /g,(m,n)=>m));
+  $("f-xthr").setAttribute("transform","translate(-640,0)");}
+
+function render(t){
+  $("f-title").setAttribute("opacity",W(t,.2,4.2,.8));
+  const tr=P(t,.6,2);$("f-titleRule").setAttribute("width",520*tr);$("f-titleRule").setAttribute("x",960-260*tr);
+  $("f-world").setAttribute("opacity",W(t,3.8,54.2,1.2));
+  const zp=P(t,9.2,12.6)-P(t,49,53.2);
+  $("f-cam").setAttribute("transform",camT(zp,t));
+  $("f-others").setAttribute("opacity",1-.35*zp);$("f-skin").setAttribute("opacity",.5*(1-.85*zp));
+  $("f-swell").setAttribute("opacity",(.9-.25*zp)*(1-P(t,44.6,48.6))*(.85+.15*Math.sin(t*3)));
+  $("f-ring").setAttribute("opacity",Math.max(W(t,5,9.2,.5),W(t,52.4,54.2,.5))*(.55+.45*Math.sin(t*4)));
+  $("f-fine").setAttribute("opacity",W(t,4.4,54,.6));
+  /* displacement and reduction */
+  const red=.6*P(t,13.4,15.4)+.4*P(t,26.0,28.8);
+  $("f-dist").setAttribute("transform",`translate(${lerp(9,0,red)},${lerp(-18,0,red)}) rotate(${lerp(-3,0,red)} 640 980)`);
+  $("f-clamp").setAttribute("opacity",W(t,12.8,16.4,.4));
+  const cj=lerp(0,1,P(t,12.9,13.4));$("f-clamp").setAttribute("transform",`translate(${lerp(260,0,cj)},0)`);
+  /* guide wire */
+  $("f-wire").setAttribute("opacity",t>16.2&&t<29.8?1:0);
+  const wy=lerp(1500,480,P(t,16.4,18.8));$("f-wire").setAttribute("y",wy);$("f-wire").setAttribute("height",1500-wy+200);
+  /* reaming */
+  const rOn=t>19.5&&t<23.2;$("f-ream").setAttribute("opacity",rOn?1:0);
+  const rh=t<22.2?lerp(1300,500,P(t,19.7,22.2)):lerp(500,1400,P(t,22.2,23.1));
+  $("f-ream").setAttribute("transform",`translate(0,${rh})`);
+  [...$("f-rfl").children].forEach((l,i)=>{const y=((i*4+t*80)%20)-14;l.setAttribute("y1",y);l.setAttribute("y2",y+3)});
+  const cv=P(t,19.8,22.2);$("f-canalP").setAttribute("opacity",cv);$("f-canalD").setAttribute("opacity",cv);
+  debris.forEach(d=>{const a=t-d.b;if(a<0||a>.8){d.c.setAttribute("opacity",0);return}const y0=lerp(1300,500,P(d.b,19.7,22.2));d.c.setAttribute("cx",640+d.vx*a);d.c.setAttribute("cy",y0+d.vy*a+60*a);d.c.setAttribute("r",d.r);d.c.setAttribute("opacity",1-a/.8)});
+  /* nail threaded in by hand */
+  const nOn=t>23.0;$("f-nail").setAttribute("opacity",nOn?1:0);
+  const off=lerp(760,0,P(t,23.4,29.0));$("f-nail").setAttribute("transform",`translate(0,${515+off})`);
+  const turn=(Math.min(t,29.0)-23.4)*7.5;
+  thr.forEach((l,i)=>{const y=((i*7-off*0+turn*6)%168+168)%168-10;l.setAttribute("y1",y);l.setAttribute("y2",y+5);l.setAttribute("opacity",y<150?1:0)});
+  $("f-handle").setAttribute("opacity",t<30.2?1:0);
+  $("f-tbar").setAttribute("transform",`translate(640,0) scale(${Math.cos(turn*.6)},1) translate(-640,0)`);
+  $("f-cap").setAttribute("opacity",t>42.6?1:0);
+  /* targeting arm */
+  $("f-arm").setAttribute("opacity",W(t,29.8,41.8,.4));
+  $("f-arm").setAttribute("transform",`translate(${lerp(260,0,P(t,29.8,31.0))},0)`);
+  /* drill + screws */
+  let drillOn=false,dy=0,dx=0;
+  screws.forEach(s=>{const d1=P(t,s.t0,s.t0+.45),s1=P(t,s.t0+.45,s.t0+1.0);
+    if(t>s.t0&&t<s.t0+.5){drillOn=true;dy=s.y;dx=lerp(s.x1+260,s.x2,d1)}
+    s.g.setAttribute("opacity",t>s.t0+.45?1:0);
+    const x=lerp(s.x1+(s.syn?260:120),s.x1,s1);
+    s.g.setAttribute("transform",`translate(${x},${s.y})`);});
+  $("f-drill").setAttribute("opacity",drillOn?1:0);$("f-drill").setAttribute("transform",`translate(${dx},${dy})`);
+  /* heal */
+  const hp=P(t,44.8,48.6);
+  $("f-fxP").setAttribute("opacity",1-hp);$("f-fxD").setAttribute("opacity",1-hp);
+  $("f-call").setAttribute("opacity",W(t,44.8,49.4,.6)*.8);
+  sparks.forEach(s=>{s.c.setAttribute("cx",s.x);s.c.setAttribute("cy",s.y);s.c.setAttribute("opacity",W(t,44.8,49.2,.6)*(.5+.5*Math.sin(t*5+s.ph)))});
+  $("f-inc").setAttribute("opacity",W(t,44.8,54,.6));
+  $("f-flexHud").setAttribute("opacity",W(t,44.8,49,.5));$("f-progBar").setAttribute("width",600*hp);
+  LB.forEach(l=>l.g.setAttribute("opacity",W(t,l.a,l.b,.4)));
+  let cur=null;CAPS.forEach(c=>{if(t>=c[0][0]&&t<c[0][1])cur=c});
+  if(cur){$("f-capK").textContent=cur[1];$("f-capH").textContent=cur[2];$("f-capS").textContent=cur[3];$("f-capg").setAttribute("opacity",Math.min(cl((t-cur[0][0])/.45),cl((cur[0][1]-t)/.45)))}
+  else $("f-capg").setAttribute("opacity",0);
+  /* threads bite and hold, then stop */
+  const T=teeth(turn*6);$("f-thrT").setAttribute("d",T.d);$("f-thrT").setAttribute("opacity",nOn?1:0);
+  let gi=0;const gOn=W(t,25.4,30.4,.5);T.tips.forEach(tp=>{if(gi>=gripDots.length)return;const wy=515+off+tp[1];if(wy<920&&wy>470){const c=gripDots[gi++];c.setAttribute("cx",tp[0]);c.setAttribute("cy",tp[1]);c.setAttribute("opacity",gOn*(.55+.45*Math.sin(t*7+gi)))}});
+  for(;gi<gripDots.length;gi++)gripDots[gi].setAttribute("opacity",0);
+  /* BOLO Button across the syndesmosis */
+  $("f-bolo").setAttribute("opacity",cl((t-39.6)/.2));const bs=P(t,39.7,40.5);$("f-bs1").setAttribute("stroke-dashoffset",1-bs);$("f-bs2").setAttribute("stroke-dashoffset",1-bs);$("f-bb2").setAttribute("opacity",t>40.4?1:0);
+  /* the close: a second nail comes out beside the leg and shows rigid, flexible, rigid */
+  const xo=cl((t-49.6)/.4),xp=P(t,49.6,50.9);$("f-xn").setAttribute("opacity",xo);
+  $("f-xn").setAttribute("transform",`translate(${lerp(1019,1560,xp)},${lerp(397,190,xp)-60*Math.sin(Math.PI*xp)}) rotate(${lerp(-6,0,xp)}) scale(${lerp(.8,1.25,xp)})`);
+  const wb=t>50.9?22*Math.sin((t-50.9)*5.2)*Math.min(1,t-50.9):0;xnDraw(wb);
+  $("f-xglow").setAttribute("opacity",t>50.9?.25+.35*Math.abs(Math.sin((t-50.9)*5.2)):0);
+  $("f-xl").setAttribute("opacity",cl((t-51.0)/.5));
+  $("f-xl1").setAttribute("transform","translate(1612,284)");$("f-xl2").setAttribute("transform","translate(1640,477)");$("f-xl3").setAttribute("transform","translate(1612,816)");
+  $("f-end").setAttribute("opacity",cl((t-54.4)/.9));
+}
+render(0);
+return {render,DUR:61};
+})();
+
+</script>
+<script>
+/* ===== procedure player ===== */
+var OpProc=(function(){
+  var $=function(id){return document.getElementById(id)};
+  var PS=4.4,PE=53.2,LEN=PE-PS,SPD=1.6;
+  var box=$('opPlayer'),play=$('opPlay'),scrub=$('opScrub'),chap=[].slice.call(document.querySelectorAll('#opChap button')),pa=$('opAudio');
+  box.setAttribute('data-own-snd','1');
+  try{fetch(pa.getAttribute('src')).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b&&pa.paused){pa.src=URL.createObjectURL(b);pa.load()}}).catch(function(){})}catch(e){}
+  var t=6.2,playing=false,last=null,raf=null,visible=false;
+  function syncAudio(){try{pa.playbackRate=SPD;pa.defaultPlaybackRate=SPD;pa.preservesPitch=true;pa.webkitPreservesPitch=true}catch(e){}if(soundOn&&playing){try{pa.currentTime=Math.max(0,t-PS);var p=pa.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}else{try{pa.pause()}catch(e){}}}
+  function ui(){play.textContent=playing?'❚❚ Pause':(t>=PE-.05?'↺ Play again':'▶ Play');scrub.value=Math.round((t-PS)/LEN*1000);
+    var k=0;chap.forEach(function(b,i){if(t>=+b.dataset.t-.01)k=i});chap.forEach(function(b,i){b.classList.toggle('on',i===k&&box.classList.contains('started'))})}
+  function frame(ts){
+    if(playing){if(soundOn&&!pa.paused&&!pa.ended&&pa.readyState>1){t=PS+pa.currentTime}else if(last!=null){t+=Math.min(.05,(ts-last)/1000)*SPD}
+      if(t>=PE){t=PE;playing=false;try{pa.pause()}catch(e){}}}
+    last=ts;FfFilm.render(t);ui();raf=visible?requestAnimationFrame(frame):null}
+  function kick(){if(!raf&&visible){last=null;raf=requestAnimationFrame(frame)}}
+  function start(){audio();box.classList.add('started');if(t>=PE-.05)t=PS;playing=true;syncAudio();kick()}
+  function pause(){playing=false;syncAudio();ui()}
+  function seek(nt){box.classList.add('started');t=Math.max(PS,Math.min(PE,nt));if(playing)syncAudio();FfFilm.render(t);ui()}
+  $('opBig').onclick=start;play.onclick=function(){playing?pause():start()};
+  $('opRe').onclick=function(){t=PS;start()};
+  chap.forEach(function(b){b.onclick=function(){snd('tick');seek(+b.dataset.t+.05);if(!playing)start()}});
+  function stepTo(dir){var ts=chap.map(function(b){return +b.dataset.t});var k=0;ts.forEach(function(x,i){if(t>=x-.01)k=i});
+    var n=dir>0?Math.min(ts.length-1,k+1):(t-ts[k]>1.2?k:Math.max(0,k-1));snd('tick');seek(ts[n]+.05);if(!playing)start()}
+  $('opFwd').onclick=function(){stepTo(1)};$('opBack').onclick=function(){stepTo(-1)};
+  scrub.oninput=function(){seek(PS+scrub.value/1000*LEN)};
+  box.addEventListener('keydown',function(e){e.stopPropagation()});
+  FfFilm.render(t);ui();
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;if(visible)kick();else if(playing)pause()})},{threshold:[.25]}).observe(box)}else{visible=true;kick()}
+  return{soundChanged:syncAudio};
+})();
+</script>
+<script>
+/* ===== new panels + per-panel sound ===== */
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el,end,dec,u,dur,delay){var t0=null;el.textContent=(0).toFixed(dec)+u;function st(ts){if(!t0)t0=ts;var x=Math.min(1,(ts-t0-delay)/dur);if(x<0){requestAnimationFrame(st);return}el.textContent=(end*(1-Math.pow(1-x,3))).toFixed(dec)+u;if(x<1)requestAnimationFrame(st)}if(reduce){el.textContent=end.toFixed(dec)+u;return}requestAnimationFrame(st)}
+  function evRun(){
+    var rr=document.getElementById('ffRR');var t0=null;rr.textContent='1.00';
+    (function st(ts){if(!t0)t0=ts;var x=Math.min(1,(ts-t0-400)/1800);if(x<0){requestAnimationFrame(st);return}rr.textContent=(1-(.77*(1-Math.pow(1-x,3)))).toFixed(2);if(x<1)requestAnimationFrame(st);else snd('level')})(performance.now());
+    [].forEach.call(document.querySelectorAll('#ffBars .tr i'),function(i,k){i.style.transition='none';i.style.width='0';void i.offsetWidth;i.style.transition='';setTimeout(function(){i.style.width=i.dataset.w+'%';snd(k%2?'tick':'click')},900+k*380)});
+    [].forEach.call(document.querySelectorAll('#ffBars [data-n]'),function(e,k){count(e,+e.dataset.n,0,e.dataset.u,1300,900+k*380)})}
+  var li=[].slice.call(document.querySelectorAll('#ffList div'));li.forEach(function(d){d.setAttribute('data-own-snd','1');d.onclick=function(){li.forEach(function(x){x.classList.toggle('on',x===d)});snd('pop')}});
+  var lt=null;
+  window.OrEnter=function(p){
+    var n=p.getAttribute('data-name');
+    snd(n==='Home'?'boom':(n==='Lotus Medical'?'chime':'whoosh'));
+    clearInterval(lt);
+    if(n==='Nail vs plate')evRun();
+    if(n==='Threaded, not pushed'){var k=0;li.forEach(function(x,i){x.classList.toggle('on',i===0)});lt=setInterval(function(){k=(k+1)%li.length;li.forEach(function(x,i){x.classList.toggle('on',i===k)});snd('tick')},2600)}
+  };
+})();
+</script>
+<script src="../share.js?v=3" defer></script>
+</body>
+</html>
