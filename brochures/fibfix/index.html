@@ -391,6 +391,7 @@ svg.opsvg text{font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
   <g id="f-nail" opacity="0">
     <rect x="633" y="0" width="14" height="572" rx="6" fill="url(#f-tiV)"/>
     <g clip-path="url(#f-nailC)"><g id="f-thr" stroke="#2f3842" stroke-width="2.2"></g><g id="f-flex" stroke="#38414b" stroke-width="1.6"></g></g>
+    <path id="f-thrT" d="" fill="#c9d3dc" stroke="#4f5a66" stroke-width="1"/><g id="f-grip" fill="#f3dd92" filter="url(#f-glow)"></g>
     <g fill="#2a323b"><rect x="637" y="342" width="6" height="12" rx="3"/><rect x="637" y="372" width="6" height="12" rx="3"/><rect x="637" y="402" width="6" height="12" rx="3"/>
       <circle cx="640" cy="475" r="3"/><circle cx="640" cy="500" r="3"/><circle cx="640" cy="525" r="3"/><circle cx="640" cy="548" r="3"/></g>
     <g id="f-handle"><rect x="637" y="572" width="6" height="90" fill="#9aa8b6"/><rect id="f-tbar" x="600" y="652" width="80" height="16" rx="6" fill="#D5B863"/></g>
@@ -402,6 +403,7 @@ svg.opsvg text{font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
     <g fill="#c9a94f" stroke="#8a7330" stroke-width="1"><rect x="688" y="984" width="46" height="12" rx="3"/><rect x="688" y="1009" width="46" height="12" rx="3"/><rect x="688" y="1034" width="46" height="12" rx="3"/><rect x="688" y="1056" width="46" height="12" rx="3"/><rect x="688" y="852" width="46" height="16" rx="3"/></g>
   </g>
   <g id="f-screws"></g>
+  <g id="f-bolo" opacity="0"><line id="f-bs1" x1="682" y1="902" x2="422" y2="902" stroke="#f1ead8" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><line id="f-bs2" x1="682" y1="909" x2="422" y2="909" stroke="#f1ead8" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect id="f-bb1" x="680" y="891" width="9" height="29" rx="4.5" fill="url(#f-goldV)" stroke="#8a7330"/><rect id="f-bb2" x="413" y="891" width="9" height="29" rx="4.5" fill="url(#f-goldV)" stroke="#8a7330" opacity="0"/></g>
   <g id="f-drill" opacity="0"><rect x="0" y="-3" width="900" height="6" fill="url(#f-tiH)"/><rect x="300" y="-9" width="200" height="18" rx="4" fill="#4f5a66"/></g>
   <g id="f-clamp" opacity="0">
     <path id="f-jawA" d="M 760 880 L 668 905 L 672 914 L 770 900 Z" fill="url(#f-tiH)"/>
@@ -420,6 +422,8 @@ svg.opsvg text{font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
   <rect x="660" y="962" width="600" height="10" rx="5" fill="#2b2b2b"/><rect id="f-progBar" x="660" y="962" width="0" height="10" rx="5" fill="url(#f-goldG)"/>
 </g>
 <text id="f-fine" x="960" y="1058" text-anchor="middle" fill="#6f6f6f" font-size="17" opacity="0">Illustration. Steps summarized from the FibFix surgical technique. Refer to the technique guide and IFU.</text>
+<g id="f-xn" opacity="0"><path id="f-xglow" d="" stroke="#7fe0d2" stroke-width="30" fill="none" opacity=".45" filter="url(#f-soft)"/><g id="f-xscr"></g><path id="f-xcore" d="" stroke="url(#f-tiH)" stroke-width="14" stroke-linecap="round" fill="none"/><path id="f-xcoreE" d="" stroke="#d9e2ea" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/><g id="f-xslot" stroke="#2a323b" stroke-width="2.4"></g><path id="f-xthr" d="" fill="#c9d3dc" stroke="#4f5a66" stroke-width="1"/></g>
+<g id="f-xl" opacity="0" font-weight="700"><g id="f-xl1"><line x1="0" y1="0" x2="40" y2="0" stroke="#D5B863" stroke-width="2"/><text x="52" y="10" fill="#D5B863" font-size="34" letter-spacing="3">RIGID</text><text x="52" y="44" fill="#cfcfcf" font-size="22" font-weight="400">Dual Helix threads</text></g><g id="f-xl2"><line x1="0" y1="0" x2="40" y2="0" stroke="#7fe0d2" stroke-width="2"/><text x="52" y="10" fill="#7fe0d2" font-size="34" letter-spacing="3">FLEXIBLE</text><text x="52" y="44" fill="#cfcfcf" font-size="22" font-weight="400">FlexZone</text></g><g id="f-xl3"><line x1="0" y1="0" x2="40" y2="0" stroke="#D5B863" stroke-width="2"/><text x="52" y="10" fill="#D5B863" font-size="34" letter-spacing="3">RIGID</text><text x="52" y="44" fill="#cfcfcf" font-size="22" font-weight="400">Locked distally</text></g></g>
 <g id="f-capg" opacity="0">
   <text id="f-capK" x="960" y="96" text-anchor="middle" fill="#D5B863" font-size="26" font-weight="700" letter-spacing="8"></text>
   <text id="f-capH" x="960" y="160" text-anchor="middle" fill="#fff" font-size="54" font-weight="700"></text>
@@ -821,7 +825,9 @@ lbl(636,950,1180,880,"Weber B fracture · shortened",12.6,15.4);
 lbl(640,590,330,880,"Dual Helix thread grips the canal",26.4,29.4);
 lbl(640,745,760,300,"FlexZone",27.4,29.4);
 lbl(640,1020,1580,880,"4 distal locks into the nail",35.4,36.8,"end");
-lbl(500,860,520,880,"3.5 mm syndesmosis screw",39.0,41.4);
+lbl(500,860,520,880,"3.5 mm syndesmosis screw",38.6,40.4);
+lbl(560,905,1240,1000,"BOLO Button · syndesmosis",40.4,42.0);
+lbl(648,948,1180,880,"Length restored · rotation held",28.0,30.0);
 lbl(640,1082,1640,300,"End cap · flush",42.4,44.2,"end");
 
 const CAPS=[
@@ -829,12 +835,29 @@ const CAPS=[
  [[12.6,16.0],"STEP 1","Reduce the fracture.","Restore length and rotation first."],
  [[16.0,19.4],"STEP 2","Guide wire from the tip.","A small incision at the fibula tip, under fluoroscopy."],
  [[19.4,23.0],"STEP 3","Open the canal. Ream.","Reamer matched to the nail: 3.4, 4.4 or 5.4 mm cannulated."],
- [[23.0,29.6],"STEP 4","Thread it in by hand.","The nail grips the canal as it advances. Length and rotation hold before any screw."],
+ [[23.0,29.6],"STEP 4","Thread it in by hand.","Cancellous threads, wider than the nail, bite the canal: length restored, rotation held."],
  [[29.6,36.8],"STEP 5","Targeting arm on. Lock distally.","Up to four 2.8 mm screws thread into the nail."],
- [[36.8,41.6],"STEP 6","Syndesmosis fixation.","Up to three 3.5 mm screws or the BOLO Button."],
+ [[36.8,41.6],"STEP 6","Syndesmosis fixation.","A 3.5 mm screw and the BOLO Button: two points across the syndesmosis."],
  [[41.6,44.6],"STEP 7","End cap. Finish flush.","Seven sizes, 0 to 20 mm."],
  [[44.6,49.0],"THE RESULT","Fixed from the inside.","Small incisions. No lateral plate."],
  [[49.0,54.0],"FIBFIX","Rigid at both ends. Flexible in the middle.",""]];
+
+
+/* cancellous Dual Helix threads: crests stand wider than the nail core (Scott, 11/30/2026) */
+function teeth(ph,dxf){let d="",tips=[];const P2=22,y0=4,y1=150,c=640;
+  for(let k=0;k<8;k++){for(const side of [-1,1]){const yc=y0+((k*P2+(side>0?P2/2:0)+ph)%(P2*8)+P2*8)%(P2*8);
+    if(yc<y0||yc>y1-4)continue;const ramp=Math.min(1,(yc-y0)/14),h=7+6.5*ramp,dx=dxf?dxf(yc):0,xe=c+side*7+dx,xc=c+side*h+dx;
+    d+=`M${xe} ${yc-8}L${xc} ${yc-1}L${xc} ${yc+1}L${xe} ${yc+4}Z`;tips.push([xc,yc])}}return{d,tips};}
+const gripDots=[];for(let i=0;i<16;i++)gripDots.push(mk("circle",{r:3.2,opacity:0},$("f-grip")));
+/* the nail pulled out beside the leg: threads, FlexZone that gives, screws */
+for(let y=160;y<300;y+=14)mk("line",{},$("f-xslot"));
+[[475,34],[500,34],[525,34],[548,34],[345,70]].forEach(s=>{mk("rect",{x:-s[1],y:s[0]-3.5,width:s[1]*2,height:7,rx:2,fill:"url(#f-tiH)"},$("f-xscr"));mk("rect",{x:s[1]-2,y:s[0]-7,width:8,height:14,rx:2,fill:"#c9d3dc",stroke:"#4f5a66"},$("f-xscr"))});
+function xnDraw(b){const dxf=y=>(y>160&&y<300)?b*Math.sin(Math.PI*(y-160)/140):0;let d="";for(let y=0;y<=572;y+=8)d+=(d?"L":"M")+dxf(y)+" "+y;
+  $("f-xcore").setAttribute("d",d);let e="";for(let y=0;y<=572;y+=8)e+=(e?"L":"M")+(dxf(y)-3)+" "+y;$("f-xcoreE").setAttribute("d",e);
+  let g="";for(let y=160;y<=300;y+=8)g+=(g?"L":"M")+dxf(y)+" "+y;$("f-xglow").setAttribute("d",g);
+  [...$("f-xslot").children].forEach((l,i)=>{const y=160+i*14;l.setAttribute("x1",dxf(y)-5);l.setAttribute("x2",dxf(y)+5);l.setAttribute("y1",y);l.setAttribute("y2",y+6)});
+  const T=teeth((29.0-23.4)*7.5*6,dxf);$("f-xthr").setAttribute("d",T.d.replace(/(-?\d+(\.\d+)?) /g,(m,n)=>m));
+  $("f-xthr").setAttribute("transform","translate(-640,0)");}
 
 function render(t){
   $("f-title").setAttribute("opacity",W(t,.2,4.2,.8));
@@ -847,7 +870,7 @@ function render(t){
   $("f-ring").setAttribute("opacity",Math.max(W(t,5,9.2,.5),W(t,52.4,54.2,.5))*(.55+.45*Math.sin(t*4)));
   $("f-fine").setAttribute("opacity",W(t,4.4,54,.6));
   /* displacement and reduction */
-  const red=P(t,13.4,15.4);
+  const red=.6*P(t,13.4,15.4)+.4*P(t,26.0,28.8);
   $("f-dist").setAttribute("transform",`translate(${lerp(9,0,red)},${lerp(-18,0,red)}) rotate(${lerp(-3,0,red)} 640 980)`);
   $("f-clamp").setAttribute("opacity",W(t,12.8,16.4,.4));
   const cj=lerp(0,1,P(t,12.9,13.4));$("f-clamp").setAttribute("transform",`translate(${lerp(260,0,cj)},0)`);
@@ -864,7 +887,7 @@ function render(t){
   /* nail threaded in by hand */
   const nOn=t>23.0;$("f-nail").setAttribute("opacity",nOn?1:0);
   const off=lerp(760,0,P(t,23.4,29.0));$("f-nail").setAttribute("transform",`translate(0,${515+off})`);
-  const turn=(t-23.4)*7.5;
+  const turn=(Math.min(t,29.0)-23.4)*7.5;
   thr.forEach((l,i)=>{const y=((i*7-off*0+turn*6)%168+168)%168-10;l.setAttribute("y1",y);l.setAttribute("y2",y+5);l.setAttribute("opacity",y<150?1:0)});
   $("f-handle").setAttribute("opacity",t<30.2?1:0);
   $("f-tbar").setAttribute("transform",`translate(640,0) scale(${Math.cos(turn*.6)},1) translate(-640,0)`);
@@ -891,6 +914,19 @@ function render(t){
   let cur=null;CAPS.forEach(c=>{if(t>=c[0][0]&&t<c[0][1])cur=c});
   if(cur){$("f-capK").textContent=cur[1];$("f-capH").textContent=cur[2];$("f-capS").textContent=cur[3];$("f-capg").setAttribute("opacity",Math.min(cl((t-cur[0][0])/.45),cl((cur[0][1]-t)/.45)))}
   else $("f-capg").setAttribute("opacity",0);
+  /* threads bite and hold, then stop */
+  const T=teeth(turn*6);$("f-thrT").setAttribute("d",T.d);$("f-thrT").setAttribute("opacity",nOn?1:0);
+  let gi=0;const gOn=W(t,25.4,30.4,.5);T.tips.forEach(tp=>{if(gi>=gripDots.length)return;const wy=515+off+tp[1];if(wy<920&&wy>470){const c=gripDots[gi++];c.setAttribute("cx",tp[0]);c.setAttribute("cy",tp[1]);c.setAttribute("opacity",gOn*(.55+.45*Math.sin(t*7+gi)))}});
+  for(;gi<gripDots.length;gi++)gripDots[gi].setAttribute("opacity",0);
+  /* BOLO Button across the syndesmosis */
+  $("f-bolo").setAttribute("opacity",cl((t-39.6)/.2));const bs=P(t,39.7,40.5);$("f-bs1").setAttribute("stroke-dashoffset",1-bs);$("f-bs2").setAttribute("stroke-dashoffset",1-bs);$("f-bb2").setAttribute("opacity",t>40.4?1:0);
+  /* the close: a second nail comes out beside the leg and shows rigid, flexible, rigid */
+  const xo=cl((t-49.6)/.4),xp=P(t,49.6,50.9);$("f-xn").setAttribute("opacity",xo);
+  $("f-xn").setAttribute("transform",`translate(${lerp(1019,1560,xp)},${lerp(397,190,xp)-60*Math.sin(Math.PI*xp)}) rotate(${lerp(-6,0,xp)}) scale(${lerp(.8,1.25,xp)})`);
+  const wb=t>50.9?22*Math.sin((t-50.9)*5.2)*Math.min(1,t-50.9):0;xnDraw(wb);
+  $("f-xglow").setAttribute("opacity",t>50.9?.25+.35*Math.abs(Math.sin((t-50.9)*5.2)):0);
+  $("f-xl").setAttribute("opacity",cl((t-51.0)/.5));
+  $("f-xl1").setAttribute("transform","translate(1612,284)");$("f-xl2").setAttribute("transform","translate(1640,477)");$("f-xl3").setAttribute("transform","translate(1612,816)");
   $("f-end").setAttribute("opacity",cl((t-54.4)/.9));
 }
 render(0);
