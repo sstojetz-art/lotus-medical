@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bioskills Lab · East Liverpool Surgical Podiatry Residency · Lotus Medical &amp; Fusion Orthopedics</title>
+<meta name="description" content="Bioskills Lab for the East Liverpool Surgical Podiatry Residency Program, Thursday, December 3, 2026. Co-sponsored by Lotus Medical and Fusion Orthopedics.">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Bioskills Lab · East Liverpool Surgical Podiatry Residency">
+<meta property="og:description" content="Thursday, December 3, 2026. Live fluoro, the FibFix fibula nail, hands on, toe to tibia. Co-sponsored by Lotus Medical and Fusion Orthopedics.">
+<meta property="og:image" content="https://sstojetz-art.github.io/lotus-medical/videos/bioskills-lab/og.jpg">
+<meta property="og:video" content="https://sstojetz-art.github.io/lotus-medical/videos/bioskills-lab/bioskills-lab.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1080">
+<meta property="og:url" content="https://sstojetz-art.github.io/lotus-medical/videos/bioskills-lab/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="../../brochures/icon-180.png">
+<style>
+:root{--gold:#D5B863;--gray:#a39b8b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(213,184,99,.16),transparent 60%),#000;padding:calc(env(safe-area-inset-top,0px) + 28px) 18px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.hosts{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+.hosts img{height:auto;display:block}
+.hosts .lotus{width:min(220px,46vw)}
+.hosts .fus{width:min(190px,40vw)}
+.eyebrow{font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-size:13px;margin-top:6px}
+h1{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(26px,5vw,40px);line-height:1.08}
+.date{color:#e4ded2;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+.vid{width:100%;aspect-ratio:1/1;background:#000;border:2px solid rgba(213,184,99,.45);display:block}
+.lede{color:#e4ded2;font-size:17px;line-height:1.55;max-width:58ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:4px}
+button{font:700 14px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:16px 22px;border-radius:999px;cursor:pointer;border:2px solid var(--gold)}
+.gold{background:var(--gold);color:#000}
+.ghost{background:transparent;color:var(--gold)}
+#msg{min-height:22px;color:#9fe0a8;font-size:14px}
+.thanks{margin-top:10px;color:var(--gray);font-size:15px;line-height:1.5}
+.foot{margin-top:18px;font-weight:700;letter-spacing:.24em;color:var(--gold);font-size:12px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hosts">
+    <img class="lotus" src="../../brochures/lotus-logo.webp?v=13" alt="Lotus Medical. Healing Sooner. Wellness Longer.">
+    <img class="fus" src="../../events/kent-state-lab/img/fusion-logo-white.svg" alt="Fusion Orthopedics">
+  </div>
+  <div class="eyebrow">Bioskills Lab</div>
+  <h1>East Liverpool Surgical Podiatry Residency</h1>
+  <div class="date">Thursday, December 3, 2026</div>
+  <video class="vid" src="bioskills-lab.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  <p class="lede">Live fluoro. The FibFix fibula nail. Hands on, toe to tibia. Co-sponsored by Lotus Medical and Fusion Orthopedics.</p>
+  <div class="acts">
+    <button class="gold" id="share">Share this video</button>
+    <button class="ghost" id="email">Copy for email</button>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+  <p class="thanks">Thank you to the East Liverpool Surgical Podiatry Residency Program for allowing us to host.</p>
+  <div class="foot">Integrity First. Patient First. Always.</div>
+</main>
+<script>
+(function(){
+  var URL_='https://sstojetz-art.github.io/lotus-medical/videos/bioskills-lab/';
+  var IMG=URL_+'email.jpg';
+  var TITLE='Bioskills Lab · East Liverpool Surgical Podiatry Residency';
+  var msg=document.getElementById('msg');
+  function say(t){msg.textContent=t;setTimeout(function(){if(msg.textContent===t)msg.textContent=''},6000)}
+  function copyText(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+    var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();return Promise.resolve();
+  }
+  document.getElementById('share').onclick=function(){
+    if(navigator.share){navigator.share({title:TITLE,text:'Bioskills Lab, Thursday, December 3, 2026. Lotus Medical and Fusion Orthopedics.',url:URL_}).catch(function(){});return}
+    copyText(URL_).then(function(){say('Link copied. Paste it anywhere.')});
+  };
+  document.getElementById('email').onclick=function(){
+    var html='<a href="'+URL_+'" style="text-decoration:none"><img src="'+IMG+'" width="300" height="300" alt="Watch the Bioskills Lab video" style="display:block;border:0;width:300px;height:300px"></a>'+
+             '<p style="margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px"><a href="'+URL_+'" style="color:#9C8236;font-weight:bold">Watch the Bioskills Lab video</a></p>';
+    var plain='Watch the Bioskills Lab video: '+URL_;
+    try{
+      if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+        navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})])
+          .then(function(){say('Copied. In Gmail, click in your email and press Ctrl+V (Command+V on a Mac or iPad).')})
+          .catch(function(){copyText(plain).then(function(){say('Link copied. Paste it into your email.')})});
+        return;
+      }
+    }catch(e){}
+    copyText(plain).then(function(){say('Link copied. Paste it into your email.')});
+  };
+})();
+</script>
+</body>
+</html>
