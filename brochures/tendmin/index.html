@@ -498,6 +498,7 @@ var OVR={"tm_anat": {"intro": "The anatomy that sets the approach: where the ten
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function anSnd(n){var m={stretch:'swish',buzz:'tick',drill:'swish',snap:'click',ratchet:'tick',thud:'pop',chime:'chime',level:'level',pop:'pop',swish:'swish',whoosh:'whoosh',click:'click'};snd(m[n]||'tick')}
+var SPD=0.5; /* 12/8/2026: twice as fast */
 function AnPlayer(box,sc){
   var P=this;P.box=box;P.sc=sc;P.svg=box.querySelector('svg');P.cap=box.querySelector('.an-cap');P.k=-1;P.playing=false;P.timers=[];P.raf=[];P.gen=0;
   P.svg.innerHTML=sc.svg;P.cap.innerHTML=sc.intro;
@@ -524,14 +525,14 @@ AnPlayer.prototype.run=function(i,instant){var P=this,st=P.sc.steps[i],end=0;P.k
   if(!instant){P.cap.innerHTML=st.c;P.cap.classList.remove('flash');void P.cap.offsetWidth;P.cap.classList.add('flash');if(st.s)anSnd(st.s)}
   (st.a||[]).forEach(function(a){var e=P.act(a,instant);if(e>end)end=e});
   P.ui();if(!instant&&i===P.sc.steps.length-1)P.after(end);return end};
-AnPlayer.prototype.after=function(end){var P=this,g=P.gen;P.timers.push(setTimeout(function(){if(g!==P.gen)return;anSnd('chime');P.playing=false;P.ui()},end+250))};
+AnPlayer.prototype.after=function(end){var P=this,g=P.gen;P.timers.push(setTimeout(function(){if(g!==P.gen)return;anSnd('chime');P.playing=false;P.ui()},end+150))};
 /* paced for reading: each step holds for its words and its motion */
 AnPlayer.prototype.play=function(){var P=this,n=P.sc.steps.length;if(P.k>=n-1)P.reset();P.playing=true;P.ui();var g=P.gen;
   (function nx(){if(g!==P.gen||!P.playing)return;if(P.k>=n-1)return;var d=P.run(P.k+1,false);var w=P.sc.steps[P.k].c.replace(/<[^>]+>/g,'').split(/\s+/).length;
-   var hold=Math.max(2400+w*260,d+1400);if(P.k<n-1)P.timers.push(setTimeout(nx,hold))})()};
+   var hold=Math.max((2400+w*260)*SPD,d+1400*SPD);if(P.k<n-1)P.timers.push(setTimeout(nx,hold))})()};
 AnPlayer.prototype.pause=function(){var P=this;if(!P.playing)return;P.playing=false;P.timers.forEach(clearTimeout);P.timers=[];P.ui()};
 AnPlayer.prototype.act=function(a,instant){
-  var P=this,sel=a[0],v=a[1],o=a[2]||{},els=P.svg.querySelectorAll(sel),d=instant?0:(o.d||0),t=instant?1:(o.t||(v==='draw'?900:700)),ease=o.e||'cubic-bezier(.45,0,.2,1)',opt={duration:t,delay:d,fill:'forwards',easing:ease};
+  var P=this,sel=a[0],v=a[1],o=a[2]||{},els=P.svg.querySelectorAll(sel),d=instant?0:(o.d||0)*SPD,t=instant?1:(o.t||(v==='draw'?900:700))*SPD,ease=o.e||'cubic-bezier(.45,0,.2,1)',opt={duration:t,delay:d,fill:'forwards',easing:ease};
   if(!instant&&o.s){var g=P.gen;P.timers.push(setTimeout(function(){if(g===P.gen)anSnd(o.s)},d))}
   els.forEach(function(el){
     function A(kf,extra){var oo=Object.assign({},opt,extra||{});try{return el.animate(kf,oo)}catch(e){try{delete oo.composite;return el.animate(kf,oo)}catch(e2){}}}
@@ -542,13 +543,13 @@ AnPlayer.prototype.act=function(a,instant){
     else if(v==='move')A([{transform:'translate(0px,0px)'},{transform:'translate('+(o.x||0)+'px,'+(o.y||0)+'px)'}],{composite:'add'});
     else if(v==='rot'){el.style.transformBox='view-box';el.style.transformOrigin=(o.cx||0)+'px '+(o.cy||0)+'px';A([{transform:'rotate(0deg)'},{transform:'rotate('+(o.deg||0)+'deg)'}],{composite:'add'})}
     else if(v==='scale'){el.style.transformBox='view-box';el.style.transformOrigin=(o.cx||0)+'px '+(o.cy||0)+'px';A([{transform:'scale(1)'},{transform:'scale('+(o.to||1)+')'}],{composite:'add'})}
-    else if(v==='glow'){if(!instant)A([{filter:'drop-shadow(0 0 0 rgba(213,184,99,0))'},{filter:'drop-shadow(0 0 '+(o.r||9)+'px '+(o.c||'#D5B863')+')'},{filter:'drop-shadow(0 0 0 rgba(213,184,99,0))'}],{fill:'none',iterations:o.n||2,duration:instant?1:(o.t||650)})}
+    else if(v==='glow'){if(!instant)A([{filter:'drop-shadow(0 0 0 rgba(213,184,99,0))'},{filter:'drop-shadow(0 0 '+(o.r||9)+'px '+(o.c||'#D5B863')+')'},{filter:'drop-shadow(0 0 0 rgba(213,184,99,0))'}],{fill:'none',iterations:o.n||2,duration:instant?1:(o.t||650)*SPD})}
     else if(v==='color'){var pr=o.p||'fill',k0={},k1={};k0[pr]=getComputedStyle(el)[pr];k1[pr]=o.to;A([k0,k1])}
-    else if(v==='shake'){if(!instant)A([{transform:'translate(0,0)'},{transform:'translate(-5px,2px)'},{transform:'translate(5px,-2px)'},{transform:'translate(-3px,1px)'},{transform:'translate(0,0)'}],{composite:'add',fill:'none',duration:o.t||360})}
+    else if(v==='shake'){if(!instant)A([{transform:'translate(0,0)'},{transform:'translate(-5px,2px)'},{transform:'translate(5px,-2px)'},{transform:'translate(-3px,1px)'},{transform:'translate(0,0)'}],{composite:'add',fill:'none',duration:(o.t||360)*SPD})}
     else if(v==='text'){if(instant)el.textContent=o.to;else{var g2=P.gen;P.timers.push(setTimeout(function(){if(g2===P.gen)el.textContent=o.to},d))}}
     else if(v==='num'){var f=o.from||0,to=o.to,u=o.u||'',dec=o.dec||0;if(instant){el.textContent=to.toFixed(dec)+u}else{var g3=P.gen,st=null;P.timers.push(setTimeout(function(){function fr(ts){if(g3!==P.gen)return;if(st==null)st=ts;var p=Math.min(1,(ts-st)/t);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;el.textContent=(f+(to-f)*p).toFixed(dec)+u;if(p<1)P.raf.push(requestAnimationFrame(fr))}P.raf.push(requestAnimationFrame(fr))},d))}}
   });
-  return v==='glow'?d+(o.t||650)*(o.n||2):d+t};
+  return v==='glow'?d+(o.t||650)*SPD*(o.n||2):d+t};
 
 (function(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -563,7 +564,7 @@ AnPlayer.prototype.act=function(a,instant){
   window.OrEnter=function(p){
     var n=p.getAttribute('data-name');snd(n==='Home'?'boom':(n==='Lotus Medical'?'chime':'whoosh'));
     Object.keys(players).forEach(function(k){if(p.dataset.an!==k)players[k].pause()});
-    var a=p.dataset.an;if(a&&players[a]&&!reduce){var P=players[a];setTimeout(function(){if(!P.playing){P.box.classList.add('started');P.reset();P.play()}},900)}
+    var a=p.dataset.an;if(a&&players[a]&&!reduce){var P=players[a];setTimeout(function(){if(!P.playing){P.box.classList.add('started');P.reset();P.play()}},450)}
     if(n==='The evidence')evRun();
     if(n==='Access'){var e=document.getElementById('accN');count(e,0,100,0,'',1600,400)}
   };
