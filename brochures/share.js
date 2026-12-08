@@ -3,6 +3,7 @@
   var BASE='https://sstojetz-art.github.io/lotus-medical/brochures/';
   var INFO={
     '':            ['Lotus Medical surgeon brochures','animated digital brochures for Shark Screw (foot and ankle, scaphoid), Integrity, Mg OsteoCrete, Mg OsteoCrete Protein Matrix, Mg OsteoRod, FibFix, MiniLock and LapiLock'],
+    'magnetos/':   ['MagnetOs','the Kuros Biosciences synthetic bone graft for foot and ankle fusion'],
     'shark-screw/':['Shark Screw','the Shark Screw Cage for 1st MTP fusion, plus nonunion fixation'],
     'shark-screw-scaphoid/':['Shark Screw Scaphoid','scaphoid non-union revision with the allograft bone screw'],
     'integrity/':  ['Integrity','HA scaffold augmentation for Achilles, peroneal and posterior tibialis repair'],
