@@ -322,6 +322,10 @@ html.fs-on #brand,html.fs-on #next,html.fs-on #dots,html.fs-on #bar{display:none
 html.mini .fsbox .fs-go{display:none}
 html.mini .fsbox>.fs-x{display:block;position:fixed;top:10px;right:12px;z-index:500;background:#D5B863;color:#000;border:0;font:800 21px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;cursor:pointer}
 @media (orientation:portrait){html.mini .fsbox>.fs-tip{display:block;position:fixed;top:18px;left:14px;right:150px;z-index:500;color:#D5B863;font:700 17px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}}
+html.mini .fsbox .opchap,html.mini .fsbox .chap,html.mini .fsbox .an-head{display:none!important}
+html.mini .fsbox{justify-content:flex-start!important}
+html.mini .fsbox>*{flex-shrink:0}
+@media (orientation:landscape){html.mini .wrap:not(.fsbox) .sim svg{max-height:max(190px,calc(100svh - 530px))}html.mini .wrap:not(.fsbox) .hud .cap{font-size:19px;min-height:0}html.mini .wrap:not(.fsbox) .hud>div{padding:6px 14px}html.mini .wrap:not(.fsbox) .hud .v{font-size:34px}html.mini .wrap:not(.fsbox) .hud .k{font-size:16px}html.mini .wrap:not(.fsbox) .workhead{flex-wrap:nowrap;align-items:flex-end;margin-bottom:8px}html.mini .wrap:not(.fsbox) .workhead h2{font-size:46px!important}html.mini .wrap:not(.fsbox) .workhead .eyebrow{margin-bottom:6px}html.mini .wrap:not(.fsbox) .stagebtns .sb{padding:8px 12px;font-size:20px;min-width:0}html.mini .wrap:not(.fsbox) .stagebtns .sb small{font-size:13px}html.mini .wrap:not(.fsbox) .fctl{padding:6px 10px}html.mini .wrap:not(.fsbox) .fctl button{padding:7px 14px}}
 /* procedure films */
 html.mini .fsbox .opstage,html.mini .fsbox>.stage{width:min(100%,calc((100svh - 190px) * 1.7778));margin:0 auto;flex:none}
 /* step animations */
@@ -337,16 +341,32 @@ html.mini .wrap.fsbox .sb small{font-size:13px}
 html.mini .wrap.fsbox .sim svg{max-height:calc(100svh - 250px);margin:0 auto}
 html.mini .wrap.fsbox .hud .k{display:none}
 html.mini .wrap.fsbox .hud>div{padding:8px 14px}
-html.mini .wrap.fsbox .hud .cap{font-size:23px;min-height:0;margin-top:0}
+html.mini .wrap.fsbox .hud .cap{font-size:22px;min-height:4.1em;margin-top:0}
 html.mini .wrap.fsbox .hud .v{font-size:34px;margin-top:0}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var H=document.documentElement;if(!H.classList.contains('mini'))return;
-  function shut(){[].forEach.call(document.querySelectorAll('.fsbox'),function(w){w.classList.remove('fsbox')});[].forEach.call(document.querySelectorAll('.fs-anc'),function(e){e.classList.remove('fs-anc')});H.classList.remove('fs-on')}
+  /* full screen: the animation is lifted out of the page onto the screen itself, sized to fit, and put back on Close (12/14/2026) */
+  var cur=null;
+  function target(b){var st=b._fsStage,sv=st.tagName.toLowerCase()==='svg'?st:null;
+    if(!sv&&(b.classList.contains('wrap')||st.classList.contains('svgw')||st.classList.contains('an-stage')||st.classList.contains('sim')))sv=st.querySelector('svg');return sv||st}
+  function fit(){var b=cur;if(!b)return;var tg=target(b),isSvg=tg.tagName.toLowerCase()==='svg';
+    b.style.removeProperty('padding-top');tg.style.maxWidth='none';tg.style.maxHeight='none';tg.style.height='';tg.style.width='1000px';
+    var ar=1000/Math.max(1,tg.getBoundingClientRect().height);
+    tg.style.width='4px';if(isSvg)tg.style.height=(4/ar)+'px';
+    var used=0;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;var r=c.getBoundingClientRect();used+=r.height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});
+    var bs=getComputedStyle(b),padV=parseFloat(bs.paddingTop)+parseFloat(bs.paddingBottom),padH=parseFloat(bs.paddingLeft)+parseFloat(bs.paddingRight);
+    var availH=window.innerHeight-padV-used-30,availW=b.clientWidth-padH-2,w=Math.max(200,Math.min(availW,availH*ar));
+    tg.style.width=w+'px';tg.style.margin='0 auto';tg.style.display='block';if(isSvg)tg.style.height=(w/ar)+'px';var ch=padV;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;ch+=c.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});var left=window.innerHeight-ch;if(left>2)b.style.setProperty('padding-top',(parseFloat(bs.paddingTop)+left/2)+'px','important')}
+  function shut(){var b=cur;if(!b)return;cur=null;b.classList.remove('fsbox');b.style.removeProperty('padding-top');H.classList.remove('fs-on');
+    var tg=target(b);['width','height','maxWidth','maxHeight','margin','display'].forEach(function(k){tg.style[k]=''});
+    if(b._fsPh&&b._fsPh.parentNode){b._fsPh.parentNode.insertBefore(b,b._fsPh);b._fsPh.parentNode.removeChild(b._fsPh)}b._fsPh=null;
+    try{b.scrollIntoView({block:'center'})}catch(e){}}
   function setup(box,stage,triggers){
-    if(!box||!stage||box._fs)return;box._fs=1;
-    function open(){if(box.classList.contains('fsbox'))return;shut();for(var e=box.parentElement;e&&e!==document.body;e=e.parentElement)e.classList.add('fs-anc');box.classList.add('fsbox');H.classList.add('fs-on');box.scrollTop=0}
+    if(!box||!stage||box._fs)return;box._fs=1;box._fsStage=stage;
+    function open(){if(cur===box)return;shut();var ph=document.createComment('fs');box.parentNode.insertBefore(ph,box);box._fsPh=ph;document.body.appendChild(box);
+      cur=box;box.classList.add('fsbox');H.classList.add('fs-on');box.scrollTop=0;fit();setTimeout(fit,120)}
     var x=document.createElement('button');x.type='button';x.className='fs-x';x.textContent='✕ Close';box.appendChild(x);
     var tip=document.createElement('div');tip.className='fs-tip';tip.textContent='Turn the iPad sideways for the biggest view';box.appendChild(tip);
     var go=document.createElement('button');go.type='button';go.className='fs-go';go.textContent='⤢ Full screen';
@@ -359,7 +379,9 @@ document.addEventListener('DOMContentLoaded',function(){
   [].forEach.call(document.querySelectorAll('.opplayer'),function(p){setup(p,p.querySelector('.opstage'),'.opbig,.opctl button,.opchap button')});
   [].forEach.call(document.querySelectorAll('.player'),function(p){setup(p,p.querySelector('.stage'),'.big,.ctl button,.chap button')});
   [].forEach.call(document.querySelectorAll('.an'),function(p){setup(p,p.querySelector('.an-stage,.svgw'),'[data-an="play"],[data-an="replay"],[data-an="next"],.an-big,.rp')});
-  [].forEach.call(document.querySelectorAll('.sim'),function(p){var w=p.closest('.wrap');if(w&&!w.querySelector('.opplayer,.player,.an'))setup(w,p,'.sb')});
+  [].forEach.call(document.querySelectorAll('.sim'),function(p){var w=p.closest('.wrap');if(w&&!w.querySelector('.opplayer,.player,.an'))setup(w,p,'.sb,.fplay,.fbig,.fre')});
+  addEventListener('resize',function(){if(cur)setTimeout(fit,60)});
+  addEventListener('orientationchange',function(){if(cur)setTimeout(fit,300)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
 });
 </script>
