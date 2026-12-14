@@ -838,88 +838,95 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 
 <!-- NEW: EVIDENCE -->
-<!-- MAGNESIUM VS CALCIUM film (added 12/14/2026) -->
+<!-- MAGNESIUM VS CALCIUM film (added 12/14/2026; continuous film like the OsteoRod procedure films) -->
 <section class="panel" data-name="Magnesium vs calcium">
   <div class="wrap">
     <div class="eyebrow rise">Magnesium vs. calcium</div>
     <h2 class="rise d1">Not a scaffold. <span class="gold">A solid magnesium bone bridge.</span></h2>
-    <div class="opplayer mgx rise d2" id="mgxPlayer">
-      <div class="opstage"><svg id="mgxSvg" class="opsvg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animation: a porous calcium filler beside Mg OsteoCrete. Mg OsteoCrete bonds to bone and screw, releases magnesium ions around its circumference and is replaced by bone from the outside in while its core stays solid.">
+    <div class="opplayer mgx rise d2" id="mgxPlayer" data-own-snd="1">
+      <div class="opstage"><svg id="mgxSvg" class="opsvg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Film: a porous calcium filler beside Mg OsteoCrete. Mg OsteoCrete bonds to bone and screw, releases magnesium ions around its circumference and is replaced by bone from the outside in while its core stays solid.">
 <defs>
-  <radialGradient id="mgx-bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#17130e"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <radialGradient id="mgx-bg" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#17130e"/><stop offset="1" stop-color="#000"/></radialGradient>
   <pattern id="mgx-trab" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#cdbf9f"/><path d="M0 12 Q12 4 23 14 T46 10 M6 46 Q10 30 24 30 T40 22 M30 0 Q34 10 46 30 M0 34 Q8 26 14 40" stroke="#a8977a" stroke-width="3" fill="none"/><ellipse cx="34" cy="38" rx="6" ry="4" fill="#9c8b6e"/><ellipse cx="12" cy="22" rx="5" ry="3.5" fill="#9c8b6e"/></pattern>
   <pattern id="mgx-new" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="#efe3c6"/><path d="M0 12 Q12 4 23 14 T46 10 M6 46 Q10 30 24 30 T40 22 M30 0 Q34 10 46 30" stroke="#d2bf96" stroke-width="3" fill="none"/></pattern>
   <pattern id="mgx-pore" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#e9eef2"/><circle cx="9" cy="9" r="6.5" fill="#1a1612"/><circle cx="26" cy="25" r="5" fill="#1a1612"/><circle cx="27" cy="7" r="3" fill="#1a1612"/><circle cx="8" cy="27" r="3.5" fill="#1a1612"/></pattern>
   <radialGradient id="mgx-mg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#F6E6B0"/><stop offset=".55" stop-color="#D5B863"/><stop offset="1" stop-color="#9C8236"/></radialGradient>
   <linearGradient id="mgx-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#9aa3ab"/><stop offset="1" stop-color="#5d656c"/></linearGradient>
+  <linearGradient id="mgx-sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <filter id="mgx-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
   <filter id="mgx-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
-  <clipPath id="mgx-cL"><circle cx="490" cy="560" r="170"/></clipPath>
-  <clipPath id="mgx-boneR"><rect x="1030" y="320" width="800" height="480" rx="40"/></clipPath>
-  <clipPath id="mgx-cR"><circle cx="1430" cy="560" r="170"/></clipPath>
+  <clipPath id="mgx-cL"><circle cx="490" cy="520" r="165"/></clipPath>
+  <clipPath id="mgx-boneR"><rect x="1030" y="300" width="800" height="440" rx="40"/></clipPath>
 </defs>
 <rect width="1920" height="1080" fill="url(#mgx-bg)"/>
-<line x1="960" y1="120" x2="960" y2="980" stroke="rgba(213,184,99,.25)" stroke-width="2"/>
+<!-- captions (top) -->
+<g id="mgxCapG" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" text-anchor="middle">
+  <text id="mgxCapK" x="960" y="70" fill="#D5B863" font-size="28" font-weight="700" letter-spacing="8"></text>
+  <text id="mgxCapH" x="960" y="128" fill="#fff" font-size="56" font-weight="800"></text>
+  <text id="mgxCapS" x="960" y="174" fill="#c9c2b4" font-family="Barlow, Arial, sans-serif" font-size="30" font-weight="500"></text>
+</g>
+<line x1="960" y1="215" x2="960" y2="960" stroke="rgba(213,184,99,.25)" stroke-width="2"/>
 <g font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="800" text-anchor="middle">
-  <text x="490" y="150" fill="#cfd6dc" font-size="50" letter-spacing="3">CALCIUM FILLERS</text>
-  <text x="490" y="198" fill="#8f98a3" font-size="30" letter-spacing="5">SULFATE · PHOSPHATE · POROUS SCAFFOLD</text>
-  <text x="1430" y="150" fill="#D5B863" font-size="50" letter-spacing="3">Mg OSTEOCRETE</text>
-  <text x="1430" y="198" fill="#F1DC9C" font-size="30" letter-spacing="5">SOLID MAGNESIUM BONE BRIDGE</text>
+  <text x="490" y="250" fill="#cfd6dc" font-size="40" letter-spacing="3">CALCIUM FILLERS</text>
+  <text x="490" y="284" fill="#8f98a3" font-size="23" letter-spacing="5">SULFATE · PHOSPHATE · POROUS SCAFFOLD</text>
+  <text x="1430" y="250" fill="#D5B863" font-size="40" letter-spacing="3">Mg OSTEOCRETE</text>
+  <text x="1430" y="284" fill="#F1DC9C" font-size="23" letter-spacing="5">SOLID MAGNESIUM BONE BRIDGE</text>
 </g>
 <!-- LEFT: calcium -->
-<rect x="90" y="320" width="800" height="480" rx="40" fill="url(#mgx-trab)"/>
-<circle cx="490" cy="560" r="170" fill="#0b0806"/>
-<g clip-path="url(#mgx-cL)"><circle id="mgxLbone" cx="490" cy="560" r="170" fill="url(#mgx-new)" opacity="0"/><circle id="mgxLvoid" cx="490" cy="560" r="170" fill="#0b0806"/></g>
-<circle id="mgxLfill" cx="490" cy="560" r="0" fill="url(#mgx-pore)"/>
-<circle id="mgxLgap" cx="490" cy="560" r="173" fill="none" stroke="#000" stroke-width="7" opacity="0"/>
+<rect x="90" y="300" width="800" height="440" rx="40" fill="url(#mgx-trab)"/>
+<circle cx="490" cy="520" r="165" fill="#0b0806"/>
+<g clip-path="url(#mgx-cL)"><circle id="mgxLbone" cx="490" cy="520" r="165" fill="url(#mgx-new)" opacity="0"/><circle id="mgxLvoid" cx="490" cy="520" r="165" fill="#0b0806"/></g>
+<circle id="mgxLfill" cx="490" cy="520" r="0" fill="url(#mgx-pore)"/>
+<circle id="mgxLgap" cx="490" cy="520" r="168" fill="none" stroke="#000" stroke-width="7" opacity="0"/>
 <!-- RIGHT: magnesium -->
-<rect x="1030" y="320" width="800" height="480" rx="40" fill="url(#mgx-trab)"/>
-<circle cx="1430" cy="560" r="170" fill="#0b0806"/>
-<circle id="mgxRbone" cx="1430" cy="560" r="170" fill="url(#mgx-new)" opacity="0"/>
+<rect x="1030" y="300" width="800" height="440" rx="40" fill="url(#mgx-trab)"/>
+<circle cx="1430" cy="520" r="165" fill="#0b0806"/>
+<circle id="mgxRbone" cx="1430" cy="520" r="165" fill="url(#mgx-new)" opacity="0"/>
 <g id="mgxIons" clip-path="url(#mgx-boneR)"></g>
-<circle id="mgxRglow" cx="1430" cy="560" r="170" fill="none" stroke="#F1DC9C" stroke-width="22" filter="url(#mgx-glow)" opacity="0"/>
-<circle id="mgxRfill" cx="1430" cy="560" r="0" fill="url(#mgx-mg)"/>
-<circle id="mgxRedge" cx="1430" cy="560" r="170" fill="none" stroke="#fff4cc" stroke-width="5" opacity="0"/>
+<circle id="mgxRglow" cx="1430" cy="520" r="165" fill="none" stroke="#F1DC9C" stroke-width="22" filter="url(#mgx-glow)" opacity="0"/>
+<circle id="mgxRfill" cx="1430" cy="520" r="0" fill="url(#mgx-mg)"/>
+<circle id="mgxRedge" cx="1430" cy="520" r="165" fill="none" stroke="#fff4cc" stroke-width="5" opacity="0"/>
 <!-- screws -->
-<g id="mgxScrews">
-  <g transform="translate(150 560)"><rect x="0" y="-17" width="680" height="34" rx="6" fill="url(#mgx-steel)"/><path id="mgxThrL" d="" stroke="#4b5257" stroke-width="3"/><rect x="-34" y="-30" width="38" height="60" rx="8" fill="url(#mgx-steel)" stroke="#4b5257" stroke-width="2"/></g>
-  <g transform="translate(1090 560)"><rect x="0" y="-17" width="680" height="34" rx="6" fill="url(#mgx-steel)"/><path id="mgxThrR" d="" stroke="#4b5257" stroke-width="3"/><rect x="-34" y="-30" width="38" height="60" rx="8" fill="url(#mgx-steel)" stroke="#4b5257" stroke-width="2"/></g>
-</g>
-<rect id="mgxSbond" x="1260" y="539" width="340" height="42" rx="10" fill="none" stroke="#F1DC9C" stroke-width="8" filter="url(#mgx-soft)" opacity="0"/>
+<g transform="translate(150 520)"><rect x="0" y="-17" width="680" height="34" rx="6" fill="url(#mgx-steel)"/><path class="mgxThr" d="" stroke="#4b5257" stroke-width="3"/><rect x="-34" y="-30" width="38" height="60" rx="8" fill="url(#mgx-steel)" stroke="#4b5257" stroke-width="2"/></g>
+<g transform="translate(1090 520)"><rect x="0" y="-17" width="680" height="34" rx="6" fill="url(#mgx-steel)"/><path class="mgxThr" d="" stroke="#4b5257" stroke-width="3"/><rect x="-34" y="-30" width="38" height="60" rx="8" fill="url(#mgx-steel)" stroke="#4b5257" stroke-width="2"/></g>
+<rect id="mgxSbond" x="1262" y="499" width="336" height="42" rx="10" fill="none" stroke="#F1DC9C" stroke-width="8" filter="url(#mgx-soft)" opacity="0"/>
+<rect id="mgxSweep" x="1030" y="300" width="260" height="440" fill="url(#mgx-sweep)" clip-path="url(#mgx-boneR)" opacity="0"/>
 <!-- status chips and meters -->
 <g font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="800">
-  <rect x="90" y="830" width="800" height="64" fill="rgba(0,0,0,.6)" stroke="#5d656c" stroke-width="2"/>
-  <text id="mgxLchip" x="490" y="874" text-anchor="middle" fill="#e4e8eb" font-size="34" letter-spacing="2"></text>
-  <rect x="1030" y="830" width="800" height="64" fill="rgba(0,0,0,.6)" stroke="#D5B863" stroke-width="2"/>
-  <text id="mgxRchip" x="1430" y="874" text-anchor="middle" fill="#F1DC9C" font-size="34" letter-spacing="2"></text>
-  <text x="90" y="942" fill="#8f98a3" font-size="26" letter-spacing="4">FILLER DENSITY</text>
-  <rect x="420" y="922" width="470" height="26" fill="rgba(255,255,255,.08)"/><rect id="mgxLbar" x="420" y="922" width="470" height="26" fill="#8f98a3"/>
-  <text x="1030" y="942" fill="#D5B863" font-size="26" letter-spacing="4">IMPLANT DENSITY</text>
-  <rect x="1360" y="922" width="470" height="26" fill="rgba(255,255,255,.08)"/><rect id="mgxRbar" x="1360" y="922" width="470" height="26" fill="#D5B863"/>
-  <text x="960" y="1040" text-anchor="middle" fill="#7d776b" font-family="Barlow, Arial, sans-serif" font-weight="500" font-size="24">Schematic illustration. Not to scale.</text>
+  <rect x="90" y="770" width="800" height="62" fill="rgba(0,0,0,.6)" stroke="#5d656c" stroke-width="2"/>
+  <text id="mgxLchip" x="490" y="813" text-anchor="middle" fill="#e4e8eb" font-size="33" letter-spacing="2"></text>
+  <rect x="1030" y="770" width="800" height="62" fill="rgba(0,0,0,.6)" stroke="#D5B863" stroke-width="2"/>
+  <text id="mgxRchip" x="1430" y="813" text-anchor="middle" fill="#F1DC9C" font-size="33" letter-spacing="2"></text>
+  <text x="90" y="884" fill="#8f98a3" font-size="26" letter-spacing="4">FILLER DENSITY</text>
+  <rect x="420" y="864" width="470" height="26" fill="rgba(255,255,255,.08)"/><rect id="mgxLbar" x="420" y="864" width="470" height="26" fill="#8f98a3"/>
+  <text x="1030" y="884" fill="#D5B863" font-size="26" letter-spacing="4">IMPLANT DENSITY</text>
+  <rect x="1360" y="864" width="470" height="26" fill="rgba(255,255,255,.08)"/><rect id="mgxRbar" x="1360" y="864" width="470" height="26" fill="#D5B863"/>
+  <text x="960" y="1050" text-anchor="middle" fill="#6f6a60" font-family="Barlow, Arial, sans-serif" font-weight="500" font-size="20">Schematic illustration. Not to scale. Mg OsteoCrete is a bone void filler, not structural support.</text>
 </g>
 <!-- end card -->
 <g id="mgxEnd" opacity="0">
-  <rect width="1920" height="1080" fill="rgba(0,0,0,.86)"/>
+  <rect width="1920" height="1080" fill="rgba(0,0,0,.88)"/>
   <g font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="800" text-anchor="middle">
     <text x="960" y="430" fill="#fff" font-size="96" letter-spacing="2">NOT A SCAFFOLD.</text>
     <text x="960" y="545" fill="#D5B863" font-size="96" letter-spacing="2">A SOLID MAGNESIUM BONE BRIDGE.</text>
-    <text x="960" y="650" fill="#F1DC9C" font-size="48" letter-spacing="8">BONDS · SIGNALS · BUILDS BONE FROM THE OUTSIDE IN</text>
+    <text x="960" y="650" fill="#F1DC9C" font-size="46" letter-spacing="8">BONDS · SIGNALS · BUILDS BONE FROM THE OUTSIDE IN</text>
+    <text x="960" y="760" fill="#a39b8b" font-size="32" letter-spacing="6">Mg OSTEOCRETE · BONE SOLUTIONS · DISTRIBUTED BY LOTUS MEDICAL</text>
   </g>
 </g>
-</svg></div>
-      <div class="mgxcap" id="mgxCap"></div>
-      <div class="opctl"><button class="g" id="mgxPlay">❚❚ Pause</button><button id="mgxBack">‹ Step</button><button id="mgxFwd">Step ›</button><input type="range" id="mgxScrub" min="0" max="1000" value="0" aria-label="Scrub through the animation"><button id="mgxRe">↺ Replay</button></div>
-      <div class="opchap" id="mgxChap"><button data-t="0">Two fillers</button><button data-t="5">Implant</button><button data-t="10.5">Bond</button><button data-t="15">Mg²⁺ ions</button><button data-t="21">Outside in</button><button data-t="33">Bridged</button><button data-t="38">Summary</button></div>
+</svg><button class="opbig" id="mgxBig" aria-label="Play the film">▶</button></div>
+      <div class="opctl"><button class="g" id="mgxPlay">▶ Play</button><button id="mgxBack">‹ Step</button><button id="mgxFwd">Step ›</button><input type="range" id="mgxScrub" min="0" max="1000" value="0" aria-label="Scrub through the film"><button id="mgxRe">↺ Replay</button></div>
+      <div class="opchap" id="mgxChap"><button data-t="2.4">Implant</button><button data-t="5.4">Bond</button><button data-t="9">Mg²⁺ ions</button><button data-t="13.6">Outside in</button><button data-t="22.6">Bridged</button><button data-t="26.2">Summary</button></div>
     </div>
-    <p class="note rise d3">Calcium filler behavior is drawn from published descriptions of each material class. Mg OsteoCrete: Bone Solutions, Inc. Mg OsteoCrete is a bone void filler, not structural support.</p>
+    <audio id="mgxAudio" src="osteorod/procedure.m4a?v=25" preload="auto" playsinline></audio>
+    <p class="note rise d3">Calcium filler behavior is drawn from published descriptions of each material class. Mg OsteoCrete: Bone Solutions, Inc.</p>
   </div>
 <style>
 .mgx{width:min(100%,calc((100svh - 330px) * 1.7778));min-width:min(100%,520px);margin:14px auto 0;border:1px solid rgba(213,184,99,.35);background:#000;position:relative}
 .mgx .opstage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
 .mgx .opsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mgx .mgxcap{padding:12px 16px;min-height:3.2em;font-size:clamp(17px,1.8vw,22px);line-height:1.35;color:#eee;border-top:1px solid rgba(213,184,99,.28);background:#0b0a08}
-.mgx .mgxcap b{color:#D5B863}
+.mgx .opbig{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:44px;cursor:pointer;display:grid;place-items:center;z-index:3;animation:mgxpulse 1.8s infinite}
+@keyframes mgxpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.mgx.started .opbig{display:none}
 .mgx .opctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid rgba(213,184,99,.28);flex-wrap:wrap;background:#0b0a08}
 .mgx .opctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
 .mgx .opctl button.g{background:#D5B863;color:#000;border-color:#D5B863}
@@ -927,78 +934,75 @@ document.addEventListener('DOMContentLoaded',function(){
 .mgx .opchap{display:flex;flex-wrap:wrap;border-top:1px solid rgba(213,184,99,.28)}
 .mgx .opchap button{flex:1;background:transparent;border:0;border-right:1px solid rgba(213,184,99,.18);color:#cfc7b6;padding:10px 6px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:700;letter-spacing:.08em;font-size:15px;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .mgx .opchap button:last-child{border-right:0}
-.mgx .opchap button.on{background:#D5B863;color:#000}
-html.mini .mgx .mgxcap{font-size:23px}
+.mgx.started .opchap button.on{background:#D5B863;color:#000}
 html.mini .mgx .opctl button,html.mini .mgx .opchap button{font-size:18px}
-html.mini .mgx.fsbox .mgxcap{font-size:21px;min-height:0;padding:8px 14px}
-html.mini .mgx.fsbox>*{flex-shrink:0}
-html.mini .mgx.fsbox .opstage{width:min(100%,calc((100svh - 300px) * 1.7778))}
+@media (prefers-reduced-motion:reduce){.mgx .opbig{animation:none}}
 </style>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},svg=$('mgxSvg');if(!svg)return;
-  var NS='http://www.w3.org/2000/svg',END=46,CH=[0,5,10.5,15,21,33,38];
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var caps=[
-    '<b>Two kinds of void filler.</b> Calcium sulfate and calcium phosphate are porous scaffolds. Mg OsteoCrete is a solid, dense magnesium bone bridge.',
-    '<b>Implant.</b> Both fill the void around the screw.',
-    '<b>Bond.</b> Mg OsteoCrete bonds to bone and to metal as it sets. A calcium filler sits in the void with no bond.',
-    '<b>Mg²⁺ ions.</b> Where it touches bone, Mg OsteoCrete releases Mg²⁺ ions around its whole circumference. Magnesium signals osteoblasts to build bone.',
-    '<b>Outside in.</b> New bone forms at the surface and moves inward as the magnesium resorbs. What remains stays solid and dense. A porous calcium scaffold loses density as it dissolves, and bone has to find its way in through the pores.',
-    '<b>Bridged.</b> The magnesium is replaced by the patient’s own bone, and the screw is held in bone. Calcium sulfate can dissolve ahead of new bone and leave gaps. Calcium phosphate can linger as residual ceramic.',
-    '<b>Mg OsteoCrete.</b> Not a scaffold. A solid magnesium bone bridge that bonds, signals and builds bone from the outside in.'];
-  var chipsL=['Porous scaffold','Fills the void','No bond to bone or screw','Bone must grow in through pores','Dissolving. Density falling','Gaps or residual ceramic','Gaps or residual ceramic'];
-  var chipsR=['Solid and dense','Fills the void','Bonded to bone and screw','Mg²⁺ ions released','Bone forms outside in. Core stays solid','Bridged with the patient’s bone','Bridged with the patient’s bone'];
-  function thr(id){var d='';for(var x=40;x<680;x+=22)d+='M'+x+' -17 L'+(x+10)+' 17 ';$(id).setAttribute('d',d)}thr('mgxThrL');thr('mgxThrR');
+  var NS='http://www.w3.org/2000/svg',END=30,box=$('mgxPlayer'),pa=$('mgxAudio'),play=$('mgxPlay'),scrub=$('mgxScrub'),chap=[].slice.call(document.querySelectorAll('#mgxChap button'));
+  /* [start, end, kicker, headline, sub] */
+  var CAPS=[[0,2.4,'MAGNESIUM VS. CALCIUM','Two void fillers. Two different actions.','Calcium fillers are porous scaffolds. Mg OsteoCrete is a solid magnesium bone bridge.'],
+    [2.4,5.4,'IMPLANT','Both fill the void around the screw.',''],
+    [5.4,9,'BOND','Mg OsteoCrete bonds to bone and metal as it sets.','The calcium filler sits in the void. No bond.'],
+    [9,13.6,'Mg²⁺ SIGNAL','Mg²⁺ ions flow out around its whole circumference.','Magnesium signals osteoblasts to build bone where the implant touches it.'],
+    [13.6,22.6,'OUTSIDE IN','Bone builds from the outside in as the magnesium resorbs.','The core stays solid and dense. A porous calcium scaffold loses density as it dissolves.'],
+    [22.6,26.2,'BRIDGED','The patient’s own bone now holds the screw.','Calcium sulfate can dissolve ahead of new bone. Calcium phosphate can linger as residual ceramic.']];
+  var CHIP=[[0,'Porous scaffold','Solid and dense'],[2.4,'Fills the void','Fills the void'],[5.4,'No bond to bone or screw','Bonded to bone and screw'],[9,'Bone must grow in through pores','Mg²⁺ ions released'],[13.6,'Dissolving. Density falling','Bone forms outside in. Core stays solid'],[22.6,'Gaps or residual ceramic','Bridged with the patient’s bone']];
+  [].forEach.call(svg.querySelectorAll('.mgxThr'),function(p){var d='';for(var x=40;x<680;x+=22)d+='M'+x+' -17 L'+(x+10)+' 17 ';p.setAttribute('d',d)});
   var ionG=$('mgxIons'),ions=[];
-  for(var i=0;i<44;i++){var g=document.createElementNS(NS,'g'),c=document.createElementNS(NS,'circle');c.setAttribute('r',i%4===0?12:8);c.setAttribute('fill',i%4===0?'#ffffff':'#F6E3A6');c.setAttribute('stroke','#9C8236');c.setAttribute('stroke-width','2');g.appendChild(c);
-    if(i%7===0){var tx=document.createElementNS(NS,'text');tx.setAttribute('x',14);tx.setAttribute('y',8);tx.setAttribute('fill','#F1DC9C');tx.setAttribute('font-size','34');tx.setAttribute('stroke','#000');tx.setAttribute('stroke-width','5');tx.setAttribute('paint-order','stroke');tx.setAttribute('font-weight','800');tx.setAttribute('font-family','Barlow Condensed, Arial, sans-serif');tx.textContent='Mg²⁺';g.appendChild(tx)}
-    ionG.appendChild(g);ions.push({g:g,a:i/44*Math.PI*2+(i%3)*.05,ph:(i*0.618)%1,sp:.35+(i%5)*.06})}
+  for(var i=0;i<48;i++){var g=document.createElementNS(NS,'g'),c=document.createElementNS(NS,'circle');c.setAttribute('r',i%4===0?12:8);c.setAttribute('fill',i%4===0?'#ffffff':'#F6E3A6');c.setAttribute('stroke','#9C8236');c.setAttribute('stroke-width','2');g.appendChild(c);
+    if(i%6===0){var tx=document.createElementNS(NS,'text');tx.setAttribute('x',15);tx.setAttribute('y',9);tx.setAttribute('fill','#F1DC9C');tx.setAttribute('font-size','34');tx.setAttribute('font-weight','800');tx.setAttribute('stroke','#000');tx.setAttribute('stroke-width','5');tx.setAttribute('paint-order','stroke');tx.setAttribute('font-family','Barlow Condensed, Arial, sans-serif');tx.textContent='Mg²⁺';g.appendChild(tx)}
+    ionG.appendChild(g);ions.push({g:g,a:i/48*Math.PI*2+(i%3)*.05,ph:(i*0.618)%1,sp:.55+(i%5)*.08})}
   function cl(x){return Math.max(0,Math.min(1,x))}
   function ez(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
-  var t=0,playing=true,raf=null,last=null,stage=-1,cap=$('mgxCap'),scrub=$('mgxScrub'),pb=$('mgxPlay'),chs=[].slice.call(document.querySelectorAll('#mgxChap button'));
-  function render(){
-    var f=ez(cl((t-5.3)/2.6));
-    $('mgxLfill').setAttribute('r',(170*f).toFixed(1));
-    /* right: implant radius shrinks outside in */
-    var oi=ez(cl((t-21)/12)),rR=170*f*(1-oi);
-    $('mgxRfill').setAttribute('r',rR.toFixed(1));
-    $('mgxRbone').setAttribute('opacity',t>21?1:0);
-    var bond=cl((t-10.5)/1.2)*(t<38?1:0),pulse=.55+.45*Math.sin(t*5);
-    $('mgxRglow').setAttribute('opacity',(t>=10.5&&t<34?(t<15?bond*pulse:.35+.3*pulse):0).toFixed(2));
-    $('mgxRglow').setAttribute('r',Math.max(rR,2).toFixed(1));
-    $('mgxRedge').setAttribute('opacity',(t>=10.5&&t<33.5&&rR>4?.85:0));$('mgxRedge').setAttribute('r',Math.max(rR,1).toFixed(1));
-    $('mgxSbond').setAttribute('opacity',(t>=10.5&&t<21?bond*pulse:0).toFixed(2));
-    /* ions: from the current surface outward into the bone */
-    var ionOn=t>=15&&t<33.5?cl((t-15)/.8):0;
-    ions.forEach(function(o){var p=((t*o.sp)+o.ph)%1,r=rR+6+p*140,x=1430+Math.cos(o.a)*r,y=560+Math.sin(o.a)*r;
+  function A(id,k,v){$(id).setAttribute(k,v)}
+  function render(t){
+    var f=ez(cl((t-2.5)/2.2));A('mgxLfill','r',(165*f).toFixed(1));
+    var oi=ez(cl((t-13.6)/8.6)),rR=165*f*(1-oi);A('mgxRfill','r',rR.toFixed(1));
+    A('mgxRbone','opacity',t>13.6?1:0);
+    var bond=cl((t-5.6)/.8),pulse=.55+.45*Math.sin(t*6);
+    A('mgxRglow','opacity',(t>=5.6&&t<22.4?(t<9?bond*pulse:.35+.3*pulse):0).toFixed(2));A('mgxRglow','r',Math.max(rR,2).toFixed(1));
+    A('mgxRedge','opacity',t>=5.6&&t<22.3&&rR>4?.85:0);A('mgxRedge','r',Math.max(rR,1).toFixed(1));
+    A('mgxSbond','opacity',(t>=5.6&&t<13.6?bond*pulse:0).toFixed(2));
+    var ionOn=t>=9&&t<22.4?cl((t-9)/.6):0;
+    ions.forEach(function(o){var p=((t*o.sp)+o.ph)%1,r=rR+6+p*150,x=1430+Math.cos(o.a)*r,y=520+Math.sin(o.a)*r;
       o.g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');o.g.setAttribute('opacity',(ionOn*Math.min(1,(1-p)*1.6)*(rR>6?1:0)).toFixed(2))});
-    /* left: gap, slow ingrowth, dissolving scaffold */
-    $('mgxLgap').setAttribute('opacity',t>=10.5&&t<33?.95:0);
-    var lo=cl((t-21)/12);
-    $('mgxLfill').setAttribute('opacity',(1-.88*ez(lo)).toFixed(2));
-    $('mgxLbone').setAttribute('opacity',t>21?1:0);
-    $('mgxLvoid').setAttribute('r',(170-62*ez(lo)).toFixed(1));
-    $('mgxLbar').setAttribute('width',(470*(1-.85*ez(lo))).toFixed(1));
-    $('mgxEnd').setAttribute('opacity',cl((t-38)/.8).toFixed(2));
-    var st=0;for(var k=0;k<CH.length;k++)if(t>=CH[k])st=k;
-    if(st!==stage){stage=st;cap.innerHTML=caps[st];$('mgxLchip').textContent=chipsL[st];$('mgxRchip').textContent=chipsR[st];chs.forEach(function(b,j){b.classList.toggle('on',j===st)})}
-    scrub.value=Math.round(t/END*1000);
+    A('mgxLgap','opacity',t>=5.6&&t<22.4?.95:0);
+    var lo=cl((t-13.6)/9);
+    A('mgxLfill','opacity',(1-.88*ez(lo)).toFixed(2));A('mgxLbone','opacity',t>13.6?1:0);A('mgxLvoid','r',(165-60*ez(lo)).toFixed(1));
+    A('mgxLbar','width',(470*(1-.85*ez(lo))).toFixed(1));
+    var sw=cl((t-22.6)/1.6);A('mgxSweep','opacity',sw>0&&sw<1?1:0);A('mgxSweep','x',(1030+sw*800-130).toFixed(1));
+    var cur=null;CAPS.forEach(function(c){if(t>=c[0]&&t<c[1])cur=c});
+    if(cur){$('mgxCapK').textContent=cur[2];$('mgxCapH').textContent=cur[3];$('mgxCapS').textContent=cur[4];A('mgxCapG','opacity',Math.min(cur[0]===0?1:cl((t-cur[0])/.35),cl((cur[1]-t)/.35)).toFixed(2))}else A('mgxCapG','opacity',0);
+    var ch=CHIP[0];CHIP.forEach(function(c){if(t>=c[0])ch=c});$('mgxLchip').textContent=ch[1];$('mgxRchip').textContent=ch[2];
+    A('mgxEnd','opacity',cl((t-26.2)/.8).toFixed(2));
   }
-  function frame(ts){if(last==null)last=ts;t+=Math.min(.05,(ts-last)/1000);last=ts;if(t>=END)t=0;render();raf=requestAnimationFrame(frame)}
-  function start(){if(raf||reduce)return;last=null;raf=requestAnimationFrame(frame)}
-  function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
-  function setPlay(p){playing=p;pb.textContent=p?'❚❚ Pause':'▶ Play';if(p&&visible)start();else stop()}
-  pb.addEventListener('click',function(){setPlay(!playing)});
-  $('mgxRe').addEventListener('click',function(){t=0;render();setPlay(true)});
-  $('mgxBack').addEventListener('click',function(){var s=0;for(var k=0;k<CH.length;k++)if(CH[k]<t-.6)s=k;t=CH[s];render()});
-  $('mgxFwd').addEventListener('click',function(){for(var k=0;k<CH.length;k++)if(CH[k]>t+.05){t=CH[k];break}render()});
-  scrub.addEventListener('input',function(){t=scrub.value/1000*END;render()});
-  chs.forEach(function(b){b.addEventListener('click',function(){t=+b.getAttribute('data-t');render();setPlay(true)})});
-  var visible=false;
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;if(visible&&playing)start();else stop()})},{threshold:[.25]}).observe($('mgxPlayer'))}else{visible=true;start()}
-  if(reduce){t=34;playing=false;pb.textContent='▶ Play'}
-  render();
+  var t=0,playing=false,last=null,raf=null,visible=false;
+  function sOn(){return typeof soundOn==='undefined'?true:!!soundOn}
+  try{fetch(pa.getAttribute('src')).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b&&pa.paused){pa.src=URL.createObjectURL(b);pa.load()}}).catch(function(){})}catch(e){}
+  function syncAudio(){if(sOn()&&playing){try{pa.currentTime=Math.max(0,t);var q=pa.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}else{try{pa.pause()}catch(e){}}}
+  function ui(){play.textContent=playing?'❚❚ Pause':(t>=END-.05?'↺ Play again':'▶ Play');scrub.value=Math.round(t/END*1000);
+    var k=-1;chap.forEach(function(b,i){if(t>=+b.dataset.t-.01)k=i});chap.forEach(function(b,i){b.classList.toggle('on',i===k)})}
+  function frame(ts){
+    if(playing){if(sOn()&&!pa.paused&&!pa.ended&&pa.readyState>1){t=pa.currentTime}else if(last!=null){t+=Math.min(.05,(ts-last)/1000)}
+      if(t>=END){t=END;playing=false;try{pa.pause()}catch(e){}}}
+    last=ts;render(t);ui();raf=visible?requestAnimationFrame(frame):null}
+  function kick(){if(!raf&&visible){last=null;raf=requestAnimationFrame(frame)}}
+  function start(){box.classList.add('started');if(t>=END-.05)t=0;playing=true;syncAudio();kick()}
+  function pause(){playing=false;syncAudio();ui()}
+  function seek(nt){box.classList.add('started');t=Math.max(0,Math.min(END,nt));if(playing)syncAudio();render(t);ui()}
+  $('mgxBig').onclick=start;play.onclick=function(){playing?pause():start()};
+  $('mgxRe').onclick=function(){t=0;start()};
+  chap.forEach(function(b){b.onclick=function(){seek(+b.dataset.t+.05);if(!playing)start()}});
+  function stepTo(dir){var ts=[0].concat(chap.map(function(b){return +b.dataset.t}));var k=0;ts.forEach(function(x,i){if(t>=x-.01)k=i});
+    var n=dir>0?Math.min(ts.length-1,k+1):(t-ts[k]>1.2?k:Math.max(0,k-1));seek(ts[n]+.05);if(!playing)start()}
+  $('mgxFwd').onclick=function(){stepTo(1)};$('mgxBack').onclick=function(){stepTo(-1)};
+  scrub.oninput=function(){seek(scrub.value/1000*END)};
+  box.addEventListener('keydown',function(e){e.stopPropagation()});
+  render(0);ui();
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;if(visible)kick();else if(playing)pause()})},{threshold:[.25]}).observe(box)}else{visible=true;kick()}
 })();
 </script>
 </section>
