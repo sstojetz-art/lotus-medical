@@ -488,21 +488,23 @@ function Player(box,key){var P=this;P.box=box;P.sc=AN[key];P.svg=box.querySelect
  P.svg.querySelectorAll('text').forEach(function(t){t.dataset.orig=t.textContent});
  P.dots.innerHTML=P.sc.steps.map(function(){return '<i></i>'}).join('');
  box.querySelector('.rp').addEventListener('click',function(e){e.stopPropagation();P.reset();P.play()});
- box.addEventListener('click',function(){if(P.playing){P.next()}else{P.play()}})}
+ box.addEventListener('click',function(e){if(e.target.closest('button'))return;box.classList.add('fstarted');if(P.playing){P.pause()}else{P.play()}})}
 Player.prototype.clear=function(){this.gen++;this.timers.forEach(clearTimeout);this.timers=[];this.raf.forEach(cancelAnimationFrame);this.raf=[]};
 Player.prototype.reset=function(){var P=this;P.clear();P.playing=false;P.k=-1;P.box.classList.remove('done');try{P.svg.getAnimations({subtree:true}).forEach(function(a){a.cancel()})}catch(e){}
  P.svg.querySelectorAll('text[data-orig]').forEach(function(t){t.textContent=t.dataset.orig});P.cap.innerHTML='';[].forEach.call(P.dots.children,function(d){d.className=''})};
-Player.prototype.hold=function(i){var s=this.sc.steps[i];return Math.max(2300,900+words(s.c)*160)+(s.hold||0)*0.3};
+Player.prototype.hold=function(i){var s=this.sc.steps[i];return Math.max(1300,500+words(s.c)*85)+(s.hold||0)*0.15};
 Player.prototype.run=function(i,instant){var P=this,st=P.sc.steps[i],end=0;P.k=i;
  if(!instant){P.cap.classList.add('fade');setTimeout(function(){P.cap.innerHTML=st.c;P.cap.classList.remove('fade')},180);if(st.s)snd(st.s)}
  (st.a||[]).forEach(function(a){var e=P.act(a,instant);if(e>end)end=e});
  [].forEach.call(P.dots.children,function(d,j){d.className=j<i?'done':(j===i?'on':'');if(j===i)d.style.setProperty('--d',(Math.max(end+500,P.hold(i))/1000)+'s')});
  return end};
 Player.prototype.play=function(){var P=this,n=P.sc.steps.length;if(P.k>=n-1)P.reset();P.playing=true;var g=P.gen;
- (function nx(){if(g!==P.gen||!P.playing)return;var d=P.run(P.k+1,false);if(P.k>=n-1){P.timers.push(setTimeout(function(){if(g!==P.gen)return;P.playing=false;P.box.classList.add('done');[].forEach.call(P.dots.children,function(x){x.className='done'})},Math.max(d+400,P.hold(P.k))));return}
-  P.timers.push(setTimeout(nx,Math.max(d+500,P.hold(P.k))))})()};
+ if(P.held&&P.k>=0){P.held=0;try{P.svg.getAnimations({subtree:true}).forEach(function(a){if(a.playState==='paused')a.play()})}catch(e){}P.timers.push(setTimeout(function(){nx()},600));return}
+ P.held=0;nx();
+ function nx(){if(g!==P.gen||!P.playing)return;var d=P.run(P.k+1,false);if(P.k>=n-1){P.timers.push(setTimeout(function(){if(g!==P.gen)return;P.playing=false;P.box.classList.add('done');[].forEach.call(P.dots.children,function(x){x.className='done'})},Math.max(d+400,P.hold(P.k))));return}
+  P.timers.push(setTimeout(nx,Math.max(d+300,P.hold(P.k))))}};
 Player.prototype.next=function(){var P=this,n=P.sc.steps.length;if(P.k>=n-1)return;P.clear();P.playing=true;var k=P.k;P.reset();for(var j=0;j<=k;j++)P.run(j,true);P.k=k;P.play()};
-Player.prototype.pause=function(){this.playing=false;this.timers.forEach(clearTimeout);this.timers=[]};
+Player.prototype.pause=function(){var P=this;if(!P.playing)return;P.playing=false;P.timers.forEach(clearTimeout);P.timers=[];P.held=1;try{P.svg.getAnimations({subtree:true}).forEach(function(a){if(a.playState==='running')a.pause()})}catch(e){}};
 Player.prototype.act=function(a,instant){var P=this,sel=a[0],v=a[1],o=a[2]||{},els=P.svg.querySelectorAll(sel),d=instant?0:(o.d||0)*SPD,t=instant?1:(o.t||(v==='draw'?900:700))*SPD,opt={duration:t,delay:d,fill:'forwards',easing:o.e||'cubic-bezier(.45,0,.2,1)'};
  if(!instant&&o.s){var g=P.gen;P.timers.push(setTimeout(function(){if(g===P.gen)snd(o.s)},d))}
  els.forEach(function(el){function A(kf,ex){var oo=Object.assign({},opt,ex||{});try{return el.animate(kf,oo)}catch(e){try{delete oo.composite;return el.animate(kf,oo)}catch(e2){}}}
@@ -518,7 +520,7 @@ Player.prototype.act=function(a,instant){var P=this,sel=a[0],v=a[1],o=a[2]||{},e
   else if(v==='text'){if(instant)el.textContent=o.to;else{var g2=P.gen;P.timers.push(setTimeout(function(){if(g2===P.gen)el.textContent=o.to},d))}}
   else if(v==='num'){var f=o.from||0,to=o.to,u=o.u||'',dec=o.dec||0;if(instant)el.textContent=to.toFixed(dec)+u;else{var g3=P.gen,s0=null;P.timers.push(setTimeout(function(){function fr(ts){if(g3!==P.gen)return;if(s0==null)s0=ts;var p=Math.min(1,(ts-s0)/t);el.textContent=(f+(to-f)*p).toFixed(dec)+u;if(p<1)P.raf.push(requestAnimationFrame(fr))}P.raf.push(requestAnimationFrame(fr))},d))}}});
  return v==='glow'?d+(o.t||650)*SPD*(o.n||2):d+t};
-var players={};document.querySelectorAll('.an[data-an]').forEach(function(b){players[b.dataset.an]=new Player(b,b.dataset.an)});
+var players={};document.querySelectorAll('.an[data-an]').forEach(function(b){players[b.dataset.an]=new Player(b,b.dataset.an)});window.MGPLAYERS=players;
 function count(el,delay){var to=+el.dataset.to,u=el.dataset.u||'',pre=el.dataset.pre||'',s0=null;setTimeout(function(){function fr(ts){if(s0==null)s0=ts;var p=Math.min(1,(ts-s0)/1300);p=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*p)+u;if(p<1)requestAnimationFrame(fr)}requestAnimationFrame(fr)},delay)}
 var panels=[].slice.call(document.querySelectorAll('.panel')),nav=document.getElementById('nav');
 nav.innerHTML=panels.map(function(p,i){return '<button aria-label="'+p.dataset.name+'"></button>'}).join('');
@@ -530,7 +532,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
  if(n==='Home'){p.classList.add('in');p.querySelectorAll('.cnt').forEach(function(c,k){count(c,1100+k*250)})}
  p.querySelectorAll('.evc .cnt').forEach(function(c,k){count(c,300+k*300)});
  Object.keys(players).forEach(function(k){if(p.dataset.an!==k)players[k].pause()});
- var k=p.dataset.an;if(k&&players[k]&&!reduce){var P=players[k];setTimeout(function(){if(cur===p&&!P.playing&&!P.box.classList.contains('done')){P.reset();P.play()}},500)}
+ var k=p.dataset.an;
  if(k&&players[k]&&reduce){var Q=players[k];Q.reset();for(var j=0;j<Q.sc.steps.length;j++)Q.run(j,true);Q.cap.innerHTML=Q.sc.steps[Q.sc.steps.length-1].c}
 })},{threshold:[.55]});
 panels.forEach(function(p){io.observe(p)});
@@ -541,4 +543,70 @@ for(var i=0;i<90;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1
 (function fr(){cx.clearRect(0,0,W,H);pts.forEach(function(q){q.y-=q.v;q.a+=.02;if(q.y<-.02){q.y=1.02;q.x=Math.random()}var al=.25+.35*Math.sin(q.a);cx.beginPath();cx.arc(q.x*W,q.y*H,q.r*devicePixelRatio,0,7);cx.fillStyle='rgba(213,184,99,'+al+')';cx.fill()});if(!reduce)requestAnimationFrame(fr)})();
 })();
 </script>
-<script src="../share.js?v=3" defer></script></body></html>
+<script src="../share.js?v=3" defer></script><!-- FILM CONTROLS (12/14/2026): every animation plays from one Play button, straight through, like the TTC nail film -->
+<style id="film-ctl">
+.fbig{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
+@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.fstarted .fbig{display:none}
+.fctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(213,184,99,.28);border-top:0;background:#0b0a08;flex-wrap:wrap}
+.fctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.fctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.fctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+html.mini .fctl button{font-size:19px;padding:10px 16px}
+.an [data-an="prev"],.an [data-an="next"]{display:none!important}
+.an .an-dots{pointer-events:none}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 260px) * 1.7778))!important}
+@media (prefers-reduced-motion:reduce){.fbig{animation:none}}
+</style>
+<script>
+(function(){
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function bar(){var b=el('div','fctl'),p=el('button','g fplay','▶ Play'),r=el('button','fre','↺ Replay'),s=el('input','fscrub');
+    p.type='button';r.type='button';s.type='range';s.min=0;s.max=1000;s.value=0;s.setAttribute('aria-label','Scrub through the animation');
+    b.appendChild(p);b.appendChild(s);b.appendChild(r);return {bar:b,play:p,re:r,scrub:s}}
+  function big(host,attr){var b=el('button','fbig','▶');b.type='button';b.setAttribute('aria-label','Play the animation');if(attr)b.setAttribute('data-an','play');
+    if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(b);return b}
+  /* 1. moving diagrams with step buttons (FibFix, OsteoCrete, Shark Screw, Integrity) */
+  var A=window.SIMAPI,s=document.getElementById('sim');
+  if(A&&A.get&&s){
+    var sim=s.classList.contains('sim')?s:s.closest('.sim'),box=sim.parentElement,hud=box.querySelector('.hud'),c=bar(),bg=big(sim),started=false;
+    box.setAttribute('data-own-snd','1');
+    (hud||sim).insertAdjacentElement('afterend',c.bar);
+    function go(){window.SIMGO=1;started=true;sim.classList.add('fstarted')}
+    function play(){var g=A.get();if(!started||g[0]>=g[1]-.05){A.stop();A.set(0)}go();A.start(true)}
+    bg.onclick=function(e){e.stopPropagation();play()};
+    c.play.onclick=function(){A.running()?A.stop():play()};
+    c.re.onclick=function(){A.stop();A.set(0);go();A.start(true)};
+    c.scrub.oninput=function(){var g=A.get();A.stop();go();A.set(c.scrub.value/1000*g[1])};
+    sim.addEventListener('click',function(e){if(e.target.closest('button'))return;if(!started)play();else c.play.onclick()});
+    var wrap=sim.closest('.wrap');
+    if(wrap)wrap.addEventListener('click',function(e){if(e.target.closest('.sb'))go()},true);
+    setInterval(function(){var g=A.get(),on=A.running();c.play.textContent=on?'❚❚ Pause':(started&&g[0]>=g[1]-.05?'↺ Play again':'▶ Play');if(started)c.scrub.value=Math.round(g[0]/g[1]*1000)},150);
+  }
+  /* 2. OsteoCrete filler chart */
+  var C=window.CMPAPI,cmp=document.getElementById('cmp');
+  if(C&&cmp){
+    var csim=cmp.closest('.sim'),cc=bar(),cb=big(csim);cc.scrub.style.display='none';
+    csim.insertAdjacentElement('afterend',cc.bar);csim.parentElement.setAttribute('data-own-snd','1');
+    function cgo(){csim.classList.add('fstarted')}
+    cb.onclick=function(e){e.stopPropagation();cgo();C.play(true)};
+    cc.play.onclick=function(){cgo();C.on()?C.pause():C.play(false)};
+    cc.re.onclick=function(){cgo();C.play(true)};
+    csim.addEventListener('click',function(e){if(e.target.closest('button'))return;cc.play.onclick()});
+    setInterval(function(){cc.play.textContent=C.on()?'❚❚ Pause':(C.done()?'↺ Play again':'▶ Play')},150);
+  }
+  /* 3. MagnetOs step players: one button, straight through */
+  var MP=window.MGPLAYERS;
+  if(MP){Object.keys(MP).forEach(function(k){var P=MP[k],b=P.box,w=b.querySelector('.svgw')||b,c=bar(),bg=big(w,true);c.scrub.style.display='none';
+    c.play.setAttribute('data-an','play');c.re.setAttribute('data-an','replay');
+    b.insertAdjacentElement('beforeend',c.bar);
+    [bg,c.play,c.re].forEach(function(x){x.addEventListener('click',function(e){e.stopPropagation()})});
+    function st(){b.classList.add('fstarted')}
+    bg.addEventListener('click',function(){st();P.play()});
+    c.play.addEventListener('click',function(){st();P.playing?P.pause():P.play()});
+    c.re.addEventListener('click',function(){st();P.reset();P.play()});
+    var rp=b.querySelector('.rp');if(rp)rp.style.display='none';
+    setInterval(function(){c.play.textContent=P.playing?'❚❚ Pause':(b.classList.contains('done')?'↺ Play again':'▶ Play')},150)})}
+})();
+</script>
+</body></html>

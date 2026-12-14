@@ -635,6 +635,7 @@ function AnPlayer(box,sc){
     else if(b.dataset.an==='replay'){box.classList.add('started');P.reset();P.play()}
     else if(b.dataset.anGo!=null){box.classList.add('started');P.pause();P.go(+b.dataset.anGo)}});
   box.addEventListener('keydown',function(e){e.stopPropagation()});
+  var stg=box.querySelector('.an-stage');if(stg)stg.addEventListener('click',function(e){if(e.target.closest('button'))return;box.classList.add('started');P.playing?P.pause():P.play()});
   P.ui();
 }
 AnPlayer.prototype.clear=function(){this.gen++;this.timers.forEach(clearTimeout);this.timers=[];(this.raf||[]).forEach(cancelAnimationFrame);this.raf=[]};
@@ -651,9 +652,11 @@ AnPlayer.prototype.run=function(i,instant){var P=this,st=P.sc.steps[i],end=0;P.k
 AnPlayer.prototype.after=function(end){var P=this,g=P.gen;P.timers.push(setTimeout(function(){if(g!==P.gen)return;anSnd('chime');P.playing=false;P.ui()},end+150))};
 /* paced for reading: each step holds for its words and its motion */
 AnPlayer.prototype.play=function(){var P=this,n=P.sc.steps.length;if(P.k>=n-1)P.reset();P.playing=true;P.ui();var g=P.gen;
-  (function nx(){if(g!==P.gen||!P.playing)return;if(P.k>=n-1)return;var d=P.run(P.k+1,false);var w=P.sc.steps[P.k].c.replace(/<[^>]+>/g,'').split(/\s+/).length;
-   var hold=Math.max((2400+w*260)*SPD,d+1400*SPD);if(P.k<n-1)P.timers.push(setTimeout(nx,hold))})()};
-AnPlayer.prototype.pause=function(){var P=this;if(!P.playing)return;P.playing=false;P.timers.forEach(clearTimeout);P.timers=[];P.ui()};
+  if(P.held){P.held=0;try{P.svg.getAnimations({subtree:true}).forEach(function(a){if(a.playState==='paused')a.play()})}catch(e){}if(P.k>=0){P.timers.push(setTimeout(function nx2(){nx()},600));}}
+  if(P.k<0||!P.timers.length)(function(){nx()})();
+  function nx(){if(g!==P.gen||!P.playing)return;if(P.k>=n-1)return;var d=P.run(P.k+1,false);var w=P.sc.steps[P.k].c.replace(/<[^>]+>/g,'').split(/\s+/).length;
+   var hold=Math.max(d+250,600+w*75);if(P.k<n-1)P.timers.push(setTimeout(nx,hold))}};
+AnPlayer.prototype.pause=function(){var P=this;if(!P.playing)return;P.playing=false;P.timers.forEach(clearTimeout);P.timers=[];P.held=1;try{P.svg.getAnimations({subtree:true}).forEach(function(a){if(a.playState==='running')a.pause()})}catch(e){}P.ui()};
 AnPlayer.prototype.act=function(a,instant){
   var P=this,sel=a[0],v=a[1],o=a[2]||{},els=P.svg.querySelectorAll(sel),d=instant?0:(o.d||0)*SPD,t=instant?1:(o.t||(v==='draw'?900:700))*SPD,ease=o.e||'cubic-bezier(.45,0,.2,1)',opt={duration:t,delay:d,fill:'forwards',easing:ease};
   if(!instant&&o.s){var g=P.gen;P.timers.push(setTimeout(function(){if(g===P.gen)anSnd(o.s)},d))}
@@ -687,7 +690,7 @@ AnPlayer.prototype.act=function(a,instant){
   window.OrEnter=function(p){
     var n=p.getAttribute('data-name');snd(n==='Home'?'boom':(n==='Lotus Medical'?'chime':'whoosh'));
     Object.keys(players).forEach(function(k){if(p.dataset.an!==k)players[k].pause()});
-    var a=p.dataset.an;if(a&&players[a]&&!reduce){var P=players[a];setTimeout(function(){if(!P.playing){P.box.classList.add('started');P.reset();P.play()}},450)}
+    
     if(n==='The evidence')evRun();
     if(n==='Access'){var e=document.getElementById('accN');count(e,0,100,0,'',1600,400)}
   };
@@ -695,5 +698,71 @@ AnPlayer.prototype.act=function(a,instant){
 
 </script>
 <script src="../share.js?v=3" defer></script>
+<!-- FILM CONTROLS (12/14/2026): every animation plays from one Play button, straight through, like the TTC nail film -->
+<style id="film-ctl">
+.fbig{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
+@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.fstarted .fbig{display:none}
+.fctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(213,184,99,.28);border-top:0;background:#0b0a08;flex-wrap:wrap}
+.fctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.fctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.fctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+html.mini .fctl button{font-size:19px;padding:10px 16px}
+.an [data-an="prev"],.an [data-an="next"]{display:none!important}
+.an .an-dots{pointer-events:none}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 260px) * 1.7778))!important}
+@media (prefers-reduced-motion:reduce){.fbig{animation:none}}
+</style>
+<script>
+(function(){
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function bar(){var b=el('div','fctl'),p=el('button','g fplay','▶ Play'),r=el('button','fre','↺ Replay'),s=el('input','fscrub');
+    p.type='button';r.type='button';s.type='range';s.min=0;s.max=1000;s.value=0;s.setAttribute('aria-label','Scrub through the animation');
+    b.appendChild(p);b.appendChild(s);b.appendChild(r);return {bar:b,play:p,re:r,scrub:s}}
+  function big(host,attr){var b=el('button','fbig','▶');b.type='button';b.setAttribute('aria-label','Play the animation');if(attr)b.setAttribute('data-an','play');
+    if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(b);return b}
+  /* 1. moving diagrams with step buttons (FibFix, OsteoCrete, Shark Screw, Integrity) */
+  var A=window.SIMAPI,s=document.getElementById('sim');
+  if(A&&A.get&&s){
+    var sim=s.classList.contains('sim')?s:s.closest('.sim'),box=sim.parentElement,hud=box.querySelector('.hud'),c=bar(),bg=big(sim),started=false;
+    box.setAttribute('data-own-snd','1');
+    (hud||sim).insertAdjacentElement('afterend',c.bar);
+    function go(){window.SIMGO=1;started=true;sim.classList.add('fstarted')}
+    function play(){var g=A.get();if(!started||g[0]>=g[1]-.05){A.stop();A.set(0)}go();A.start(true)}
+    bg.onclick=function(e){e.stopPropagation();play()};
+    c.play.onclick=function(){A.running()?A.stop():play()};
+    c.re.onclick=function(){A.stop();A.set(0);go();A.start(true)};
+    c.scrub.oninput=function(){var g=A.get();A.stop();go();A.set(c.scrub.value/1000*g[1])};
+    sim.addEventListener('click',function(e){if(e.target.closest('button'))return;if(!started)play();else c.play.onclick()});
+    var wrap=sim.closest('.wrap');
+    if(wrap)wrap.addEventListener('click',function(e){if(e.target.closest('.sb'))go()},true);
+    setInterval(function(){var g=A.get(),on=A.running();c.play.textContent=on?'❚❚ Pause':(started&&g[0]>=g[1]-.05?'↺ Play again':'▶ Play');if(started)c.scrub.value=Math.round(g[0]/g[1]*1000)},150);
+  }
+  /* 2. OsteoCrete filler chart */
+  var C=window.CMPAPI,cmp=document.getElementById('cmp');
+  if(C&&cmp){
+    var csim=cmp.closest('.sim'),cc=bar(),cb=big(csim);cc.scrub.style.display='none';
+    csim.insertAdjacentElement('afterend',cc.bar);csim.parentElement.setAttribute('data-own-snd','1');
+    function cgo(){csim.classList.add('fstarted')}
+    cb.onclick=function(e){e.stopPropagation();cgo();C.play(true)};
+    cc.play.onclick=function(){cgo();C.on()?C.pause():C.play(false)};
+    cc.re.onclick=function(){cgo();C.play(true)};
+    csim.addEventListener('click',function(e){if(e.target.closest('button'))return;cc.play.onclick()});
+    setInterval(function(){cc.play.textContent=C.on()?'❚❚ Pause':(C.done()?'↺ Play again':'▶ Play')},150);
+  }
+  /* 3. MagnetOs step players: one button, straight through */
+  var MP=window.MGPLAYERS;
+  if(MP){Object.keys(MP).forEach(function(k){var P=MP[k],b=P.box,w=b.querySelector('.svgw')||b,c=bar(),bg=big(w,true);c.scrub.style.display='none';
+    c.play.setAttribute('data-an','play');c.re.setAttribute('data-an','replay');
+    b.insertAdjacentElement('beforeend',c.bar);
+    [bg,c.play,c.re].forEach(function(x){x.addEventListener('click',function(e){e.stopPropagation()})});
+    function st(){b.classList.add('fstarted')}
+    bg.addEventListener('click',function(){st();P.play()});
+    c.play.addEventListener('click',function(){st();P.playing?P.pause():P.play()});
+    c.re.addEventListener('click',function(){st();P.reset();P.play()});
+    var rp=b.querySelector('.rp');if(rp)rp.style.display='none';
+    setInterval(function(){c.play.textContent=P.playing?'❚❚ Pause':(b.classList.contains('done')?'↺ Play again':'▶ Play')},150)})}
+})();
+</script>
 </body>
 </html>
