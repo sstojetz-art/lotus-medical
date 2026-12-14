@@ -473,54 +473,6 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="heroimg pop d3"><div class="glow"></div><img src="img/kits.webp" alt="Mg OsteoCrete and Mg OsteoInject kits"></div>
   </div>
 </section>
-
-<section class="panel" data-name="The compromise">
-  <div class="wrap">
-    <div class="workhead">
-      <div><div class="eyebrow rise">The problem</div><h2 class="rise d1">Every void filler <span class="gold">forces a compromise.</span></h2></div>
-      <div class="stagebtns rise d2" id="cmpBtns" role="group" aria-label="Choose a filler"><button class="sb" data-m="0"><small>Bone cement</small>PMMA</button><button class="sb" data-m="1"><small>Too fast</small>Ca Sulfate</button><button class="sb" data-m="2"><small>Too slow</small>Ca Phosphate</button><button class="sb" data-m="3"><small>Matched</small>Mg OsteoCrete</button></div>
-    </div>
-    <div class="rise d2 cmpgrid">
-      <div class="sim"><svg viewBox="0 0 1000 440" id="cmp" role="img" aria-label="Filler remaining against new bone over twelve months">
-        <defs><linearGradient id="nbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D2" stop-opacity=".28"/><stop offset="1" stop-color="#EFE6D2" stop-opacity=".02"/></linearGradient>
-        <linearGradient id="gapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4473d" stop-opacity=".45"/><stop offset="1" stop-color="#c4473d" stop-opacity=".08"/></linearGradient></defs>
-        <g id="cmpGrid" stroke="rgba(255,255,255,.08)" stroke-width="1"></g>
-        <path id="nbArea" fill="url(#nbg)"/>
-        <path id="nbLine" fill="none" stroke="#EFE6D2" stroke-width="3" stroke-dasharray="8 7"/>
-        <path id="gap" fill="url(#gapg)" opacity="0"/>
-        <path id="mLine" fill="none" stroke="#D5B863" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        <g id="mPts"></g>
-        <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" letter-spacing="2" font-size="18" fill="#a39b8b" id="cmpAxes"></g>
-        <text id="nbLbl" x="958" y="100" text-anchor="end" fill="#EFE6D2" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" letter-spacing="3">NEW BONE</text>
-        <text id="gapLbl" x="160" y="300" fill="#ff8a7d" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" letter-spacing="2" opacity="0">VOID BEFORE NEW BONE ARRIVES</text>
-      </svg><div class="prog"><i id="cmpProg"></i></div></div>
-      <div class="cmpside">
-        <div class="k">Filler remaining</div>
-        <div class="v" id="cmpName">PMMA</div>
-        <div class="badge2" id="cmpBadge">70&ndash;80&deg;C cure</div>
-        <p id="cmpTxt">Permanent and inert. It cures hot, releases monomer, never resorbs and must be drilled or chiseled out at revision.</p>
-        <figure class="cap2" id="cap2"><img src="img/cap2yr.webp" alt="Tibial plateau radiographs two years after calcium phosphate"><figcaption>Calcium phosphate, 2 years out. Not reabsorbed. <span>Robert Wetzel, MD</span></figcaption></figure>
-      </div>
-    </div>
-    <p class="note rise d4">Comparator curves are schematic, drawn from published descriptions of each material. Gold points are Mg OsteoCrete&rsquo;s mean radiographic resorption from Magister et al., <i>Injury</i> 2022.</p>
-  </div>
-</section>
-
-<section class="panel" data-name="Magnesium">
-  <div class="bg"></div><canvas class="ions" data-n="70"></canvas><div class="vig"></div>
-  <div class="wrap">
-    <div class="eyebrow rise">The magnesium difference</div>
-    <h2 class="rise d1">Built from what bone <span class="gold">already uses.</span></h2>
-    <div class="split mgsplit">
-      <div class="bigstat pop d2"><b><span class="count" data-to="50">0</span>&ndash;<span class="count" data-to="60">0</span><small>%</small></b><span>of the body&rsquo;s magnesium is stored in bone, its main reservoir (NIH).</span></div>
-      <div>
-        <p class="lede rise d2" style="margin-top:0">Magnesium shapes hydroxyapatite crystal formation, promotes osteoblast adhesion and proliferation, and helps determine bone strength. Its deficiency is tied to poor bone quality and osteoporosis.</p>
-        <div class="feats f3"><div class="ft rise d3 hl"><div class="n">CHEMISTRY</div><h3>pH-neutral</h3><p>No acidic by-product.</p></div><div class="ft rise d4 hl"><div class="n">SET</div><h3>Low exotherm</h3><p>No heat and no monomer of PMMA.</p></div><div class="ft rise d5 hl"><div class="n">BIOLOGY</div><h3>Non-reactive</h3><p>Biocompatible. Nothing toxic to clear.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- MAGNESIUM VS CALCIUM film (added 12/14/2026; continuous film like the OsteoRod procedure films) -->
 <section class="panel" data-name="Magnesium vs calcium">
   <div class="wrap">
@@ -689,6 +641,55 @@ html.mini .mgx .opctl button,html.mini .mgx .opchap button{font-size:18px}
 })();
 </script>
 </section>
+
+
+<section class="panel" data-name="The compromise">
+  <div class="wrap">
+    <div class="workhead">
+      <div><div class="eyebrow rise">The problem</div><h2 class="rise d1">Every void filler <span class="gold">forces a compromise.</span></h2></div>
+      <div class="stagebtns rise d2" id="cmpBtns" role="group" aria-label="Choose a filler"><button class="sb" data-m="0"><small>Bone cement</small>PMMA</button><button class="sb" data-m="1"><small>Too fast</small>Ca Sulfate</button><button class="sb" data-m="2"><small>Too slow</small>Ca Phosphate</button><button class="sb" data-m="3"><small>Matched</small>Mg OsteoCrete</button></div>
+    </div>
+    <div class="rise d2 cmpgrid">
+      <div class="sim"><svg viewBox="0 0 1000 440" id="cmp" role="img" aria-label="Filler remaining against new bone over twelve months">
+        <defs><linearGradient id="nbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE6D2" stop-opacity=".28"/><stop offset="1" stop-color="#EFE6D2" stop-opacity=".02"/></linearGradient>
+        <linearGradient id="gapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4473d" stop-opacity=".45"/><stop offset="1" stop-color="#c4473d" stop-opacity=".08"/></linearGradient></defs>
+        <g id="cmpGrid" stroke="rgba(255,255,255,.08)" stroke-width="1"></g>
+        <path id="nbArea" fill="url(#nbg)"/>
+        <path id="nbLine" fill="none" stroke="#EFE6D2" stroke-width="3" stroke-dasharray="8 7"/>
+        <path id="gap" fill="url(#gapg)" opacity="0"/>
+        <path id="mLine" fill="none" stroke="#D5B863" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <g id="mPts"></g>
+        <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" letter-spacing="2" font-size="18" fill="#a39b8b" id="cmpAxes"></g>
+        <text id="nbLbl" x="958" y="100" text-anchor="end" fill="#EFE6D2" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" letter-spacing="3">NEW BONE</text>
+        <text id="gapLbl" x="160" y="300" fill="#ff8a7d" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="22" letter-spacing="2" opacity="0">VOID BEFORE NEW BONE ARRIVES</text>
+      </svg><div class="prog"><i id="cmpProg"></i></div></div>
+      <div class="cmpside">
+        <div class="k">Filler remaining</div>
+        <div class="v" id="cmpName">PMMA</div>
+        <div class="badge2" id="cmpBadge">70&ndash;80&deg;C cure</div>
+        <p id="cmpTxt">Permanent and inert. It cures hot, releases monomer, never resorbs and must be drilled or chiseled out at revision.</p>
+        <figure class="cap2" id="cap2"><img src="img/cap2yr.webp" alt="Tibial plateau radiographs two years after calcium phosphate"><figcaption>Calcium phosphate, 2 years out. Not reabsorbed. <span>Robert Wetzel, MD</span></figcaption></figure>
+      </div>
+    </div>
+    <p class="note rise d4">Comparator curves are schematic, drawn from published descriptions of each material. Gold points are Mg OsteoCrete&rsquo;s mean radiographic resorption from Magister et al., <i>Injury</i> 2022.</p>
+  </div>
+</section>
+
+<section class="panel" data-name="Magnesium">
+  <div class="bg"></div><canvas class="ions" data-n="70"></canvas><div class="vig"></div>
+  <div class="wrap">
+    <div class="eyebrow rise">The magnesium difference</div>
+    <h2 class="rise d1">Built from what bone <span class="gold">already uses.</span></h2>
+    <div class="split mgsplit">
+      <div class="bigstat pop d2"><b><span class="count" data-to="50">0</span>&ndash;<span class="count" data-to="60">0</span><small>%</small></b><span>of the body&rsquo;s magnesium is stored in bone, its main reservoir (NIH).</span></div>
+      <div>
+        <p class="lede rise d2" style="margin-top:0">Magnesium shapes hydroxyapatite crystal formation, promotes osteoblast adhesion and proliferation, and helps determine bone strength. Its deficiency is tied to poor bone quality and osteoporosis.</p>
+        <div class="feats f3"><div class="ft rise d3 hl"><div class="n">CHEMISTRY</div><h3>pH-neutral</h3><p>No acidic by-product.</p></div><div class="ft rise d4 hl"><div class="n">SET</div><h3>Low exotherm</h3><p>No heat and no monomer of PMMA.</p></div><div class="ft rise d5 hl"><div class="n">BIOLOGY</div><h3>Non-reactive</h3><p>Biocompatible. Nothing toxic to clear.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section class="panel" data-name="Watch it work">
   <div class="wrap">
