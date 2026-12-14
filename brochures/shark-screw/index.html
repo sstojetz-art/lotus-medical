@@ -439,7 +439,7 @@ document.addEventListener('DOMContentLoaded',function(){
     tg.style.width='4px';if(isSvg)tg.style.height=(4/ar)+'px';
     var used=0;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;var r=c.getBoundingClientRect();used+=r.height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});
     var bs=getComputedStyle(b),padV=parseFloat(bs.paddingTop)+parseFloat(bs.paddingBottom),padH=parseFloat(bs.paddingLeft)+parseFloat(bs.paddingRight);
-    var availH=window.innerHeight-padV-used-30,availW=b.clientWidth-padH-2,w=Math.max(200,Math.min(availW,availH*ar));
+    var availH=window.innerHeight-padV-used-30,availW=b.clientWidth-padH-2,pw=tg.parentElement&&tg.parentElement!==b?tg.parentElement.getBoundingClientRect().width:0;if(pw>80)availW=Math.min(availW,pw);var w=Math.max(200,Math.min(availW,availH*ar));
     tg.style.width=w+'px';tg.style.margin='0 auto';tg.style.display='block';if(isSvg)tg.style.height=(w/ar)+'px';var ch=padV;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;ch+=c.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});var left=window.innerHeight-ch;if(left>2)b.style.setProperty('padding-top',(parseFloat(bs.paddingTop)+left/2)+'px','important')}
   function shut(){var b=cur;if(!b)return;cur=null;b.classList.remove('fsbox');b.style.removeProperty('padding-top');H.classList.remove('fs-on');
     var tg=target(b);['width','height','maxWidth','maxHeight','margin','display'].forEach(function(k){tg.style[k]=''});
@@ -979,8 +979,8 @@ document.addEventListener('DOMContentLoaded',function(){
       if(st!==stage){stage=st;cap.textContent=caps[st];btns.forEach(function(b,k){b.classList.toggle('on',k===st)})}
     }
     function frame(ts){if(last==null)last=ts;t+=Math.min(.05,(ts-last)/1000);last=ts;if(t>=T[4]){t=T[4];render();raf=null;return}render();raf=requestAnimationFrame(frame)}
-    btns.forEach(function(b,k){b.addEventListener('click',function(){t=T[k]+(k===2?0:0);render();if(!raf&&!reduce)start(true)})});
-    function start(keep){if(!window.SIMGO)return;if(reduce){t=T[3];render();return}if(raf)return;last=null;if(!keep)t=0;raf=requestAnimationFrame(frame)}
+    btns.forEach(function(b,k){b.addEventListener('click',function(){t=T[k]+(k===2?0:0);render();if(!raf)start(true)})});
+    function start(keep){if(!window.SIMGO)return;if(false){t=T[3];render();return}if(raf)return;last=null;if(!keep)t=0;raf=requestAnimationFrame(frame)}
     function stop(){if(raf)cancelAnimationFrame(raf);raf=null}
     t=T[2]+2;render(); /* resting frame: mid-remodel, everything visible */
     return{start:start,stop:stop,get:function(){return[t,T[4]]},set:function(x){t=x;render()},running:function(){return !!raf}};
@@ -1320,6 +1320,15 @@ html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 260px) * 1.7778))!impor
     ct.addEventListener('click',function(){var on=ci.findIndex(function(i){return i.classList.contains('on')});open(cs,on<0?0:on)});
     tabs.forEach(function(b,j){b.addEventListener('click',function(){open(cs,j)})});
   }
+  /* 1st MTP fusion films */
+  var xr=document.querySelector('.xray');
+  if(xr){var mi=xr.querySelector('img:not(.throb)');var ms=[{src:mi.getAttribute('src'),alt:mi.alt,cap:'1st MTP fusion \u00b7 AP and lateral',sub:'Dorsal plate with a Shark Screw across the fusion. Shark Screw circled.'}];
+    xr.style.cursor='zoom-in';var h1=document.createElement('span');h1.className='xhint';h1.textContent='\u2922 TAP';h1.style.right='auto';h1.style.left='8px';xr.appendChild(h1);
+    xr.addEventListener('click',function(){open(ms,0)})}
+  /* case X-rays: hindfoot, calcaneal fixation, calcaneus osteotomy */
+  var cz=[].slice.call(document.querySelectorAll('.case'));
+  var cs2=cz.map(function(c){var i=c.querySelector('img'),b=c.querySelector('p b'),t=c.querySelector('p');var sub=t?t.textContent.replace(b?b.textContent:'','').trim():'';return {src:i.getAttribute('src'),alt:i.alt,cap:b?b.textContent:'',sub:sub}});
+  cz.forEach(function(c,k2){var im2=c.querySelector('.im')||c;if(getComputedStyle(im2).position==='static')im2.style.position='relative';im2.style.cursor='zoom-in';var h2=document.createElement('span');h2.className='xhint';h2.textContent='\u2922 TAP';im2.appendChild(h2);c.addEventListener('click',function(){open(cs2,k2)})});
 })();
 </script>
 </body>

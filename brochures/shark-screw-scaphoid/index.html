@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded',function(){
     tg.style.width='4px';if(isSvg)tg.style.height=(4/ar)+'px';
     var used=0;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;var r=c.getBoundingClientRect();used+=r.height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});
     var bs=getComputedStyle(b),padV=parseFloat(bs.paddingTop)+parseFloat(bs.paddingBottom),padH=parseFloat(bs.paddingLeft)+parseFloat(bs.paddingRight);
-    var availH=window.innerHeight-padV-used-30,availW=b.clientWidth-padH-2,w=Math.max(200,Math.min(availW,availH*ar));
+    var availH=window.innerHeight-padV-used-30,availW=b.clientWidth-padH-2,pw=tg.parentElement&&tg.parentElement!==b?tg.parentElement.getBoundingClientRect().width:0;if(pw>80)availW=Math.min(availW,pw);var w=Math.max(200,Math.min(availW,availH*ar));
     tg.style.width=w+'px';tg.style.margin='0 auto';tg.style.display='block';if(isSvg)tg.style.height=(w/ar)+'px';var ch=padV;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;ch+=c.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});var left=window.innerHeight-ch;if(left>2)b.style.setProperty('padding-top',(parseFloat(bs.paddingTop)+left/2)+'px','important')}
   function shut(){var b=cur;if(!b)return;cur=null;b.classList.remove('fsbox');b.style.removeProperty('padding-top');H.classList.remove('fs-on');
     var tg=target(b);['width','height','maxWidth','maxHeight','margin','display'].forEach(function(k){tg.style[k]=''});
@@ -1154,5 +1154,71 @@ function render(t){
 })();
 </script>
 <script src="../share.js?v=3" defer></script>
+<!-- HOW IT WORKS film (12/14/2026): one Play button, Fix > Integrate > Remodel, plays even with Reduce Motion on -->
+<style id="mfilm-css">
+.mfilm{position:relative}
+.mfilm .mbig{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.72);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;padding:0}
+.mfilm.started .mbig{display:none}
+.mfilm .mctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(213,184,99,.28);background:#0b0a08;margin-top:12px;flex-wrap:wrap}
+.mfilm .mctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.mfilm .mctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.mfilm .mctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+html.mini .mfilm .mctl button{font-size:19px;padding:10px 16px}
+.mfilm .mx,.mfilm .mtip{display:none}
+/* the drawings move whenever the film plays, Reduce Motion or not */
+.mc.mrun .drive{animation-name:drive!important;animation-duration:2.6s!important;animation-timing-function:cubic-bezier(.3,.7,.2,1)!important;animation-iteration-count:infinite!important}
+.mc.mrun .thr{animation-name:thr!important;animation-duration:.35s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+.mc.mrun .squeeze{animation-name:squeeze!important;animation-duration:2.6s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+.mc.mrun .cell{animation-name:cell!important;animation-duration:2.8s!important;animation-timing-function:ease-in!important;animation-iteration-count:infinite!important}
+.mc.mrun .fadeS{animation-name:fadeS!important;animation-duration:6s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:1!important;animation-fill-mode:both!important}
+.mc.mrun .grow{animation-name:grow!important;animation-duration:6s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:1!important;animation-fill-mode:both!important}
+.mech.mpause *{animation-play-state:paused!important}
+@media (orientation:landscape){html.mini .panel:has(.mfilm) h2{font-size:46px!important}html.mini .panel:has(.mfilm) .eyebrow{margin-bottom:8px}html.mini .mfilm:not(.fsm) .mech{margin-top:14px}html.mini .mfilm:not(.fsm) .mc h3{font-size:24px}html.mini .mfilm:not(.fsm) .mc p{font-size:16px}html.mini .mfilm:not(.fsm) .mc .tx{padding:10px 14px 12px}html.mini .mfilm:not(.fsm) .mctl{margin-top:8px;padding:6px 10px}html.mini .panel:has(.mfilm) .cite{display:none}}
+/* full screen: one scene at a time, as large as the screen allows */
+html.mini .mfilm.fsm{position:fixed;inset:0;z-index:450;background:#000;display:flex;flex-direction:column;justify-content:center;padding:62px 14px 12px;overflow:auto;margin:0}
+html.mini .mfilm.fsm .mech{display:block!important;margin:0}
+html.mini .mfilm.fsm .mc{display:none!important}
+html.mini .mfilm.fsm .mc.on{display:flex!important;flex-direction:column!important;transform:none;border:0;box-shadow:none;background:transparent;grid-template-columns:none}
+html.mini .mfilm.fsm .mc.on svg{width:min(100%,calc((100svh - 330px) * 2.1176));margin:0 auto;border:1px solid rgba(213,184,99,.35)}
+html.mini .mfilm.fsm .mc .tx{text-align:center;max-width:920px;margin:0 auto;padding:12px 10px 0}
+html.mini .mfilm.fsm .mc .st{font-size:18px}
+html.mini .mfilm.fsm .mc h3{font-size:34px}
+html.mini .mfilm.fsm .mc p{font-size:21px}
+html.mini .mfilm.fsm .mctl{max-width:920px;width:100%;margin:12px auto 0}
+html.mini .mfilm.fsm .mx{display:block;position:fixed;top:10px;right:12px;z-index:500;background:#D5B863;color:#000;border:0;font:800 21px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;cursor:pointer}
+@media (orientation:portrait){html.mini .mfilm.fsm .mtip{display:block;position:fixed;top:18px;left:14px;right:150px;z-index:500;color:#D5B863;font:700 17px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}}
+</style>
+<script>
+(function(){
+  var mech=document.querySelector('.mech');if(!mech)return;
+  var cards=[].slice.call(mech.querySelectorAll('.mc')),H=document.documentElement,SC=6,END=SC*cards.length;
+  [].forEach.call(mech.querySelectorAll('.cell'),function(c){var d=c.style.animationDelay||getComputedStyle(c).animationDelay;if(d&&d!=='0s')c.style.setProperty('animation-delay',d,'important')});
+  var box=document.createElement('div');box.className='mfilm';box.setAttribute('data-own-snd','1');mech.parentNode.insertBefore(box,mech);box.appendChild(mech);
+  var big=document.createElement('button');big.type='button';big.className='mbig';big.setAttribute('aria-label','Play how it works');big.textContent='▶';box.appendChild(big);
+  var ctl=document.createElement('div');ctl.className='mctl';ctl.innerHTML='<button type="button" class="g">▶ Play</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub"><button type="button">↺ Replay</button>';box.appendChild(ctl);
+  var x=document.createElement('button');x.type='button';x.className='mx';x.textContent='✕ Close';box.appendChild(x);
+  var tip=document.createElement('div');tip.className='mtip';tip.textContent='Turn the iPad sideways for the biggest view';box.appendChild(tip);
+  var pb=ctl.children[0],sc=ctl.children[1],re=ctl.children[2];
+  var t=0,playing=false,started=false,last=null,raf=null,k=-1,ph=null;
+  function scene(n){if(n===k)return;k=n;cards.forEach(function(c,i){c.classList.toggle('on',i===n);c.classList.remove('mrun')});var c=cards[n];void c.offsetWidth;c.classList.add('mrun')}
+  function ui(){pb.textContent=playing?'❚❚ Pause':(started&&t>=END-.05?'↺ Play again':'▶ Play');sc.value=Math.round(t/END*1000)}
+  function frame(ts){if(playing){if(last!=null)t+=Math.min(.05,(ts-last)/1000);if(t>=END){t=END;playing=false;mech.classList.add('mpause')}}
+    last=ts;scene(Math.min(cards.length-1,Math.floor(t/SC)));ui();raf=playing?requestAnimationFrame(frame):null}
+  function fsOpen(){if(!H.classList.contains('mini')||box.classList.contains('fsm'))return;ph=document.createComment('mfilm');box.parentNode.insertBefore(ph,box);document.body.appendChild(box);box.classList.add('fsm');H.classList.add('fs-on')}
+  function fsClose(){if(!box.classList.contains('fsm'))return;box.classList.remove('fsm');H.classList.remove('fs-on');if(ph&&ph.parentNode){ph.parentNode.insertBefore(box,ph);ph.parentNode.removeChild(ph)}ph=null;try{box.scrollIntoView({block:'center'})}catch(e){}}
+  function play(){box.classList.add('started');started=true;if(t>=END-.05){t=0;k=-1}mech.classList.remove('mpause');playing=true;fsOpen();if(!raf){last=null;raf=requestAnimationFrame(frame)}}
+  function pause(){playing=false;mech.classList.add('mpause');ui()}
+  function jump(n){t=n*SC+.01;k=-1;scene(n);mech.classList.remove('mpause');play()}
+  big.onclick=function(e){e.stopPropagation();play()};
+  pb.onclick=function(){playing?pause():play()};
+  re.onclick=function(){t=0;k=-1;play()};
+  sc.oninput=function(){t=sc.value/1000*END;var n=Math.min(cards.length-1,Math.floor(t/SC));k=-1;scene(n);box.classList.add('started');started=true;ui()};
+  x.onclick=function(e){e.stopPropagation();fsClose()};
+  cards.forEach(function(c,i){c.addEventListener('click',function(e){e.stopImmediatePropagation();jump(i)},true)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fsClose()});
+  new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&playing&&!box.classList.contains('fsm'))pause()})},{threshold:[.2]}).observe(box);
+  ui();
+})();
+</script>
 </body>
 </html>
