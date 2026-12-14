@@ -322,6 +322,129 @@ svg.opsvg text{font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
 .wtc::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.16),transparent);transform:skewX(-18deg)}
 .in .wtc::after{animation:shine 1.6s 1.2s ease-out}
 </style>
+<!-- iPad mini only: bigger text, animations and pictures (added 12/14/2026). Other devices unchanged. -->
+<script>(function(){try{var u=navigator.userAgent,ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),s=Math.min(screen.width,screen.height);if((ipad&&s<800)||/[?&#]mini=1/.test(location.href))document.documentElement.classList.add('mini')}catch(e){}})();</script>
+<style id="ipad-mini">
+html.mini .panel{padding:64px 14px 60px}
+html.mini h1{font-size:clamp(60px,8.4vw,112px)}
+html.mini h2{font-size:clamp(44px,6.4vw,82px)!important}
+html.mini h3{font-size:clamp(26px,2.9vw,33px)}
+html.mini #brand{font-size:19px}html.mini #brand .lmark{width:38px}
+html.mini #next svg{width:38px;height:38px}
+html.mini .eyebrow{font-size:20px}
+html.mini .sub{font-size:21px}
+html.mini .lede{font-size:23px}
+html.mini .note{font-size:20px!important}
+html.mini .mfr{font-size:17px}
+html.mini .chip{font-size:21px;padding:11px 18px}
+html.mini .lockup .lmark{width:150px}html.mini .lockup .wm{font-size:56px}html.mini .lockup .tl{font-size:18px}
+/* animations and their captions */
+html.mini .sim svg{max-height:64vh}
+html.mini .sb{font-size:24px;padding:13px 16px}html.mini .sb small{font-size:16px}
+html.mini .hud .k{font-size:19px}
+html.mini .hud .v{font-size:clamp(40px,4.6vw,58px)}
+html.mini .hud .cap{font-size:25px}
+html.mini .zl{font-size:clamp(34px,4.4vw,54px)}
+html.mini .mtpanim{width:min(100%,1100px,calc((100svh - 230px) * 1.7778))}
+html.mini .an-title{font-size:23px}html.mini .an-cap{font-size:19px}html.mini .an-ctl button{font-size:17px;padding:10px 15px}html.mini .an-count{font-size:15px}
+/* pictures */
+html.mini .heroimg img{max-height:70vh}
+html.mini .herovid img{width:min(86%,460px)}
+html.mini .split img.pic{max-height:66vh}
+html.mini .photo{max-height:80vh}
+html.mini .app .ph{max-height:56vh}
+html.mini .dvprod{height:min(60vh,420px)}
+html.mini .fxgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+html.mini .cut img{width:min(380px,75%)}
+/* cards and lists */
+html.mini .ft .n,html.mini .rs .n{font-size:18px}
+html.mini .ft p,html.mini .rs p,html.mini .pl p{font-size:21px}
+html.mini .slist li{font-size:20px;padding:12px 14px 12px 58px}html.mini .slist li::before{font-size:23px;top:10px}
+html.mini .stage .num{font-size:27px}
+html.mini .tsteps li{font-size:21px}
+html.mini .gal figcaption{font-size:20px}html.mini .gal figcaption b{font-size:23px}
+html.mini .bacard p{font-size:23px}html.mini .bacard .tag{font-size:16px}
+html.mini .mult span{font-size:27px}
+html.mini .track{height:38px}html.mini .track em{font-size:18px}
+html.mini .lbl,html.mini .barrow .lbl,html.mini .bgrp .lbl{font-size:23px}
+html.mini .cite{font-size:18px}
+html.mini .sztab th,html.mini .sztab td{font-size:20px}html.mini .sztab thead th{font-size:17px}html.mini .sztab td b{font-size:30px}
+html.mini .names span,html.mini .where span{font-size:18px}
+html.mini .duo div,html.mini .dvspec div{font-size:21px}html.mini .duo b{font-size:23px}html.mini .dvspec b{font-size:30px}
+html.mini .sizes span{font-size:24px}
+html.mini .vframe figcaption{font-size:24px}
+html.mini .cttabs button,html.mini .dvsteps button{font-size:20px}
+html.mini .ctcap{font-size:22px}
+html.mini .case p,html.mini .case p b{font-size:20px}
+html.mini .ipx figcaption{font-size:18px}
+html.mini .app b{font-size:32px}html.mini .app span{font-size:20px}
+html.mini .photo .cap{font-size:19px}
+html.mini .cmp{font-size:17px}html.mini .cmp2{font-size:16px}html.mini .cmp thead th{font-size:22px}html.mini .cmp thead th small,html.mini .cmp2 tbody th,html.mini .cmp2 td small{font-size:15px}html.mini .cmp2 td.y,html.mini .cmp2 td.n{font-size:21px}
+html.mini .who{font-size:26px}html.mini .who small{font-size:19px}
+html.mini .sz span{font-size:18px}
+html.mini .ct b{font-size:28px}html.mini .ct i{font-size:16px}html.mini .ct a,html.mini .ct span{font-size:20px}
+html.mini .close .tag,html.mini .tag2{font-size:20px}
+html.mini .fine{font-size:16px}
+/* portrait: one picture per row so each one fills the screen width */
+@media (orientation:portrait){
+html.mini .gal{grid-template-columns:1fr!important}html.mini .gal .ph{height:40vh!important}
+html.mini .ba{grid-template-columns:1fr 1fr!important}
+html.mini .cases,html.mini .ipx{grid-template-columns:1fr 1fr}
+html.mini .cmp2{font-size:15px}html.mini .cmp2 th,html.mini .cmp2 td{padding:8px 6px}html.mini .cmp2 thead th{font-size:19px;letter-spacing:.02em}html.mini .cmp2 thead th small{font-size:12px;letter-spacing:.06em}html.mini .cmp2 tbody th{font-size:14px}html.mini .cmp2 td.y,html.mini .cmp2 td.n{font-size:18px}
+}
+/* full screen animations (iPad mini) */
+.fs-go,.fs-x,.fs-tip{display:none}
+html.mini .opplayer,html.mini .player{width:min(100%,calc((100svh - 250px) * 1.7778))}
+html.mini .opctl button,html.mini .ctl button,html.mini .opchap button,html.mini .chap button{font-size:18px}
+html.mini .fs-go{display:block;position:absolute;right:10px;top:10px;z-index:30;background:rgba(0,0,0,.72);color:#F1DC9C;border:1px solid #D5B863;font:800 19px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 15px;cursor:pointer}
+html.fs-on .fs-anc{transform:none!important;filter:none!important;animation:none!important;contain:none!important;will-change:auto!important;z-index:400!important}
+html.mini .fsbox{position:fixed!important;inset:0!important;z-index:450!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:62px 12px 12px!important;background:#000!important;border:0!important;border-radius:0!important;overflow:auto;overscroll-behavior:contain;display:flex!important;flex-direction:column;justify-content:center;transform:none!important;animation:none!important}
+html.fs-on #deck{overflow:hidden}
+html.fs-on #brand,html.fs-on #next,html.fs-on #dots,html.fs-on #bar{display:none!important}
+html.mini .fsbox .fs-go{display:none}
+html.mini .fsbox>.fs-x{display:block;position:fixed;top:10px;right:12px;z-index:500;background:#D5B863;color:#000;border:0;font:800 21px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;cursor:pointer}
+@media (orientation:portrait){html.mini .fsbox>.fs-tip{display:block;position:fixed;top:18px;left:14px;right:150px;z-index:500;color:#D5B863;font:700 17px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}}
+/* procedure films */
+html.mini .fsbox .opstage,html.mini .fsbox>.stage{width:min(100%,calc((100svh - 190px) * 1.7778));margin:0 auto;flex:none}
+/* step animations */
+html.mini .fsbox .an-stage svg{max-height:none;width:min(100%,calc((100svh - 260px) * 1.7778));margin:0 auto}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 150px) * 1.7778));margin:0 auto}
+html.mini .fsbox .an-cap,html.mini .fsbox .cap{font-size:21px}
+/* moving diagrams with step buttons */
+html.mini .wrap.fsbox .eyebrow,html.mini .wrap.fsbox h2{display:none}
+html.mini .wrap.fsbox .workhead{margin-bottom:8px}
+html.mini .wrap.fsbox .stagebtns{width:100%;flex-wrap:nowrap}
+html.mini .wrap.fsbox .sb{flex:1;min-width:0;font-size:20px;padding:8px 10px;transform:none}
+html.mini .wrap.fsbox .sb small{font-size:13px}
+html.mini .wrap.fsbox .sim svg{max-height:calc(100svh - 250px);margin:0 auto}
+html.mini .wrap.fsbox .hud .k{display:none}
+html.mini .wrap.fsbox .hud>div{padding:8px 14px}
+html.mini .wrap.fsbox .hud .cap{font-size:23px;min-height:0;margin-top:0}
+html.mini .wrap.fsbox .hud .v{font-size:34px;margin-top:0}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var H=document.documentElement;if(!H.classList.contains('mini'))return;
+  function shut(){[].forEach.call(document.querySelectorAll('.fsbox'),function(w){w.classList.remove('fsbox')});[].forEach.call(document.querySelectorAll('.fs-anc'),function(e){e.classList.remove('fs-anc')});H.classList.remove('fs-on')}
+  function setup(box,stage,triggers){
+    if(!box||!stage||box._fs)return;box._fs=1;
+    function open(){if(box.classList.contains('fsbox'))return;shut();for(var e=box.parentElement;e&&e!==document.body;e=e.parentElement)e.classList.add('fs-anc');box.classList.add('fsbox');H.classList.add('fs-on');box.scrollTop=0}
+    var x=document.createElement('button');x.type='button';x.className='fs-x';x.textContent='✕ Close';box.appendChild(x);
+    var tip=document.createElement('div');tip.className='fs-tip';tip.textContent='Turn the iPad sideways for the biggest view';box.appendChild(tip);
+    var go=document.createElement('button');go.type='button';go.className='fs-go';go.textContent='⤢ Full screen';
+    if(getComputedStyle(stage).position==='static')stage.style.position='relative';stage.appendChild(go);
+    x.addEventListener('click',function(e){e.stopPropagation();shut()});
+    go.addEventListener('click',function(e){e.stopPropagation();open()});
+    stage.addEventListener('click',function(e){if(!e.target.closest('button,a,input'))open()});
+    [].forEach.call(box.querySelectorAll(triggers),function(b){if(b!==x&&b!==go)b.addEventListener('click',open)});
+  }
+  [].forEach.call(document.querySelectorAll('.opplayer'),function(p){setup(p,p.querySelector('.opstage'),'.opbig,.opctl button,.opchap button')});
+  [].forEach.call(document.querySelectorAll('.player'),function(p){setup(p,p.querySelector('.stage'),'.big,.ctl button,.chap button')});
+  [].forEach.call(document.querySelectorAll('.an'),function(p){setup(p,p.querySelector('.an-stage,.svgw'),'[data-an="play"],[data-an="replay"],[data-an="next"],.an-big,.rp')});
+  [].forEach.call(document.querySelectorAll('.sim'),function(p){var w=p.closest('.wrap');if(w&&!w.querySelector('.opplayer,.player,.an'))setup(w,p,'.sb')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+});
+</script>
 </head>
 <body>
 <div id="bar"></div>
