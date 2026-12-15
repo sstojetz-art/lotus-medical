@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptix Ortho350 | Lotus Medical</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Lotus"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><style>
+:root{--black:#000;--panel:#121110;--gold:#D5B863;--gold-hi:#F1DC9C;--bone:#EFE6D2;--gray:#a39b8b;--line:rgba(213,184,99,.28);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+#deck{height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.panel{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:64px clamp(18px,4.5vw,64px) 60px;overflow:hidden;
+ background:radial-gradient(ellipse at 75% 35%,#17130b 0%,#000 62%)}
+.wrap{width:100%;max-width:1240px;position:relative;z-index:2}
+.two{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(22px,3.5vw,54px);align-items:center}
+.two.flip .copy{order:2}
+h1,h2{font-weight:800;letter-spacing:-.01em;line-height:1.02}
+h1{font-size:clamp(64px,10vw,150px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,50px)}
+.gold{color:var(--gold)}
+.reg{font-size:.45em;vertical-align:super;color:var(--gold)}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.eyebrow::before{content:"";width:38px;height:2px;background:var(--gold)}
+.lede{font-size:clamp(16px,1.45vw,19px);line-height:1.55;color:#e6e1d6;margin-top:16px;max-width:58ch}
+.lede.c{margin:16px auto 0;text-align:center}
+.note{font-size:13.5px;color:var(--gray);line-height:1.5;margin-top:12px;border-left:2px solid var(--line);padding-left:12px}
+.pts{list-style:none;margin-top:16px;display:grid;gap:9px}
+.pts li{font-size:15.5px;line-height:1.4;color:#ece6d8;padding-left:22px;position:relative}
+.pts li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d8,#D5B863 60%,#8a6f2e)}
+.stage .an{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#050504;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(213,184,99,.08) inset}
+.svgw{position:relative}.svgw svg{display:block;width:100%;height:auto}
+.an-h{opacity:0}
+.rp{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font:700 12px Arial;letter-spacing:.06em;cursor:pointer;opacity:0;transition:opacity .3s}
+.an.done .rp,.an:hover .rp{opacity:1}
+.cap{min-height:74px;padding:13px 16px 6px;font-size:15px;line-height:1.5;color:#ece6d8;border-top:1px solid #1d1a14;transition:opacity .35s}
+.cap b{color:var(--gold)}.cap.fade{opacity:0}
+.dots{display:flex;gap:6px;padding:0 16px 13px}.dots i{flex:1;height:3px;border-radius:2px;background:#2b271e;overflow:hidden;position:relative}
+.dots i.on::after,.dots i.done::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:fill var(--d,3s) linear forwards}
+.dots i.done::after{animation:none}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* hero */
+.hero .wrap{text-align:left}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.85));z-index:1;pointer-events:none}
+.lockup{display:flex;align-items:center;gap:22px;margin-bottom:34px}.lockup .lt{height:clamp(80px,11vw,130px)}.lockup .kr{height:clamp(30px,3.6vw,44px)}.lockup .x{color:var(--gold);font-size:30px}
+.hero h1{margin:4px 0 10px;background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--gold-hi) 50%,#fff 60%,#fff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5.5s ease-in-out infinite}
+.hero h1 .gold{color:transparent}
+@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.tag{font-size:clamp(18px,2vw,26px);color:#ece6d8;max-width:30ch;line-height:1.35}
+.stats{display:flex;gap:clamp(18px,4vw,54px);margin-top:36px;flex-wrap:wrap}
+.stats b{display:block;font-size:clamp(38px,4.4vw,58px);color:var(--gold);font-weight:800;line-height:1}
+.stats span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);font-weight:700}
+.cue{position:absolute;left:0;bottom:-36px;font-size:12px;letter-spacing:.3em;color:var(--gray);text-transform:uppercase}.cue span{display:inline-block;color:var(--gold);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.hero .lockup,.hero .eyebrow,.hero h1,.hero .tag,.hero .stats{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
+.hero.in .lockup{opacity:1;transform:none}.hero.in .eyebrow{opacity:1;transform:none;transition-delay:.25s}.hero.in h1{opacity:1;transform:none;transition-delay:.45s}
+.hero.in .tag{opacity:1;transform:none;transition-delay:.7s}.hero.in .stats{opacity:1;transform:none;transition-delay:.95s}
+.hart{position:absolute;right:3%;top:20%;width:min(45%,640px);border-radius:14px;overflow:hidden;border:1px solid rgba(213,184,99,.18);z-index:1;opacity:0;transform:translateX(40px);transition:opacity 1.4s 1.1s,transform 1.4s 1.1s}.hero.in .hart{opacity:.95;transform:none}.hart svg{width:100%;height:auto}
+@media (max-width:900px){.hart{position:relative;width:100%;right:auto;bottom:auto;margin-top:20px}}
+/* evidence */
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 18px}
+.evc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(160deg,rgba(213,184,99,.1),rgba(18,17,16,.95) 60%)}
+.evc .k{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.evc .nums{display:flex;align-items:flex-end;gap:16px;margin:10px 0 8px}
+.evc .nums b{display:block;font-size:clamp(40px,4.6vw,62px);font-weight:800;color:var(--gold);line-height:1}.evc .nums b.dim{color:#bdb3a0}
+.evc .nums span{font-size:12px;color:var(--gray);letter-spacing:.05em}.evc .vs{color:var(--gray);font-size:14px;padding-bottom:22px}
+.evc p{font-size:13.5px;line-height:1.45;color:#d9d2c3}.evc.astra{border-color:rgba(127,181,201,.55);background:linear-gradient(160deg,rgba(127,181,201,.12),rgba(10,16,20,.95) 60%)}.evc.astra .k,.evc.astra b{color:#9fd0e2}
+.stage.wide{max-width:820px;margin:0 auto}
+/* lotus */
+.lotus .center{text-align:center}.lbig{height:clamp(130px,17vw,210px);margin-bottom:24px}
+.contact{display:flex;justify-content:center;gap:40px;margin-top:28px;flex-wrap:wrap;text-align:left}
+.contact b{display:block;font-size:20px}.contact span{color:var(--gray);font-size:14px}.contact a{display:block;color:var(--gold);text-decoration:none;font-size:17px;line-height:1.6}
+.tagl{margin-top:30px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-size:13px;font-weight:700}
+.refs .rl{margin:14px 0 18px 20px;display:grid;gap:8px}.refs li{font-size:14px;color:#d9d2c3;line-height:1.45}.fine{font-size:12.5px;color:var(--gray);line-height:1.55;margin-top:10px;max-width:110ch}
+/* nav */
+#nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:9px}
+#nav button{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;cursor:pointer;padding:0}#nav button.on{background:var(--gold)}
+#top{position:fixed;left:16px;top:12px;z-index:10;display:flex;gap:10px;align-items:center}
+#top a,#top button{color:var(--gold);text-decoration:none;font:700 12px Arial;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:20px;padding:7px 13px;cursor:pointer}
+@media (max-width:900px){.two{grid-template-columns:1fr}.two.flip .copy{order:0}.ev{grid-template-columns:1fr}.panel{padding-top:58px}}
+@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}
+</style><!-- iPad mini only: bigger text, animations and pictures (added 12/14/2026). Other devices unchanged. -->
+<script>(function(){try{var u=navigator.userAgent,ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),s=Math.min(screen.width,screen.height);if((ipad&&s<800)||/[?&#]mini=1/.test(location.href))document.documentElement.classList.add('mini')}catch(e){}})();</script>
+<style id="ipad-mini">
+html.mini .panel{padding:64px 14px 60px}
+html.mini h1{font-size:clamp(60px,8.4vw,112px)}
+html.mini h2{font-size:clamp(44px,6.4vw,82px)!important}
+html.mini h3{font-size:clamp(26px,2.9vw,33px)}
+html.mini #brand{font-size:19px}html.mini #brand .lmark{width:38px}
+html.mini #next svg{width:38px;height:38px}
+html.mini .eyebrow{font-size:20px}
+html.mini .sub{font-size:21px}
+html.mini .lede{font-size:23px}
+html.mini .note{font-size:20px!important}
+html.mini .mfr{font-size:17px}
+html.mini .chip{font-size:21px;padding:11px 18px}
+html.mini .lockup .lmark{width:150px}html.mini .lockup .wm{font-size:56px}html.mini .lockup .tl{font-size:18px}
+/* animations and their captions */
+html.mini .sim svg{max-height:64vh}
+html.mini .sb{font-size:24px;padding:13px 16px}html.mini .sb small{font-size:16px}
+html.mini .hud .k{font-size:19px}
+html.mini .hud .v{font-size:clamp(40px,4.6vw,58px)}
+html.mini .hud .cap{font-size:25px}
+html.mini .zl{font-size:clamp(34px,4.4vw,54px)}
+html.mini .mtpanim{width:min(100%,1100px,calc((100svh - 230px) * 1.7778))}
+html.mini .an-title{font-size:23px}html.mini .an-cap{font-size:19px}html.mini .an-ctl button{font-size:17px;padding:10px 15px}html.mini .an-count{font-size:15px}
+/* pictures */
+html.mini .heroimg img{max-height:70vh}
+html.mini .herovid img{width:min(86%,460px)}
+html.mini .split img.pic{max-height:66vh}
+html.mini .photo{max-height:80vh}
+html.mini .app .ph{max-height:56vh}
+html.mini .dvprod{height:min(60vh,420px)}
+html.mini .fxgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+html.mini .cut img{width:min(380px,75%)}
+/* cards and lists */
+html.mini .ft .n,html.mini .rs .n{font-size:18px}
+html.mini .ft p,html.mini .rs p,html.mini .pl p{font-size:21px}
+html.mini .slist li{font-size:20px;padding:12px 14px 12px 58px}html.mini .slist li::before{font-size:23px;top:10px}
+html.mini .stage .num{font-size:27px}
+html.mini .tsteps li{font-size:21px}
+html.mini .gal figcaption{font-size:20px}html.mini .gal figcaption b{font-size:23px}
+html.mini .bacard p{font-size:23px}html.mini .bacard .tag{font-size:16px}
+html.mini .mult span{font-size:27px}
+html.mini .track{height:38px}html.mini .track em{font-size:18px}
+html.mini .lbl,html.mini .barrow .lbl,html.mini .bgrp .lbl{font-size:23px}
+html.mini .cite{font-size:18px}
+html.mini .sztab th,html.mini .sztab td{font-size:20px}html.mini .sztab thead th{font-size:17px}html.mini .sztab td b{font-size:30px}
+html.mini .names span,html.mini .where span{font-size:18px}
+html.mini .duo div,html.mini .dvspec div{font-size:21px}html.mini .duo b{font-size:23px}html.mini .dvspec b{font-size:30px}
+html.mini .sizes span{font-size:24px}
+html.mini .vframe figcaption{font-size:24px}
+html.mini .cttabs button,html.mini .dvsteps button{font-size:20px}
+html.mini .ctcap{font-size:22px}
+html.mini .case p,html.mini .case p b{font-size:20px}
+html.mini .ipx figcaption{font-size:18px}
+html.mini .app b{font-size:32px}html.mini .app span{font-size:20px}
+html.mini .photo .cap{font-size:19px}
+html.mini .cmp{font-size:17px}html.mini .cmp2{font-size:16px}html.mini .cmp thead th{font-size:22px}html.mini .cmp thead th small,html.mini .cmp2 tbody th,html.mini .cmp2 td small{font-size:15px}html.mini .cmp2 td.y,html.mini .cmp2 td.n{font-size:21px}
+html.mini .who{font-size:26px}html.mini .who small{font-size:19px}
+html.mini .sz span{font-size:18px}
+html.mini .ct b{font-size:28px}html.mini .ct i{font-size:16px}html.mini .ct a,html.mini .ct span{font-size:20px}
+html.mini .close .tag,html.mini .tag2{font-size:20px}
+html.mini .fine{font-size:16px}
+/* portrait: one picture per row so each one fills the screen width */
+@media (orientation:portrait){
+html.mini .gal{grid-template-columns:1fr!important}html.mini .gal .ph{height:40vh!important}
+html.mini .ba{grid-template-columns:1fr 1fr!important}
+html.mini .cases,html.mini .ipx{grid-template-columns:1fr 1fr}
+html.mini .cmp2{font-size:15px}html.mini .cmp2 th,html.mini .cmp2 td{padding:8px 6px}html.mini .cmp2 thead th{font-size:19px;letter-spacing:.02em}html.mini .cmp2 thead th small{font-size:12px;letter-spacing:.06em}html.mini .cmp2 tbody th{font-size:14px}html.mini .cmp2 td.y,html.mini .cmp2 td.n{font-size:18px}
+}
+/* full screen animations (iPad mini) */
+.fs-go,.fs-x,.fs-tip{display:none}
+html.mini .opplayer,html.mini .player{width:min(100%,calc((100svh - 250px) * 1.7778))}
+html.mini .opctl button,html.mini .ctl button,html.mini .opchap button,html.mini .chap button{font-size:18px}
+html.mini .fs-go{display:block;position:absolute;right:10px;top:10px;z-index:30;background:rgba(0,0,0,.72);color:#F1DC9C;border:1px solid #D5B863;font:800 19px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 15px;cursor:pointer}
+html.fs-on .fs-anc{transform:none!important;filter:none!important;animation:none!important;contain:none!important;will-change:auto!important;z-index:400!important}
+html.mini .fsbox{position:fixed!important;inset:0!important;z-index:450!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:62px 12px 12px!important;background:#000!important;border:0!important;border-radius:0!important;overflow:auto;overscroll-behavior:contain;display:flex!important;flex-direction:column;justify-content:center;transform:none!important;animation:none!important}
+html.fs-on #deck{overflow:hidden}
+html.fs-on #brand,html.fs-on #next,html.fs-on #dots,html.fs-on #bar{display:none!important}
+html.mini .fsbox .fs-go{display:none}
+html.mini .fsbox>.fs-x{display:block;position:fixed;top:10px;right:12px;z-index:500;background:#D5B863;color:#000;border:0;font:800 21px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;cursor:pointer}
+@media (orientation:portrait){html.mini .fsbox>.fs-tip{display:block;position:fixed;top:18px;left:14px;right:150px;z-index:500;color:#D5B863;font:700 17px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}}
+html.mini .fsbox .opchap,html.mini .fsbox .chap,html.mini .fsbox .an-head{display:none!important}
+html.mini .fsbox{justify-content:flex-start!important}
+html.mini .fsbox>*{flex-shrink:0}
+@media (orientation:landscape){html.mini .wrap:not(.fsbox) .sim svg{max-height:max(190px,calc(100svh - 530px))}html.mini .wrap:not(.fsbox) .hud .cap{font-size:19px;min-height:0}html.mini .wrap:not(.fsbox) .hud>div{padding:6px 14px}html.mini .wrap:not(.fsbox) .hud .v{font-size:34px}html.mini .wrap:not(.fsbox) .hud .k{font-size:16px}html.mini .wrap:not(.fsbox) .workhead{flex-wrap:nowrap;align-items:flex-end;margin-bottom:8px}html.mini .wrap:not(.fsbox) .workhead h2{font-size:46px!important}html.mini .wrap:not(.fsbox) .workhead .eyebrow{margin-bottom:6px}html.mini .wrap:not(.fsbox) .stagebtns .sb{padding:8px 12px;font-size:20px;min-width:0}html.mini .wrap:not(.fsbox) .stagebtns .sb small{font-size:13px}html.mini .wrap:not(.fsbox) .fctl{padding:6px 10px}html.mini .wrap:not(.fsbox) .fctl button{padding:7px 14px}}
+/* procedure films */
+html.mini .fsbox .opstage,html.mini .fsbox>.stage{width:min(100%,calc((100svh - 190px) * 1.7778));margin:0 auto;flex:none}
+/* step animations */
+html.mini .fsbox .an-stage svg{max-height:none;width:min(100%,calc((100svh - 260px) * 1.7778));margin:0 auto}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 150px) * 1.7778));margin:0 auto}
+html.mini .fsbox .an-cap,html.mini .fsbox .cap{font-size:21px}
+/* moving diagrams with step buttons */
+html.mini .wrap.fsbox .eyebrow,html.mini .wrap.fsbox h2{display:none}
+html.mini .wrap.fsbox .workhead{margin-bottom:8px}
+html.mini .wrap.fsbox .stagebtns{width:100%;flex-wrap:nowrap}
+html.mini .wrap.fsbox .sb{flex:1;min-width:0;font-size:20px;padding:8px 10px;transform:none}
+html.mini .wrap.fsbox .sb small{font-size:13px}
+html.mini .wrap.fsbox .sim svg{max-height:calc(100svh - 250px);margin:0 auto}
+html.mini .wrap.fsbox .hud .k{display:none}
+html.mini .wrap.fsbox .hud>div{padding:8px 14px}
+html.mini .wrap.fsbox .hud .cap{font-size:22px;min-height:4.1em;margin-top:0}
+html.mini .wrap.fsbox .hud .v{font-size:34px;margin-top:0}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var H=document.documentElement;if(!H.classList.contains('mini'))return;
+  /* full screen: the animation is lifted out of the page onto the screen itself, sized to fit, and put back on Close (12/14/2026) */
+  var cur=null;
+  function target(b){var st=b._fsStage,sv=st.tagName.toLowerCase()==='svg'?st:null;
+    if(!sv&&(b.classList.contains('wrap')||st.classList.contains('svgw')||st.classList.contains('an-stage')||st.classList.contains('sim')))sv=st.querySelector('svg');return sv||st}
+  function fit(){var b=cur;if(!b)return;var tg=target(b),isSvg=tg.tagName.toLowerCase()==='svg';
+    b.style.removeProperty('padding-top');tg.style.maxWidth='none';tg.style.maxHeight='none';tg.style.height='';tg.style.width='1000px';
+    var ar=1000/Math.max(1,tg.getBoundingClientRect().height);
+    tg.style.width='4px';if(isSvg)tg.style.height=(4/ar)+'px';
+    var used=0;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;var r=c.getBoundingClientRect();used+=r.height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});
+    var bs=getComputedStyle(b),padV=parseFloat(bs.paddingTop)+parseFloat(bs.paddingBottom),padH=parseFloat(bs.paddingLeft)+parseFloat(bs.paddingRight);
+    var availH=window.innerHeight-padV-used-30,availW=b.clientWidth-padH-2,pw=tg.parentElement&&tg.parentElement!==b?tg.parentElement.getBoundingClientRect().width:0;if(pw>80)availW=Math.min(availW,pw);var w=Math.max(200,Math.min(availW,availH*ar));
+    tg.style.width=w+'px';tg.style.margin='0 auto';tg.style.display='block';if(isSvg)tg.style.height=(w/ar)+'px';var ch=padV;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;ch+=c.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});var left=window.innerHeight-ch;if(left>2)b.style.setProperty('padding-top',(parseFloat(bs.paddingTop)+left/2)+'px','important')}
+  function shut(){var b=cur;if(!b)return;cur=null;b.classList.remove('fsbox');b.style.removeProperty('padding-top');H.classList.remove('fs-on');
+    var tg=target(b);['width','height','maxWidth','maxHeight','margin','display'].forEach(function(k){tg.style[k]=''});
+    if(b._fsPh&&b._fsPh.parentNode){b._fsPh.parentNode.insertBefore(b,b._fsPh);b._fsPh.parentNode.removeChild(b._fsPh)}b._fsPh=null;
+    try{b.scrollIntoView({block:'center'})}catch(e){}}
+  function setup(box,stage,triggers){
+    if(!box||!stage||box._fs)return;box._fs=1;box._fsStage=stage;
+    function open(){if(cur===box)return;shut();var ph=document.createComment('fs');box.parentNode.insertBefore(ph,box);box._fsPh=ph;document.body.appendChild(box);
+      cur=box;box.classList.add('fsbox');H.classList.add('fs-on');box.scrollTop=0;fit();setTimeout(fit,120)}
+    var x=document.createElement('button');x.type='button';x.className='fs-x';x.textContent='✕ Close';box.appendChild(x);
+    var tip=document.createElement('div');tip.className='fs-tip';tip.textContent='Turn the iPad sideways for the biggest view';box.appendChild(tip);
+    var go=document.createElement('button');go.type='button';go.className='fs-go';go.textContent='⤢ Full screen';
+    if(getComputedStyle(stage).position==='static')stage.style.position='relative';stage.appendChild(go);
+    x.addEventListener('click',function(e){e.stopPropagation();shut()});
+    go.addEventListener('click',function(e){e.stopPropagation();open()});
+    stage.addEventListener('click',function(e){if(!e.target.closest('button,a,input'))open()});
+    [].forEach.call(box.querySelectorAll(triggers),function(b){if(b!==x&&b!==go)b.addEventListener('click',open)});
+  }
+  [].forEach.call(document.querySelectorAll('.opplayer'),function(p){setup(p,p.querySelector('.opstage'),'.opbig,.opctl button,.opchap button')});
+  [].forEach.call(document.querySelectorAll('.player'),function(p){setup(p,p.querySelector('.stage'),'.big,.ctl button,.chap button')});
+  [].forEach.call(document.querySelectorAll('.an'),function(p){setup(p,p.querySelector('.an-stage,.svgw'),'[data-an="play"],[data-an="replay"],[data-an="next"],.an-big,.rp')});
+  [].forEach.call(document.querySelectorAll('.sim'),function(p){var w=p.closest('.wrap');if(w&&!w.querySelector('.opplayer,.player,.an'))setup(w,p,'.sb,.fplay,.fbig,.fre')});
+  addEventListener('resize',function(){if(cur)setTimeout(fit,60)});
+  addEventListener('orientationchange',function(){if(cur)setTimeout(fit,300)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+});
+</script>
+
+<style id="kx-css">
+/* Kuros training pictures and data (12/14/2026) */
+.kx-gal{display:grid;gap:12px;margin-top:18px}
+.kx-gal.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.kx-gal.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kx-gal.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kx-fig{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#050504;position:relative;cursor:zoom-in}
+.kx-fig img{display:block;width:100%;height:auto;background:#000}
+.kx-fig.fit img{height:clamp(150px,22vh,240px);object-fit:contain}
+.kx-fig figcaption{padding:9px 12px 10px;font-size:13.5px;line-height:1.4;color:#d9d2c3;border-top:1px solid #1d1a14}
+.kx-fig figcaption b{color:var(--gold);display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+.kx-fig::after{content:"\2922  TAP";position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);color:var(--gold);border:1px solid var(--line);border-radius:14px;padding:4px 9px;font:700 11px Arial;letter-spacing:.12em}
+.kx-big{max-width:1000px;margin:18px auto 0}
+.kx-pill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.kx-pill div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(160deg,rgba(213,184,99,.12),rgba(18,17,16,.95) 60%)}
+.kx-pill b{display:block;color:var(--gold);font-size:19px;margin-bottom:6px}.kx-pill p{font-size:14.5px;line-height:1.45;color:#e2dccf}
+.kx-stat{display:flex;gap:26px;align-items:flex-end;margin:18px 0 6px;flex-wrap:wrap}
+.kx-stat div{min-width:150px}.kx-stat b{display:block;font-size:clamp(46px,5.4vw,76px);font-weight:800;color:var(--gold);line-height:1}.kx-stat b.dim{color:#bdb3a0}
+.kx-stat span{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700}
+.kx-bars{margin-top:14px;display:grid;gap:10px;max-width:620px}
+.kx-bar{display:grid;grid-template-columns:120px 1fr 74px;align-items:center;gap:10px;font-size:14px;color:#e2dccf}
+.kx-bar i{display:block;height:26px;border-radius:5px;background:#2b271e;overflow:hidden;position:relative}
+.kx-bar i em{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#9c7f2f,#F1DC9C);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.kx-bar.au i em{background:linear-gradient(90deg,#4f4a40,#a8a090)}
+.kx-bar b{color:var(--gold);font-size:20px}.kx-bar.au b{color:#bdb3a0}
+.panel.in .kx-bar i em{width:var(--w)}
+.kx-case{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(18,17,16,.7);margin-top:14px}
+.kx-case h3{font-size:clamp(20px,2vw,26px);margin-bottom:4px}.kx-case .meta{font-size:13.5px;color:var(--gray);line-height:1.45}
+.kx-case .kx-gal{margin-top:10px}
+.kx-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.kx-tab th,.kx-tab td{border-bottom:1px solid #2a261d;padding:7px 8px;text-align:left;color:#e2dccf}.kx-tab th{color:var(--gold);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.kx-steps{list-style:none;display:grid;gap:10px;margin-top:14px;counter-reset:k}
+.kx-steps li{position:relative;padding-left:44px;font-size:15px;line-height:1.45;color:#ece6d8;counter-increment:k}
+.kx-steps li::before{content:counter(k);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#000;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.kx-steps li b{color:var(--gold)}
+.hart img{display:block;width:100%;height:auto}
+/* viewer */
+.kxlb{position:fixed;inset:0;z-index:3000;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 12px 16px}
+.kxlb.on{display:flex}
+.kxlb img{width:calc(100vw - 24px);height:calc(100svh - 170px);object-fit:contain;display:block}
+.kxlb .c{margin-top:12px;text-align:center;max-width:92vw;color:#ece6d8;font-size:clamp(16px,1.9vw,21px);line-height:1.4}.kxlb .c b{color:var(--gold)}
+.kxlb .x{position:fixed;top:12px;right:14px;background:var(--gold);color:#000;border:0;border-radius:24px;font:800 20px/1 Arial;padding:12px 20px;cursor:pointer}
+.kxlb .nv{position:fixed;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);background:rgba(0,0,0,.6);color:var(--gold);font:800 30px/1 Arial;cursor:pointer}
+.kxlb .pv{left:10px}.kxlb .nx{right:10px}.kxlb .n{position:fixed;top:24px;left:18px;color:var(--gray);font:700 16px Arial;letter-spacing:.16em}
+@media (max-width:900px){.kx-gal.c3,.kx-pill{grid-template-columns:1fr}.kx-gal.c5{grid-template-columns:repeat(2,1fr)}}
+html.mini .kx-gal.c3{grid-template-columns:repeat(3,minmax(0,1fr))}html.mini .kx-gal.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (orientation:portrait){html.mini .kx-gal.c5{grid-template-columns:repeat(3,minmax(0,1fr))}html.mini [data-name="Cases"] .kx-fig.fit img,html.mini [data-name="MTP case"] .kx-fig.fit img{height:20vh}}
+html.mini .kx-fig figcaption{font-size:19px}html.mini .kx-fig figcaption b{font-size:16px}
+html.mini .kx-pill b{font-size:26px}html.mini .kx-pill p{font-size:20px}
+html.mini .kx-stat span{font-size:17px}html.mini .kx-bar{font-size:19px;grid-template-columns:150px 1fr 90px}html.mini .kx-bar b{font-size:26px}
+html.mini .kx-case h3{font-size:30px}html.mini .kx-case .meta{font-size:19px}
+html.mini .kx-tab{font-size:19px}html.mini .kx-tab th{font-size:15px}
+html.mini .kx-steps li{font-size:20px;padding-left:52px}html.mini .kx-steps li::before{width:36px;height:36px;font-size:19px}
+html.mini .kx-fig.fit img{height:clamp(150px,22vh,280px)}
+html.mini [data-name="Cases"] .kx-fig.fit img{height:clamp(200px,33vh,420px)}html.mini [data-name="MTP case"] .kx-fig.fit img{height:clamp(200px,29vh,420px)}
+html.mini [data-name="Up close"] .kx-big{max-width:1000px}
+html.mini [data-name="Technique"] .kx-fig.fit img{height:clamp(120px,19vh,240px)}
+html.mini [data-name="Technique"] .kx-steps{gap:7px}html.mini [data-name="Technique"] .kx-steps li{font-size:18px}
+html.mini [data-name="Technique"] .kx-tab td{padding:4px 8px;font-size:16px}
+html.mini [data-name="Up close"] .kx-big{max-width:900px}
+@media (orientation:landscape){html.mini .hart{width:40%;top:12%}html.mini .hero .eyebrow{max-width:54%}}
+html.mini .kx-fig::after{font-size:14px;padding:6px 11px}
+</style><style id="o3-css">
+.o3-logos{display:flex;align-items:center;gap:22px;margin-bottom:28px;flex-wrap:wrap}.o3-logos .lt{height:clamp(78px,10vw,120px)}.o3-logos .x{color:var(--gold);font-size:28px}
+.o3-logos .pl{background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:16px;align-items:center}.o3-logos .pl img{height:clamp(26px,3vw,38px);display:block}
+.hero h1{font-size:clamp(60px,9vw,138px)}
+.hsys{position:absolute;right:4%;top:12%;height:76%;z-index:1;opacity:0;transform:translateX(40px);transition:opacity 1.3s .9s,transform 1.3s .9s;filter:drop-shadow(0 30px 60px rgba(213,184,99,.18))}
+.hero.in .hsys{opacity:1;transform:none}
+@media (max-width:900px){.hsys{position:relative;height:auto;width:60%;right:auto;top:auto;margin:20px auto 0;display:block}}
+.o3-grid{display:grid;gap:14px;margin-top:20px}.o3-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.o3-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o3-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(160deg,rgba(213,184,99,.1),rgba(18,17,16,.95) 60%)}
+.o3-card .k{font-size:11.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.o3-card h3{font-size:clamp(19px,1.8vw,24px);margin:6px 0 8px;line-height:1.15}
+.o3-card p,.o3-card li{font-size:14.5px;line-height:1.45;color:#e2dccf}.o3-card ul{list-style:none;display:grid;gap:6px}.o3-card li{padding-left:16px;position:relative}.o3-card li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.o3-path{display:grid;gap:14px;margin-top:20px}
+.o3-row{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(18,17,16,.7)}
+.o3-row .lab{font-size:12px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.o3-row.bad .lab{color:#c98b7a}.o3-row.good .lab{color:var(--gold)}
+.o3-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.o3-steps div{border-radius:10px;padding:10px 12px;background:#0c0b09;border:1px solid #2a261d;font-size:14px;line-height:1.35;color:#e2dccf;position:relative;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.o3-steps div b{display:block;font-size:15.5px;color:#fff;margin-bottom:2px}
+.o3-row.good .o3-steps div{border-color:rgba(213,184,99,.45);background:linear-gradient(160deg,rgba(213,184,99,.14),#0c0b09 70%)}
+.o3-row.good .o3-steps div b{color:var(--gold-hi)}
+.panel.in .o3-steps div{opacity:1;transform:none}
+.panel.in .o3-steps div:nth-child(2){transition-delay:.25s}.panel.in .o3-steps div:nth-child(3){transition-delay:.5s}.panel.in .o3-steps div:nth-child(4){transition-delay:.75s}
+.panel.in .o3-row.good .o3-steps div{transition-delay:1.1s}.panel.in .o3-row.good .o3-steps div:nth-child(2){transition-delay:1.35s}.panel.in .o3-row.good .o3-steps div:nth-child(3){transition-delay:1.6s}.panel.in .o3-row.good .o3-steps div:nth-child(4){transition-delay:1.85s}
+.o3-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.o3-spec div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0d0c0a}
+.o3-spec b{display:block;color:var(--gold);font-size:clamp(22px,2.4vw,32px);font-weight:800;line-height:1.05}
+.o3-spec i{display:block;font-style:normal;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);font-weight:700;margin:4px 0 6px}
+.o3-spec p{font-size:14px;line-height:1.42;color:#e2dccf}
+.o3-tab{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.o3-tab th,.o3-tab td{border-bottom:1px solid #2a261d;padding:9px 10px;text-align:center;color:#e2dccf}.o3-tab th{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase}.o3-tab td:first-child,.o3-tab th:first-child{text-align:left}
+.o3-tab td b{color:var(--gold);font-size:18px}
+.o3-big{font-size:clamp(46px,5.6vw,80px);font-weight:800;color:var(--gold);line-height:1}
+.o3-acc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.o3-acc .kx-fig{background:#fff;cursor:zoom-in}.o3-acc .kx-fig img{height:clamp(130px,22vh,250px);object-fit:contain;background:#fff;padding:10px}
+.o3-acc .kx-fig figcaption{background:#0d0c0a}
+.o3-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.o3-doc{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#0d0c0a;text-decoration:none;color:#fff}
+.o3-doc .ic{flex:none;width:54px;height:66px;border-radius:6px;background:var(--gold);color:#000;font:800 14px Arial;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;position:relative}
+.o3-doc .ic::before{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 14px 14px 0;border-color:transparent #000 transparent transparent;opacity:.25}
+.o3-doc b{display:block;font-size:17px;margin-bottom:3px}.o3-doc span{font-size:13.5px;color:var(--gray);line-height:1.4}.o3-doc em{font-style:normal;color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.1em;margin-left:auto;flex:none}
+.o3-xr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.o3-xr .kx-fig img{height:clamp(170px,34vh,380px);object-fit:cover}
+/* film */
+.player{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#050504;position:relative}
+.player .stage{position:relative}.player svg{display:block;width:100%;height:auto}
+.player .big{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
+.player.started .big{display:none}
+@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.player .pcap{min-height:3.2em;padding:12px 16px;font-size:16px;line-height:1.45;color:#ece6d8;border-top:1px solid #1d1a14}.player .pcap b{color:var(--gold)}
+.player .ctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #1d1a14;background:#0b0a08}
+.player .ctl button{background:#000;border:1px solid var(--line);color:#fff;padding:8px 14px;font:800 15px Arial;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.player .ctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.player .ctl input{flex:1;accent-color:#D5B863}
+.player .ctl .tm{font:700 13px Arial;color:var(--gray);min-width:52px;text-align:right}
+@media (max-width:900px){.o3-grid.c2,.o3-grid.c3,.o3-spec,.o3-docs{grid-template-columns:1fr}.o3-steps{grid-template-columns:1fr 1fr}.o3-acc{grid-template-columns:repeat(2,1fr)}.o3-xr{grid-template-columns:1fr}}
+/* iPad mini */
+.o3-fw{max-width:1100px;margin:18px auto 0}
+html.mini .o3-fw{max-width:min(1100px,calc((100svh - 410px) * 1.7778 + 2px))}
+.o3-tall img{max-height:58vh;width:auto!important;margin:0 auto;background:#fff}.o3-tall{background:#fff}.o3-tall figcaption{background:#0d0c0a}
+html.mini [data-name="Technology"] .two{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)}html.mini [data-name="Technology"] .o3-spec{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}html.mini [data-name="Technology"] .o3-spec div{padding:8px 12px}html.mini [data-name="Technology"] .o3-spec b{font-size:25px}html.mini [data-name="Technology"] .o3-spec p{font-size:15px}html.mini [data-name="Technology"] .lede{font-size:19px}
+html.mini .o3-xr .kx-fig img{height:clamp(170px,30vh,380px)}
+html.mini [data-name="How to buy"] .kx-steps li{font-size:17px}html.mini [data-name="How to buy"] .o3-card li{font-size:17px}
+html.mini [data-name="Economics"] .o3-card p,html.mini [data-name="Economics"] .o3-card li{font-size:17px}
+html.mini .lotus .lbig{height:150px}html.mini [data-name="Economics"] .lede,html.mini [data-name="2D vs 3D"] .lede{font-size:19px}html.mini [data-name="Economics"] .note{font-size:16px!important}html.mini .lotus .fine{font-size:14px}
+html.mini .o3-card p,html.mini .o3-card li{font-size:19px}html.mini .o3-card h3{font-size:27px}html.mini .o3-card .k{font-size:15px}
+html.mini .o3-steps div{font-size:17px}html.mini .o3-steps div b{font-size:19px}html.mini .o3-row .lab{font-size:15px}
+html.mini .o3-spec p{font-size:17px}html.mini .o3-spec i{font-size:14px}html.mini .o3-spec b{font-size:34px}
+html.mini .o3-tab{font-size:19px}html.mini .o3-tab th{font-size:15px}html.mini .o3-tab td b{font-size:23px}
+html.mini .o3-doc b{font-size:22px}html.mini .o3-doc span{font-size:17px}html.mini .o3-doc em{font-size:16px}
+html.mini .player .pcap{font-size:22px}html.mini .player .ctl button{font-size:19px;padding:10px 16px}html.mini .player .ctl .tm{font-size:16px}
+html.mini .o3-grid.c2,html.mini .o3-grid.c3,html.mini .o3-spec,html.mini .o3-docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.mini .o3-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}html.mini .o3-spec{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.mini .o3-steps{grid-template-columns:repeat(4,minmax(0,1fr))}html.mini .o3-xr{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.mini .o3-acc{grid-template-columns:repeat(5,minmax(0,1fr))}
+html.mini .fsbox.player svg{width:min(100%,calc((100svh - 230px) * 1.7778))!important;margin:0 auto}
+@media (orientation:portrait){html.mini .o3-acc{grid-template-columns:repeat(3,minmax(0,1fr))}html.mini .o3-spec{grid-template-columns:repeat(2,minmax(0,1fr))}html.mini .o3-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.player .big{animation:none}}
+</style></head><body>
+<div id="top"><a href="../index.html">&#8249; Brochures</a></div><nav id="nav"></nav>
+<main id="deck">
+<section class="panel hero" data-name="Home"><div class="vig"></div><div class="wrap">
+<div class="o3-logos"><img src="img/lotus.png" alt="Lotus Medical" class="lt"><span class="x">&times;</span><span class="pl"><img src="img/adaptix_logo.webp" alt="Adaptix"><img src="img/spartan_logo.webp" alt="Spartan Medical"></span></div>
+<div class="eyebrow">Point-of-care 3D imaging · VA and DoD</div>
+<h1>Ortho<span class="gold">350</span></h1>
+<p class="tag">Beyond X-ray. Before CT. 3D digital tomosynthesis for the extremities, in the exam room.</p>
+<div class="stats"><div><b>&lt;20 s</b><span>full 3D sweep</span></div><div><b>98 &micro;m</b><span>detector resolution</span></div><div><b>$165K</b><span>base federal system price</span></div></div>
+<div class="cue">Scroll <span>&#8595;</span></div></div><img class="hsys" src="img/sys_stand.webp" alt="Adaptix Ortho350 imaging system"></section>
+
+<section class="panel" data-name="Watch it work"><div class="wrap">
+<div class="eyebrow">2D stacks the anatomy. The Ortho350 slices it.</div><h2>Watch it <span class="gold">work.</span></h2>
+<div class="o3-fw"><div class="player" id="o3film"><div class="stage"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+<defs>
+<radialGradient id="obg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#17130f"/><stop offset=".7" stop-color="#070706"/><stop offset="1" stop-color="#000"/></radialGradient>
+<linearGradient id="obeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1DC9C" stop-opacity=".75"/><stop offset="1" stop-color="#D5B863" stop-opacity="0"/></linearGradient>
+<linearGradient id="oslab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2418"/><stop offset="1" stop-color="#0d0b08"/></linearGradient>
+<filter id="oglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="oblur"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs>
+<style>.b2d{fill:#e8dfcc;fill-opacity:.32;stroke:#f3ecdc;stroke-opacity:.35;stroke-width:1.5}.b3d{fill:#e8dfcc;fill-opacity:.22;stroke:#f3ecdc;stroke-opacity:.3}</style><rect width="1280" height="720" fill="url(#obg)"/>
+<text x="40" y="52" fill="#D5B863" font-size="17" font-weight="700" letter-spacing="4">ADAPTIX ORTHO350 · POINT-OF-CARE 3D</text>
+<text id="ttl" x="40" y="96" fill="#fff" font-size="40" font-weight="800"></text>
+
+<!-- scene 1: the 2D film -->
+<g id="s1">
+ <rect x="360" y="190" width="420" height="300" rx="8" fill="#0a0a0a" stroke="#3a342a"/>
+ <g filter="url(#oblur)" opacity=".9"><ellipse cx="470" cy="300" rx="46" ry="34" class="b2d"/><ellipse cx="540" cy="290" rx="40" ry="30" class="b2d"/><ellipse cx="600" cy="300" rx="38" ry="30" class="b2d"/><ellipse cx="655" cy="315" rx="34" ry="28" class="b2d"/><ellipse cx="480" cy="370" rx="44" ry="30" class="b2d"/><ellipse cx="545" cy="365" rx="36" ry="28" class="b2d"/><ellipse cx="600" cy="372" rx="36" ry="28" class="b2d"/><ellipse cx="650" cy="380" rx="34" ry="26" class="b2d"/></g>
+ <path id="frac2d" d="M520 282 L534 300 L528 318" stroke="#D5B863" stroke-width="3" fill="none" opacity="0"/>
+ <text x="570" y="525" text-anchor="middle" fill="#a39b8b" font-size="17" letter-spacing="2">CONVENTIONAL 2D RADIOGRAPH · WRIST</text>
+ <g id="q2d" opacity="0"><circle cx="530" cy="300" r="62" fill="none" stroke="#c98b7a" stroke-width="3" stroke-dasharray="8 7"/><text x="610" y="240" fill="#e6b4a6" font-size="26" font-weight="800">?</text><text x="800" y="300" fill="#e6b4a6" font-size="20" font-weight="700">Scaphoid hidden</text><text x="800" y="326" fill="#e6b4a6" font-size="20" font-weight="700">in the overlap</text></g>
+</g>
+
+<!-- scene 2: the emitter array sweeps -->
+<g id="s2" opacity="0">
+ <rect x="410" y="128" width="460" height="56" rx="10" fill="#e9eef1" stroke="#9aa3ab"/>
+ <g id="emit"></g>
+ <g id="beams"></g>
+ <rect x="420" y="520" width="440" height="22" rx="4" fill="#2b2f33" stroke="#7a838b"/>
+ <text x="640" y="572" text-anchor="middle" fill="#a39b8b" font-size="16" letter-spacing="2">98-MICRON DETECTOR · 16 × 24 CM</text>
+ <g opacity=".85"><ellipse cx="540" cy="300" rx="46" ry="34" class="b3d"/><ellipse cx="610" cy="290" rx="40" ry="30" class="b3d"/><ellipse cx="670" cy="300" rx="38" ry="30" class="b3d"/><ellipse cx="725" cy="315" rx="34" ry="28" class="b3d"/><ellipse cx="550" cy="370" rx="44" ry="30" class="b3d"/><ellipse cx="615" cy="365" rx="36" ry="28" class="b3d"/><ellipse cx="670" cy="372" rx="36" ry="28" class="b3d"/><ellipse cx="720" cy="380" rx="34" ry="26" class="b3d"/></g>
+ <text x="960" y="300" fill="#a39b8b" font-size="16" letter-spacing="2">3D SWEEP</text>
+ <text id="clk" x="960" y="360" fill="#D5B863" font-size="64" font-weight="800">0 s</text>
+ <text x="960" y="392" fill="#ece6d8" font-size="18">MultiSweepDT™, many angles</text>
+ <text x="960" y="418" fill="#ece6d8" font-size="18">full sweep under 20 seconds</text>
+</g>
+
+<!-- scene 3: slices -->
+<g id="s3" opacity="0"><g id="slices"></g>
+ <text id="s3n" x="1000" y="260" fill="#D5B863" font-size="20" font-weight="700" letter-spacing="2">SLICE 4 OF 7</text>
+ <text x="1000" y="300" fill="#ece6d8" font-size="20">First slices in seconds.</text>
+ <text x="1000" y="328" fill="#ece6d8" font-size="20">Full dataset within 15 s.</text>
+ <text x="1000" y="372" fill="#ece6d8" font-size="20">Dose comparable to</text>
+ <text x="1000" y="398" fill="#ece6d8" font-size="20">a plain radiograph.</text>
+</g>
+
+<!-- scene 4: the pathway -->
+<g id="s4" opacity="0">
+ <g id="pbad"><text x="90" y="210" fill="#c98b7a" font-size="18" font-weight="700" letter-spacing="3">TODAY</text>
+  <g font-size="19" fill="#ece6d8">
+  <rect x="90" y="228" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="110" y="262">2D inconclusive</text>
+  <rect x="380" y="228" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="400" y="262">Referral out</text><text x="400" y="288" fill="#a39b8b" font-size="16">community care / CT queue</text>
+  <rect x="670" y="228" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="690" y="262">Weeks later</text><text x="690" y="288" fill="#a39b8b" font-size="16">travel paid, episode bought</text>
+  <rect x="960" y="228" width="230" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="980" y="262">Delayed decision</text><text x="980" y="288" fill="#a39b8b" font-size="16">duty days lost</text></g>
+  <line id="strike" x1="80" y1="268" x2="80" y2="268" stroke="#c98b7a" stroke-width="5"/></g>
+ <g id="pgood" opacity="0"><text x="90" y="390" fill="#D5B863" font-size="18" font-weight="700" letter-spacing="3">WITH THE ORTHO350</text>
+  <g font-size="19" fill="#fff">
+  <rect x="90" y="408" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="110" y="442">2D inconclusive</text>
+  <rect x="380" y="408" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="400" y="442">Ortho350 3D</text><text x="400" y="468" fill="#F1DC9C" font-size="16">under 20 s, in the room</text>
+  <rect x="670" y="408" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="690" y="442">Same visit</text><text x="690" y="468" fill="#F1DC9C" font-size="16">3D read and decision</text>
+  <rect x="960" y="408" width="230" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="980" y="442">Decided today</text><text x="980" y="468" fill="#F1DC9C" font-size="16">care stays in system</text></g></g>
+</g>
+
+<!-- end card -->
+<g id="s5" opacity="0"><rect width="1280" height="720" fill="#000" opacity=".86"/>
+ <text x="640" y="320" text-anchor="middle" fill="#fff" font-size="64" font-weight="800">BEYOND X-RAY.</text>
+ <text x="640" y="398" text-anchor="middle" fill="#D5B863" font-size="64" font-weight="800">BEFORE CT.</text>
+ <text x="640" y="452" text-anchor="middle" fill="#a39b8b" font-size="20" letter-spacing="3">THE ANSWER, IN THE ROOM</text></g>
+<text x="1240" y="700" text-anchor="end" fill="#5d574c" font-size="13">Illustration. Not to scale.</text>
+</svg><button class="big" type="button" aria-label="Play">&#9654;</button></div><div class="pcap"></div><div class="ctl"><button class="g" data-p type="button">&#9654; Play</button><button data-r type="button">&#8635; Replay</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub"><span class="tm">0:00</span></div></div></div></div></section>
+
+<section class="panel" data-name="2D vs 3D"><div class="wrap">
+<div class="eyebrow">See what 2D can't show</div><h2>Same anatomy. <span class="gold">Same visit.</span></h2>
+<p class="lede">Superimposition is the limit of every plain radiograph. The Ortho350 reconstructs the anatomy in slices, the same principle as CT, delivered in the exam room.</p>
+<div class="o3-xr"><figure class="kx-fig"><img src="img/xr_2d_elbow.jpg" alt="Conventional 2D" loading="lazy" data-cap="Conventional 2D" data-sub="Elbow. Structures compressed into one plane."><figcaption><b>Conventional 2D</b>Elbow. Structures compressed into one plane.</figcaption></figure><figure class="kx-fig"><img src="img/xr_3d_elbow.jpg" alt="Ortho350 3D slice" loading="lazy" data-cap="Ortho350 3D slice" data-sub="Same elbow. Trabecular detail, margins and joint surfaces resolved."><figcaption><b>Ortho350 3D slice</b>Same elbow. Trabecular detail, margins and joint surfaces resolved.</figcaption></figure><figure class="kx-fig"><img src="img/xr_3d_wrist.jpg" alt="Ortho350 3D · wrist" loading="lazy" data-cap="Ortho350 3D · wrist" data-sub="The carpus, unstacked. Sectional views through the carpal rows."><figcaption><b>Ortho350 3D · wrist</b>The carpus, unstacked. Sectional views through the carpal rows.</figcaption></figure></div>
+<p class="note">Images: Adaptix / Spartan Medical customer brochure. The scaphoid is the most commonly missed fracture in the emergency pathway.</p></div></section>
+
+<section class="panel" data-name="The pathway"><div class="wrap">
+<div class="eyebrow">The pathway</div><h2>Rethink <span class="gold">the referral out.</span></h2>
+<p class="lede">For VA, an inconclusive extremity film often becomes a community care referral: a purchased episode, travel reimbursement and weeks before a decision. For DoD, it becomes duty days lost.</p>
+<div class="o3-path">
+<div class="o3-row bad"><div class="lab">Today</div><div class="o3-steps"><div><b>Presentation</b>2D inconclusive</div><div><b>Referral out</b>Community care or CT queue</div><div><b>Weeks later</b>Episode purchased, travel paid</div><div><b>Disposition</b>Delayed, duty days lost</div></div></div>
+<div class="o3-row good"><div class="lab">With the Ortho350</div><div class="o3-steps"><div><b>Presentation</b>2D inconclusive</div><div><b>Ortho350 3D</b>Under 20 s, on site</div><div><b>Same visit</b>3D read and decision</div><div><b>Disposition</b>Today, inside the system</div></div></div>
+</div></div></section>
+
+<section class="panel" data-name="Two starting points"><div class="wrap">
+<div class="eyebrow">Sixty miles away or one floor down</div><h2>Two starting points. <span class="gold">One logic.</span></h2>
+<div class="o3-grid c2">
+<div class="o3-card"><div class="k">No sectional imaging on site · CBOCs, clinics, smaller MTFs</div><h3>The access case</h3><ul><li>The inconclusive film becomes a community care referral, a travel claim and weeks of delay.</li><li>The Ortho350 resolves it in the same visit, in the same exam room.</li><li>Fewer purchased episodes and travel reimbursements; fewer veterans lost between consult and appointment.</li></ul></div>
+<div class="o3-card"><div class="k">CT or MRI on site · VA Medical Centers, large MTFs</div><h3>The capacity and stewardship case</h3><ul><li>Having a scanner is not having a slot. Extremity cases come off the CT queue.</li><li>Serial fracture follow-up at radiograph-comparable dose instead of repeat CT.</li><li>Weightbearing 3D of knees, ankles and feet, which fixed CT largely cannot provide.</li></ul></div>
+</div>
+<p class="note">The Ortho350 complements CT and MRI and never replaces them where clinically indicated. Referral for sectional imaging remains a clinical judgement, made with radiology.</p></div></section>
+
+<section class="panel" data-name="Technology"><div class="wrap two flip"><div class="copy">
+<div class="eyebrow">The technology</div><h2>Engineered, <span class="gold">not adapted.</span></h2>
+<p class="lede">A ground-up 3D digital tomosynthesis platform with a proprietary multi-emitter source. Installed in days on standard wall power, with minimal shielding.</p>
+<div class="o3-spec">
+<div><b>MultiSweepDT&trade;</b><i>Multi-directional</i><p>Acquires from an array of angles, not a single line.</p></div>
+<div><b>15 s</b><i>Turbo DT Recon</i><p>First slices in seconds; full dataset within 15 seconds.</p></div>
+<div><b>98 &micro;m</b><i>16 &times; 24 cm panel</i><p>High resolution in both 2D and 3D.</p></div>
+<div><b>Low dose</b><i>2D-comparable</i><p>3D datasets at plain-radiograph dose, a fraction of CT.</p></div>
+<div><b>Weightbearing</b><i>Knees, ankles, feet</i><p>Optional stands show alignment as the patient stands.</p></div>
+<div><b>DICOM</b><i>RIS and PACS</i><p>Native connectivity with structured dose reporting.</p></div>
+</div></div><div class="copy"><figure class="kx-fig o3-tall"><img src="img/sys_orbis.jpg" alt="Ortho350 on the Orbis cart" loading="lazy" data-cap="Ortho350 on the Orbis cart" data-sub="Cart-mobile, shared across ED, clinic and outpatient."><figcaption><b>Ortho350 on the Orbis cart</b>Cart-mobile, shared across ED, clinic and outpatient.</figcaption></figure></div></div></section>
+
+<section class="panel" data-name="Where it fits"><div class="wrap">
+<div class="eyebrow">Where it fits</div><h2>Built for <span class="gold">the mission.</span></h2>
+<div class="o3-grid c3">
+<div class="o3-card"><div class="k">VA Medical Centers</div><h3>ED, urgent care, ortho and podiatry</h3><ul><li>Occult fracture confidence, disposition in the same visit</li><li>Serial 3D healing and hardware checks without CT slots</li><li>Weightbearing 3D of knees, ankles and feet</li></ul></div>
+<div class="o3-card"><div class="k">CBOCs</div><h3>Advanced imaging where veterans live</h3><ul><li>Fewer community care referrals and travel claims</li><li>Deploys in an exam room: standard power, no construction</li></ul></div>
+<div class="o3-card"><div class="k">DoD MTFs and clinics</div><h3>Readiness</h3><ul><li>Faster return-to-duty decisions for MSK injuries</li><li>On-site 3D for sports medicine, PT and orthopedics</li><li>Compact, low-power, one asset across departments</li></ul></div>
+</div></div></section>
+
+<section class="panel" data-name="Economics"><div class="wrap two"><div class="copy">
+<div class="eyebrow">The economics</div><h2>The avoided <span class="gold">referral.</span></h2>
+<p class="lede">In an integrated system the value isn't a billing code. It is every purchased episode, travel reimbursement and repeat visit that never happens.</p>
+<table class="o3-tab"><tr><th>Avoided referrals / month</th><th>10</th><th>20</th><th>30</th></tr>
+<tr><td>@ $500 per episode</td><td>33.0 mo</td><td>16.5 mo</td><td><b>11.0 mo</b></td></tr>
+<tr><td>@ $750 per episode</td><td>22.0 mo</td><td><b>11.0 mo</b></td><td><b>7.3 mo</b></td></tr></table>
+<p class="note">Illustrative months to recover the $165,000 base price from avoided referral spend alone. Spartan and Adaptix build the analysis on each facility's own community care, travel and access data.</p>
+</div><div class="copy">
+<div class="o3-card"><div class="k">The VA facility threshold</div><div class="o3-big">~$230K</div><p style="margin-top:8px">Fully configured with the Orbis cart and a four-year extended warranty, the all-in five-year cost of ownership comes to about $230,000. Under $250,000, a VA purchase can typically be approved at facility level, with no referral up to the VISN.</p></div>
+<div class="o3-card" style="margin-top:14px"><div class="k">Costs never incurred</div><ul><li>No shielded-room build</li><li>No electrical works; installed in days</li><li>No new footprint; cart-mobile between clinics</li><li>No CT-class service economics</li></ul></div>
+</div></div></section>
+
+<section class="panel" data-name="How to buy"><div class="wrap two"><div class="copy">
+<div class="eyebrow">Contracting</div><h2>The Veterans <span class="gold">First route.</span></h2>
+<p class="lede">The Ortho350 reaches VA and DoD exclusively through Spartan Medical, a VIP-listed Service-Disabled Veteran-Owned Small Business founded in 2008.</p>
+<div class="o3-card" style="margin-top:16px"><div class="k">Why SDVOSB status matters</div><ul><li>Veterans First Contracting Program, 38 U.S.C. &sect; 8127</li><li>The Rule of Two, affirmed by the Supreme Court in Kingdomware (2016)</li><li>Supports the facility's small business and SDVOSB spend goals</li><li>UK-manufactured: a designated country under the Trade Agreements Act</li></ul></div>
+</div><div class="copy">
+<div class="o3-card"><div class="k">Getting started</div><ol class="kx-steps"><li><b>Map the referrals.</b> Community care extremity volume and travel spend (VA); MSK referral pattern and duty days (DoD).</li><li><b>Engage Spartan Medical.</b> Quotation from the $165,000 base price and the current contract vehicle.</li><li><b>Site check.</b> Room, power and shielding, typically a same-day assessment.</li><li><b>Demonstration.</b> On-site demo and staff training with Spartan and Adaptix.</li></ol></div>
+<p class="note">Spartan Medical, Inc. · Gaithersburg, MD · (888) 240-8091 · CAGE 65VT5. Contract vehicles and pricing are subject to change; confirm with Spartan Medical. No endorsement by the U.S. Government, VA or DoD is implied.</p>
+</div></div></section>
+
+<section class="panel" data-name="Accessories"><div class="wrap">
+<div class="eyebrow">Accessories · sold separately</div><h2>Put it <span class="gold">where the patient is.</span></h2>
+<div class="o3-acc"><figure class="kx-fig"><img src="img/orbis.webp" alt="Orbis positioning cart" loading="lazy" data-cap="Orbis positioning cart" data-sub="AD01-0901. Height 140 to 880 mm, 90&deg; rotation, lockable wheels."><figcaption><b>Orbis positioning cart</b>AD01-0901. Height 140 to 880 mm, 90&deg; rotation, lockable wheels.</figcaption></figure><figure class="kx-fig"><img src="img/rise.webp" alt="Rise adjustable cart" loading="lazy" data-cap="Rise adjustable cart" data-sub="AD01-0904. Hydraulic foot pump, 650 to 900 mm, tool-free mount."><figcaption><b>Rise adjustable cart</b>AD01-0904. Hydraulic foot pump, 650 to 900 mm, tool-free mount.</figcaption></figure><figure class="kx-fig"><img src="img/invar.webp" alt="Invar fixed-height cart" loading="lazy" data-cap="Invar fixed-height cart" data-sub="AD01-0905. Ordered 650 to 900 mm in 50 mm steps."><figcaption><b>Invar fixed-height cart</b>AD01-0905. Ordered 650 to 900 mm in 50 mm steps.</figcaption></figure><figure class="kx-fig"><img src="img/wb_lat.webp" alt="Weightbearing stands" loading="lazy" data-cap="Weightbearing stands" data-sub="AD02-3196 / 3197. Lateral and DP/AP foot and ankle, to 253 lb."><figcaption><b>Weightbearing stands</b>AD02-3196 / 3197. Lateral and DP/AP foot and ankle, to 253 lb.</figcaption></figure><figure class="kx-fig"><img src="img/vision.webp" alt="Vision control PC cart" loading="lazy" data-cap="Vision control PC cart" data-sub="AD01-0903. Display and keyboard on one mobile station."><figcaption><b>Vision control PC cart</b>AD01-0903. Display and keyboard on one mobile station.</figcaption></figure></div></div></section>
+
+<section class="panel" data-name="Documents"><div class="wrap">
+<div class="eyebrow">Ortho350 documents</div><h2>The full set, <span class="gold">one tap away.</span></h2>
+<div class="o3-docs">
+<a class="o3-doc" href="docs/Ortho350-VA-DoD-Brochure.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Ortho350 VA / DoD Brochure</b><span>Customer leave-behind, 8 pages. Pathway, economics, contracting, evidence, technology.</span></span><em>OPEN</em></a>
+<a class="o3-doc" href="docs/Adaptix-Accessories-Brochure.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Adaptix Accessories Brochure</b><span>Orbis, Rise and Invar carts, weightbearing stands, Vision PC cart. 7 pages.</span></span><em>OPEN</em></a>
+<a class="o3-doc" href="docs/Ortho350-Capability-Overview-Walter-Reed.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Ortho350 Capability Overview</b><span>One page, prepared for Walter Reed National Military Medical Center, September 2026.</span></span><em>OPEN</em></a>
+<a class="o3-doc" href="docs/Spartan-Medical-Capability-Statement.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Spartan Medical Capability Statement</b><span>SDVOSB profile, contract vehicles and codes. Rev G, May 2026.</span></span><em>OPEN</em></a>
+</div>
+<p class="note">The Spartan Federal Sales Playbooks and Federal FAQ are marked internal and not for external distribution. They are kept in the Spartan folder on Scott's computer, not in this app.</p></div></section>
+
+<section class="panel lotus" data-name="Lotus Medical"><div class="wrap center">
+<img src="img/lotus.png" alt="Lotus Medical" class="lbig">
+<h2>Lotus Medical <span class="gold">serves before it sells.</span></h2>
+<p class="lede c">A Northeast Ohio company that brings the Ortho350 to the clinic for a demonstration, knows the technology behind it, and answers every question with the facts as they stand.</p>
+<div class="contact"><div><b>Scott Stojetz</b><span>Owner, Lotus Medical</span></div><div><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a><a href="tel:+15133176971">(513) 317-6971</a></div></div>
+<p class="tagl">Integrity First. Patient First. Always.</p>
+<p class="fine" style="margin:24px auto 0">Adaptix Ortho350: FDA cleared (December 2025). Supplied to VA and DoD exclusively through Spartan Medical, Inc., an independent SDVOSB. Pricing shown is the base federal system price; configured quotations are higher. Avoided-cost figures are illustrative and should be validated against each facility's own data. The Ortho350 supports clinical decisions at the point of care; referral for CT or MRI remains the treating physician's judgement. Nothing here constitutes an endorsement by the U.S. Government, VA or DoD.</p>
+</div></section>
+</main>
+<script>(function(){
+var P=document.getElementById('o3film'),svg=P.querySelector('svg'),cap=P.querySelector('.pcap'),bp=P.querySelector('[data-p]'),br=P.querySelector('[data-r]'),sc=P.querySelector('input'),tm=P.querySelector('.tm'),big=P.querySelector('.big');
+var NS='http://www.w3.org/2000/svg',D=32,t=0,run=false,last=0;
+function $(id){return svg.getElementById?svg.getElementById(id):svg.querySelector('#'+id)}
+function mk(tag,a,par){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);par.appendChild(e);return e}
+var em=$('emit'),bm=$('beams'),SX=[];for(var i=0;i<10;i++){var x=440+i*44;SX.push(x);mk('circle',{cx:x,cy:156,r:9,fill:'#c9d1d7'},em)}
+var EM=[].slice.call(em.children),BM=SX.map(function(x){return mk('polygon',{points:x+',164 '+(x-120)+',520 '+(x+120)+',520',fill:'url(#obeam)',opacity:0},bm)});
+var sl=$('slices'),SL=[];for(var j=0;j<7;j++){var g=mk('g',{},sl);mk('polygon',{points:'360,300 760,300 860,380 460,380',fill:'url(#oslab)',stroke:'#D5B863','stroke-opacity':.35},g);
+ if(j===3){mk('ellipse',{cx:560,cy:340,rx:58,ry:22,fill:'#e9dcbd',opacity:.95},g);mk('path',{d:'M548 322 L566 340 L556 358',stroke:'#D5B863','stroke-width':4,fill:'none',filter:'url(#oglow)'},g);
+ mk('text',{x:640,y:350,fill:'#000','font-size':15,'font-weight':700},g).textContent='SCAPHOID'}
+ else{mk('ellipse',{cx:560+((j*37)%60)-30,cy:340,rx:40,ry:16,fill:'#8f8676',opacity:.45},g);mk('ellipse',{cx:680-((j*23)%50),cy:345,rx:34,ry:14,fill:'#8f8676',opacity:.4},g)}
+ SL.push(g)}
+var CAPS=[[0,'A plain film stacks every bone into one plane. In the wrist, <b>eight carpal bones overlap</b>, and the scaphoid fracture hides in the stack.'],
+[6.5,'The Ortho350 fires from <b>an array of emitters</b>, many angles in one sweep. <b>MultiSweepDT™</b>, under 20 seconds.'],
+[14,'The sweep becomes <b>slices</b>, the same sectional principle as CT. First slices in seconds; the <b>full dataset within 15 seconds</b>.'],
+[19,'One slice, and the scaphoid stands alone: <b>the fracture line, resolved</b>.'],
+[22,'Today an inconclusive film becomes a <b>referral out</b>: weeks, travel, a purchased episode.'],
+[25.5,'With the Ortho350 the answer comes in <b>the same visit, in the same room</b>.'],
+[29.5,'<b>Beyond X-ray. Before CT.</b>']];
+var TT=[[0,'2D stacks the anatomy.'],[6.5,'Many angles. One sweep.'],[14,'Slices, not shadows.'],[22,'Keep the answer in the room.']];
+function cl(v){return v<0?0:v>1?1:v}function ease(v){v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2}
+function fade(a,b,c,d){return ease((t-a)/(b-a))*(1-ease((t-c)/(d-c)))}
+var lastCap=-1,lastT=-1;
+function draw(){
+ $('s1').setAttribute('opacity',1-ease((t-6)/0.8));$('q2d').setAttribute('opacity',fade(2.5,3.5,99,100));
+ $('s2').setAttribute('opacity',fade(6,6.8,13.4,14.2));
+ var sw=cl((t-7.4)/5.6);$('clk').textContent=(t<7.4?0:Math.min(19,Math.round(sw*19)))+' s';
+ EM.forEach(function(e,i){var on=t>7.4&&t<13.2&&Math.floor((t-7.4)*5)%10===i;e.setAttribute('fill',on?'#D5B863':'#c9d1d7');BM[i].setAttribute('opacity',on?.85:(t>7.4&&t<13.2?.06:0))});
+ $('s3').setAttribute('opacity',fade(14,14.8,21.6,22.3));
+ SL.forEach(function(g,j){var sp=ease((t-14.6)/2.4),y=(j-3)*sp*44,o=1;if(t>18.6){o=j===3?1:1-0.8*ease((t-18.6)/1)}
+  var lift=j===3?-ease((t-18.6)/1)*20:0;g.setAttribute('transform','translate('+(j===3?ease((t-18.6)/1)*-60:0)+','+(y+lift)+')');g.setAttribute('opacity',o)});
+ $('s4').setAttribute('opacity',fade(22,22.8,31,32));
+ var k=ease((t-24)/1.2);$('strike').setAttribute('x2',80+k*1120);$('pgood').setAttribute('opacity',ease((t-25.3)/1));
+ $('s5').setAttribute('opacity',ease((t-29.3)/1));
+ var ci=0;CAPS.forEach(function(c,i){if(t>=c[0])ci=i});if(ci!==lastCap){lastCap=ci;cap.innerHTML=CAPS[ci][1]}
+ var ti=0;TT.forEach(function(c,i){if(t>=c[0])ti=i});if(ti!==lastT){lastT=ti;$('ttl').textContent=TT[ti][1]}
+ sc.value=Math.round(t/D*1000);var s=Math.floor(t);tm.textContent='0:'+(s<10?'0':'')+s;
+}
+function loop(ts){if(!run)return;var dt=last?(ts-last)/1000:0;last=ts;t=Math.min(D,t+dt);draw();if(t>=D){run=false;bp.innerHTML='&#9654; Play';return}requestAnimationFrame(loop)}
+function play(){if(t>=D)t=0;run=true;last=0;P.classList.add('started');bp.innerHTML='&#10074;&#10074; Pause';requestAnimationFrame(loop)}
+function pause(){run=false;bp.innerHTML='&#9654; Play'}
+bp.addEventListener('click',function(){run?pause():play()});big.addEventListener('click',play);
+br.addEventListener('click',function(){t=0;draw();play()});
+sc.addEventListener('input',function(){t=sc.value/1000*D;P.classList.add('started');draw()});
+window.O3FILM={play:play,pause:pause};draw();
+document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
+})();</script><script>(function(){
+var panels=[].slice.call(document.querySelectorAll('.panel')),nav=document.getElementById('nav');
+nav.innerHTML=panels.map(function(p){return '<button aria-label="'+p.dataset.name+'"></button>'}).join('');
+[].forEach.call(nav.children,function(b,i){b.onclick=function(){panels[i].scrollIntoView({behavior:'smooth'})}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var p=e.target,i=panels.indexOf(p);p.classList.add('in');
+ [].forEach.call(nav.children,function(b,j){b.className=j===i?'on':''});if(p.dataset.name!=='Watch it work'&&window.O3FILM)O3FILM.pause()})},{threshold:.5});
+panels.forEach(function(p){io.observe(p)});
+})();</script>
+<script src="../share.js?v=3" defer></script><div class="kxlb" id="kxlb" role="dialog" aria-modal="true"><span class="n"></span><button class="x" type="button">&#10005; Close</button><button class="nv pv" type="button" aria-label="Previous">&#8249;</button><img alt=""><div class="c"></div><button class="nv nx" type="button" aria-label="Next">&#8250;</button></div>
+<script>(function(){var L=document.getElementById('kxlb'),im=L.querySelector('img'),c=L.querySelector('.c'),n=L.querySelector('.n'),set=[],i=0;
+function show(){var e=set[i];im.src=e.src;c.innerHTML='<b>'+(e.dataset.cap||'')+'</b>'+(e.dataset.sub?'<br>'+e.dataset.sub:'');n.textContent=set.length>1?(i+1)+' / '+set.length:'';L.querySelector('.pv').style.display=L.querySelector('.nx').style.display=set.length>1?'':'none'}
+function open(e){var p=e.closest('.kx-gal,.kx-big,.copy,.wrap');set=[].slice.call(p.querySelectorAll('.kx-fig img'));i=Math.max(0,set.indexOf(e));show();L.classList.add('on')}
+function shut(){L.classList.remove('on');im.removeAttribute('src')}
+document.addEventListener('click',function(ev){var f=ev.target.closest('.kx-fig');if(f){ev.preventDefault();open(f.querySelector('img'))}});
+L.querySelector('.x').addEventListener('click',shut);L.querySelector('.pv').addEventListener('click',function(e){e.stopPropagation();i=(i-1+set.length)%set.length;show()});
+L.querySelector('.nx').addEventListener('click',function(e){e.stopPropagation();i=(i+1)%set.length;show()});
+L.addEventListener('click',function(e){if(e.target===L)shut()});document.addEventListener('keydown',function(e){if(!L.classList.contains('on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')L.querySelector('.nx').click();if(e.key==='ArrowLeft')L.querySelector('.pv').click()});
+var tx=0;L.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});L.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50&&set.length>1){i=(i+(d<0?1:-1)+set.length)%set.length;show()}});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.35});[].forEach.call(document.querySelectorAll('.panel'),function(p){io.observe(p)})}else{[].forEach.call(document.querySelectorAll('.panel'),function(p){p.classList.add('in')})}
+})();</script>
+</body></html>
