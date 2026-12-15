@@ -1760,5 +1760,22 @@ var OpProc=(function(){
 })();
 </script>
 <script src="share.js?v=3" defer></script>
+<!-- PC FIT (12/14/2026): on computers and large screens every page is scaled to fill the screen without spilling off it -->
+<script id="pc-fit">(function(){
+var H=document.documentElement;
+function on(){return !H.classList.contains('mini')&&innerWidth>=1000&&innerHeight>=560}
+function fitOne(p){var w=p.querySelector(':scope>.wrap');if(!w)return;
+ w.style.zoom='';if(!on())return;
+ var cs=getComputedStyle(p),padV=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),padH=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
+ var availH=innerHeight-padV-8,availW=p.clientWidth-padH,mw=parseFloat(getComputedStyle(w).maxWidth)||availW;
+ var z=Math.min(1.55,Math.max(1,availW/Math.min(mw,availW)*.98));
+ for(var i=0;i<5;i++){w.style.zoom=z;var h=w.getBoundingClientRect().height;if(h<=availH+1)break;z=Math.max(.45,z*availH/h*.99)}
+ w.style.zoom=z;}
+var busy=0;function fitAll(){if(busy)return;busy=1;requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.panel'),fitOne);busy=0})}
+if(document.readyState==='complete')fitAll();else addEventListener('load',fitAll);
+addEventListener('resize',function(){clearTimeout(fitAll.t);fitAll.t=setTimeout(fitAll,150)});
+document.addEventListener('DOMContentLoaded',fitAll);setTimeout(fitAll,1200);
+if(window.ResizeObserver){var ro=new ResizeObserver(function(es){es.forEach(function(e){var p=e.target.parentElement;clearTimeout(p._pf);p._pf=setTimeout(function(){fitOne(p)},120)})});document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('.panel>.wrap'),function(w){ro.observe(w)})})}
+window.PCFIT=fitAll;})();</script>
 </body>
 </html>
