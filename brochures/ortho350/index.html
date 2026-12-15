@@ -375,73 +375,54 @@ html.mini .fsbox.player svg{width:min(100%,calc((100svh - 230px) * 1.7778))!impo
 
 <section class="panel" data-name="Watch it work"><div class="wrap">
 <div class="eyebrow">2D stacks the anatomy. The Ortho350 slices it.</div><h2>Watch it <span class="gold">work.</span></h2>
-<div class="o3-fw"><div class="player" id="o3film"><div class="stage"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+<div class="o3-fw"><div class="player" id="o3film"><div class="stage"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Arial,Helvetica,sans-serif">
 <defs>
-<radialGradient id="obg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#17130f"/><stop offset=".7" stop-color="#070706"/><stop offset="1" stop-color="#000"/></radialGradient>
-<linearGradient id="obeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1DC9C" stop-opacity=".75"/><stop offset="1" stop-color="#D5B863" stop-opacity="0"/></linearGradient>
-<linearGradient id="oslab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2418"/><stop offset="1" stop-color="#0d0b08"/></linearGradient>
-<filter id="oglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="oblur"><feGaussianBlur stdDeviation="2.2"/></filter>
+<linearGradient id="otop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="oscan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D5B863" stop-opacity="0"/><stop offset=".5" stop-color="#F1DC9C" stop-opacity=".9"/><stop offset="1" stop-color="#D5B863" stop-opacity="0"/></linearGradient>
+<clipPath id="owipe"><rect id="wiperect" x="0" y="0" width="0" height="720"/></clipPath>
 </defs>
-<style>.b2d{fill:#e8dfcc;fill-opacity:.32;stroke:#f3ecdc;stroke-opacity:.35;stroke-width:1.5}.b3d{fill:#e8dfcc;fill-opacity:.22;stroke:#f3ecdc;stroke-opacity:.3}</style><rect width="1280" height="720" fill="url(#obg)"/>
+<rect width="1280" height="720" fill="#000"/>
+<g id="z1">
+ <image id="x2d" href="img/xr_2d_elbow.jpg" x="329.6" y="90" width="620.8" height="600" preserveAspectRatio="none"/>
+ <g clip-path="url(#owipe)"><image id="x3d" href="img/xr_3d_elbow.jpg" x="363.5" y="119.9" width="572.1" height="563" preserveAspectRatio="none"/></g>
+ <rect id="scan" x="0" y="90" width="26" height="600" fill="url(#oscan)" opacity="0"/>
+</g>
+<image id="xw" href="img/xr_3d_wrist.jpg" x="269" y="120" width="742" height="560" preserveAspectRatio="none" opacity="0"/>
+<image id="dev" href="img/sys_orbis.jpg" x="60" y="140" width="262" height="519" preserveAspectRatio="xMidYMid meet" opacity="0"/>
+<rect width="1280" height="170" fill="url(#otop)"/>
 <text x="40" y="52" fill="#D5B863" font-size="17" font-weight="700" letter-spacing="4">ADAPTIX ORTHO350 · POINT-OF-CARE 3D</text>
 <text id="ttl" x="40" y="96" fill="#fff" font-size="40" font-weight="800"></text>
-
-<!-- scene 1: the 2D film -->
-<g id="s1">
- <rect x="360" y="190" width="420" height="300" rx="8" fill="#0a0a0a" stroke="#3a342a"/>
- <g filter="url(#oblur)" opacity=".9"><ellipse cx="470" cy="300" rx="46" ry="34" class="b2d"/><ellipse cx="540" cy="290" rx="40" ry="30" class="b2d"/><ellipse cx="600" cy="300" rx="38" ry="30" class="b2d"/><ellipse cx="655" cy="315" rx="34" ry="28" class="b2d"/><ellipse cx="480" cy="370" rx="44" ry="30" class="b2d"/><ellipse cx="545" cy="365" rx="36" ry="28" class="b2d"/><ellipse cx="600" cy="372" rx="36" ry="28" class="b2d"/><ellipse cx="650" cy="380" rx="34" ry="26" class="b2d"/></g>
- <path id="frac2d" d="M520 282 L534 300 L528 318" stroke="#D5B863" stroke-width="3" fill="none" opacity="0"/>
- <text x="570" y="525" text-anchor="middle" fill="#a39b8b" font-size="17" letter-spacing="2">CONVENTIONAL 2D RADIOGRAPH · WRIST</text>
- <g id="q2d" opacity="0"><circle cx="530" cy="300" r="62" fill="none" stroke="#c98b7a" stroke-width="3" stroke-dasharray="8 7"/><text x="610" y="240" fill="#e6b4a6" font-size="26" font-weight="800">?</text><text x="800" y="300" fill="#e6b4a6" font-size="20" font-weight="700">Scaphoid hidden</text><text x="800" y="326" fill="#e6b4a6" font-size="20" font-weight="700">in the overlap</text></g>
+<g id="tag2d" opacity="0"><rect x="980" y="560" width="250" height="40" rx="6" fill="#000" opacity=".75" stroke="#6d675b"/><text x="1105" y="587" text-anchor="middle" fill="#ece6d8" font-size="17" font-weight="700" letter-spacing="2">CONVENTIONAL 2D</text></g>
+<g id="tag3d" opacity="0"><rect x="980" y="560" width="250" height="40" rx="6" fill="#000" opacity=".75" stroke="#D5B863"/><text x="1105" y="587" text-anchor="middle" fill="#D5B863" font-size="17" font-weight="700" letter-spacing="2">ORTHO350 · 3D SLICE</text></g>
+<g id="ring2d" opacity="0"><ellipse cx="707" cy="392" rx="92" ry="92" fill="none" stroke="#e6b4a6" stroke-width="3" stroke-dasharray="9 7"/><text x="820" y="300" fill="#e6b4a6" font-size="20" font-weight="700">Joint surfaces</text><text x="820" y="326" fill="#e6b4a6" font-size="20" font-weight="700">lost in the overlap</text></g>
+<g id="call3d" opacity="0" font-size="19" font-weight="700" fill="#F1DC9C">
+ <line x1="760" y1="352" x2="990" y2="250" stroke="#D5B863" stroke-width="2"/><circle cx="760" cy="352" r="6" fill="#D5B863"/><text x="1000" y="256">Joint surfaces</text>
+ <line x1="560" y1="420" x2="990" y2="330" stroke="#D5B863" stroke-width="2"/><circle cx="560" cy="420" r="6" fill="#D5B863"/><text x="1000" y="336">Trabecular detail</text>
+ <line x1="760" y1="505" x2="990" y2="410" stroke="#D5B863" stroke-width="2"/><circle cx="760" cy="505" r="6" fill="#D5B863"/><text x="1000" y="416">Cortical margins</text>
 </g>
-
-<!-- scene 2: the emitter array sweeps -->
-<g id="s2" opacity="0">
- <rect x="410" y="128" width="460" height="56" rx="10" fill="#e9eef1" stroke="#9aa3ab"/>
- <g id="emit"></g>
- <g id="beams"></g>
- <rect x="420" y="520" width="440" height="22" rx="4" fill="#2b2f33" stroke="#7a838b"/>
- <text x="640" y="572" text-anchor="middle" fill="#a39b8b" font-size="16" letter-spacing="2">98-MICRON DETECTOR · 16 × 24 CM</text>
- <g opacity=".85"><ellipse cx="540" cy="300" rx="46" ry="34" class="b3d"/><ellipse cx="610" cy="290" rx="40" ry="30" class="b3d"/><ellipse cx="670" cy="300" rx="38" ry="30" class="b3d"/><ellipse cx="725" cy="315" rx="34" ry="28" class="b3d"/><ellipse cx="550" cy="370" rx="44" ry="30" class="b3d"/><ellipse cx="615" cy="365" rx="36" ry="28" class="b3d"/><ellipse cx="670" cy="372" rx="36" ry="28" class="b3d"/><ellipse cx="720" cy="380" rx="34" ry="26" class="b3d"/></g>
- <text x="960" y="300" fill="#a39b8b" font-size="16" letter-spacing="2">3D SWEEP</text>
- <text id="clk" x="960" y="360" fill="#D5B863" font-size="64" font-weight="800">0 s</text>
- <text x="960" y="392" fill="#ece6d8" font-size="18">MultiSweepDT™, many angles</text>
- <text x="960" y="418" fill="#ece6d8" font-size="18">full sweep under 20 seconds</text>
+<g id="hud" opacity="0"><text x="1000" y="280" fill="#a39b8b" font-size="16" letter-spacing="2">3D SWEEP</text>
+ <text id="clk" x="1000" y="345" fill="#D5B863" font-size="66" font-weight="800">0 s</text>
+ <text x="1000" y="380" fill="#ece6d8" font-size="18">MultiSweepDT™: many</text><text x="1000" y="404" fill="#ece6d8" font-size="18">angles, one sweep,</text><text x="1000" y="428" fill="#ece6d8" font-size="18">under 20 seconds</text></g>
+<g id="hudw" opacity="0" font-size="19" fill="#ece6d8"><rect x="1018" y="230" width="236" height="200" rx="10" fill="#000" opacity=".72" stroke="#D5B863" stroke-opacity=".5"/>
+ <text x="1036" y="270" fill="#D5B863" font-weight="700" font-size="17" letter-spacing="2">WRIST · 3D SLICE</text><text x="1036" y="306">Carpal rows,</text><text x="1036" y="332">sectioned, not</text><text x="1036" y="358">stacked. Occult</text><text x="1036" y="384">fracture queries</text><text x="1036" y="410">on the first visit.</text></g>
+<g id="s4" opacity="0"><rect width="1280" height="720" fill="#000" opacity=".9"/>
+ <g font-size="19" fill="#ece6d8"><text x="90" y="230" fill="#c98b7a" font-size="18" font-weight="700" letter-spacing="3">TODAY</text>
+  <rect x="90" y="248" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="110" y="282">2D inconclusive</text>
+  <rect x="380" y="248" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="400" y="282">Referral out</text><text x="400" y="308" fill="#a39b8b" font-size="16">community care / CT queue</text>
+  <rect x="670" y="248" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="690" y="282">Weeks later</text><text x="690" y="308" fill="#a39b8b" font-size="16">travel paid, episode bought</text>
+  <rect x="960" y="248" width="230" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="980" y="282">Delayed decision</text><text x="980" y="308" fill="#a39b8b" font-size="16">duty days lost</text></g>
+ <line id="strike" x1="80" y1="288" x2="80" y2="288" stroke="#c98b7a" stroke-width="5"/>
+ <g id="pgood" opacity="0" font-size="19" fill="#fff"><text x="90" y="410" fill="#D5B863" font-size="18" font-weight="700" letter-spacing="3">WITH THE ORTHO350</text>
+  <rect x="90" y="428" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="110" y="462">2D inconclusive</text>
+  <rect x="380" y="428" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="400" y="462">Ortho350 3D</text><text x="400" y="488" fill="#F1DC9C" font-size="16">under 20 s, in the room</text>
+  <rect x="670" y="428" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="690" y="462">Same visit</text><text x="690" y="488" fill="#F1DC9C" font-size="16">3D read and decision</text>
+  <rect x="960" y="428" width="230" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="980" y="462">Decided today</text><text x="980" y="488" fill="#F1DC9C" font-size="16">care stays in system</text></g>
 </g>
-
-<!-- scene 3: slices -->
-<g id="s3" opacity="0"><g id="slices"></g>
- <text id="s3n" x="1000" y="260" fill="#D5B863" font-size="20" font-weight="700" letter-spacing="2">SLICE 4 OF 7</text>
- <text x="1000" y="300" fill="#ece6d8" font-size="20">First slices in seconds.</text>
- <text x="1000" y="328" fill="#ece6d8" font-size="20">Full dataset within 15 s.</text>
- <text x="1000" y="372" fill="#ece6d8" font-size="20">Dose comparable to</text>
- <text x="1000" y="398" fill="#ece6d8" font-size="20">a plain radiograph.</text>
-</g>
-
-<!-- scene 4: the pathway -->
-<g id="s4" opacity="0">
- <g id="pbad"><text x="90" y="210" fill="#c98b7a" font-size="18" font-weight="700" letter-spacing="3">TODAY</text>
-  <g font-size="19" fill="#ece6d8">
-  <rect x="90" y="228" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="110" y="262">2D inconclusive</text>
-  <rect x="380" y="228" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="400" y="262">Referral out</text><text x="400" y="288" fill="#a39b8b" font-size="16">community care / CT queue</text>
-  <rect x="670" y="228" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="690" y="262">Weeks later</text><text x="690" y="288" fill="#a39b8b" font-size="16">travel paid, episode bought</text>
-  <rect x="960" y="228" width="230" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="980" y="262">Delayed decision</text><text x="980" y="288" fill="#a39b8b" font-size="16">duty days lost</text></g>
-  <line id="strike" x1="80" y1="268" x2="80" y2="268" stroke="#c98b7a" stroke-width="5"/></g>
- <g id="pgood" opacity="0"><text x="90" y="390" fill="#D5B863" font-size="18" font-weight="700" letter-spacing="3">WITH THE ORTHO350</text>
-  <g font-size="19" fill="#fff">
-  <rect x="90" y="408" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="110" y="442">2D inconclusive</text>
-  <rect x="380" y="408" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="400" y="442">Ortho350 3D</text><text x="400" y="468" fill="#F1DC9C" font-size="16">under 20 s, in the room</text>
-  <rect x="670" y="408" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="690" y="442">Same visit</text><text x="690" y="468" fill="#F1DC9C" font-size="16">3D read and decision</text>
-  <rect x="960" y="408" width="230" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="980" y="442">Decided today</text><text x="980" y="468" fill="#F1DC9C" font-size="16">care stays in system</text></g></g>
-</g>
-
-<!-- end card -->
-<g id="s5" opacity="0"><rect width="1280" height="720" fill="#000" opacity=".86"/>
+<g id="s5" opacity="0"><rect width="1280" height="720" fill="#000" opacity=".78"/>
  <text x="640" y="320" text-anchor="middle" fill="#fff" font-size="64" font-weight="800">BEYOND X-RAY.</text>
  <text x="640" y="398" text-anchor="middle" fill="#D5B863" font-size="64" font-weight="800">BEFORE CT.</text>
  <text x="640" y="452" text-anchor="middle" fill="#a39b8b" font-size="20" letter-spacing="3">THE ANSWER, IN THE ROOM</text></g>
-<text x="1240" y="700" text-anchor="end" fill="#5d574c" font-size="13">Illustration. Not to scale.</text>
+<text x="1240" y="706" text-anchor="end" fill="#6d675b" font-size="13">Clinical images: Adaptix / Spartan Medical customer brochure</text>
 </svg><button class="big" type="button" aria-label="Play">&#9654;</button></div><div class="pcap"></div><div class="ctl"><button class="g" data-p type="button">&#9654; Play</button><button data-r type="button">&#8635; Replay</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub"><span class="tm">0:00</span></div></div></div></div></section>
 
 <section class="panel" data-name="2D vs 3D"><div class="wrap">
@@ -532,40 +513,41 @@ html.mini .fsbox.player svg{width:min(100%,calc((100svh - 230px) * 1.7778))!impo
 </main>
 <script>(function(){
 var P=document.getElementById('o3film'),svg=P.querySelector('svg'),cap=P.querySelector('.pcap'),bp=P.querySelector('[data-p]'),br=P.querySelector('[data-r]'),sc=P.querySelector('input'),tm=P.querySelector('.tm'),big=P.querySelector('.big');
-var NS='http://www.w3.org/2000/svg',D=32,t=0,run=false,last=0;
-function $(id){return svg.getElementById?svg.getElementById(id):svg.querySelector('#'+id)}
-function mk(tag,a,par){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);par.appendChild(e);return e}
-var em=$('emit'),bm=$('beams'),SX=[];for(var i=0;i<10;i++){var x=440+i*44;SX.push(x);mk('circle',{cx:x,cy:156,r:9,fill:'#c9d1d7'},em)}
-var EM=[].slice.call(em.children),BM=SX.map(function(x){return mk('polygon',{points:x+',164 '+(x-120)+',520 '+(x+120)+',520',fill:'url(#obeam)',opacity:0},bm)});
-var sl=$('slices'),SL=[];for(var j=0;j<7;j++){var g=mk('g',{},sl);mk('polygon',{points:'360,300 760,300 860,380 460,380',fill:'url(#oslab)',stroke:'#D5B863','stroke-opacity':.35},g);
- if(j===3){mk('ellipse',{cx:560,cy:340,rx:58,ry:22,fill:'#e9dcbd',opacity:.95},g);mk('path',{d:'M548 322 L566 340 L556 358',stroke:'#D5B863','stroke-width':4,fill:'none',filter:'url(#oglow)'},g);
- mk('text',{x:640,y:350,fill:'#000','font-size':15,'font-weight':700},g).textContent='SCAPHOID'}
- else{mk('ellipse',{cx:560+((j*37)%60)-30,cy:340,rx:40,ry:16,fill:'#8f8676',opacity:.45},g);mk('ellipse',{cx:680-((j*23)%50),cy:345,rx:34,ry:14,fill:'#8f8676',opacity:.4},g)}
- SL.push(g)}
-var CAPS=[[0,'A plain film stacks every bone into one plane. In the wrist, <b>eight carpal bones overlap</b>, and the scaphoid fracture hides in the stack.'],
-[6.5,'The Ortho350 fires from <b>an array of emitters</b>, many angles in one sweep. <b>MultiSweepDT™</b>, under 20 seconds.'],
-[14,'The sweep becomes <b>slices</b>, the same sectional principle as CT. First slices in seconds; the <b>full dataset within 15 seconds</b>.'],
-[19,'One slice, and the scaphoid stands alone: <b>the fracture line, resolved</b>.'],
-[22,'Today an inconclusive film becomes a <b>referral out</b>: weeks, travel, a purchased episode.'],
-[25.5,'With the Ortho350 the answer comes in <b>the same visit, in the same room</b>.'],
+var D=32,t=0,run=false,last=0;function $(id){return svg.querySelector('#'+id)}
+var CAPS=[[0,'A plain film compresses the elbow into <b>one plane</b>. Bone overlaps bone, and the joint surfaces blur in the stack.'],
+[6.5,'The Ortho350 acquires from <b>an array of angles in one sweep</b>, <b>MultiSweepDT™</b>, in under 20 seconds, in the exam room.'],
+[12.5,'<b>Same elbow, same visit.</b> One reconstructed 3D slice, the same sectional principle as CT.'],
+[16.5,'<b>Trabecular detail, cortical margins and joint surfaces</b>, resolved. Full dataset within 15 seconds, at dose comparable to a plain film.'],
+[20.5,'The wrist: <b>eight carpal bones that overlap on every plain film</b>, sectioned. The scaphoid is the most commonly missed fracture in the emergency pathway.'],
+[25,'Today an inconclusive film becomes a <b>referral out</b>. With the Ortho350, the answer comes <b>in the same visit</b>.'],
 [29.5,'<b>Beyond X-ray. Before CT.</b>']];
-var TT=[[0,'2D stacks the anatomy.'],[6.5,'Many angles. One sweep.'],[14,'Slices, not shadows.'],[22,'Keep the answer in the room.']];
+var TT=[[0,'2D: everything in one plane.'],[6.5,'Many angles. One sweep.'],[12.5,'Same elbow. Sliced.'],[20.5,'The carpus, unstacked.'],[25,'Keep the answer in the room.']];
 function cl(v){return v<0?0:v>1?1:v}function ease(v){v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2}
 function fade(a,b,c,d){return ease((t-a)/(b-a))*(1-ease((t-c)/(d-c)))}
-var lastCap=-1,lastT=-1;
+function zoomG(id,cx,cy,s){$(id).setAttribute('transform','translate('+cx+' '+cy+') scale('+s+') translate('+(-cx)+' '+(-cy)+')')}
+var lc=-1,lt=-1;
 function draw(){
- $('s1').setAttribute('opacity',1-ease((t-6)/0.8));$('q2d').setAttribute('opacity',fade(2.5,3.5,99,100));
- $('s2').setAttribute('opacity',fade(6,6.8,13.4,14.2));
- var sw=cl((t-7.4)/5.6);$('clk').textContent=(t<7.4?0:Math.min(19,Math.round(sw*19)))+' s';
- EM.forEach(function(e,i){var on=t>7.4&&t<13.2&&Math.floor((t-7.4)*5)%10===i;e.setAttribute('fill',on?'#D5B863':'#c9d1d7');BM[i].setAttribute('opacity',on?.85:(t>7.4&&t<13.2?.06:0))});
- $('s3').setAttribute('opacity',fade(14,14.8,21.6,22.3));
- SL.forEach(function(g,j){var sp=ease((t-14.6)/2.4),y=(j-3)*sp*44,o=1;if(t>18.6){o=j===3?1:1-0.8*ease((t-18.6)/1)}
-  var lift=j===3?-ease((t-18.6)/1)*20:0;g.setAttribute('transform','translate('+(j===3?ease((t-18.6)/1)*-60:0)+','+(y+lift)+')');g.setAttribute('opacity',o)});
- $('s4').setAttribute('opacity',fade(22,22.8,31,32));
- var k=ease((t-24)/1.2);$('strike').setAttribute('x2',80+k*1120);$('pgood').setAttribute('opacity',ease((t-25.3)/1));
- $('s5').setAttribute('opacity',ease((t-29.3)/1));
- var ci=0;CAPS.forEach(function(c,i){if(t>=c[0])ci=i});if(ci!==lastCap){lastCap=ci;cap.innerHTML=CAPS[ci][1]}
- var ti=0;TT.forEach(function(c,i){if(t>=c[0])ti=i});if(ti!==lastT){lastT=ti;$('ttl').textContent=TT[ti][1]}
+ // scene 1-3: elbow, 2D then wiped to 3D, slow push-in
+ $('z1').setAttribute('opacity',1-ease((t-20)/0.9));
+ zoomG('z1',707,392,1+0.06*cl(t/12)+0.22*ease((t-16)/4));
+ $('ring2d').setAttribute('opacity',fade(2.2,3.2,6,6.6));$('tag2d').setAttribute('opacity',fade(0.6,1.4,12.6,13.2));
+ var sweep=t>7&&t<12.4;$('scan').setAttribute('opacity',sweep?.85:0);
+ if(sweep){var ph=((t-7)*1.1)%1;$('scan').setAttribute('x',329+ph*600)}
+ $('x2d').setAttribute('opacity',t<6.5?1:1-0.45*ease((t-6.5)/0.8)+0.45*ease((t-12.2)/0.4));
+ $('dev').setAttribute('opacity',fade(6.6,7.6,12,12.8));$('hud').setAttribute('opacity',fade(6.8,7.6,12,12.8));
+ var sw=cl((t-7.2)/5);$('clk').textContent=(t<7.2?0:Math.min(19,Math.round(sw*19)))+' s';
+ $('wiperect').setAttribute('width',1280*ease((t-12.6)/2.6));
+ $('tag3d').setAttribute('opacity',fade(13.4,14.2,19.6,20.4));$('call3d').setAttribute('opacity',fade(16.6,17.6,19.8,20.4));
+ // wrist
+ $('xw').setAttribute('opacity',fade(20.2,21.2,24.8,25.6));
+ var ws=1+0.2*cl((t-20.2)/5);$('xw').setAttribute('transform','translate(640 400) scale('+ws+') translate(-640 -400)');
+ $('hudw').setAttribute('opacity',fade(21.4,22.2,24.6,25.2));
+ // pathway and end card
+ $('s4').setAttribute('opacity',fade(25,25.8,30.5,31.5));
+ $('strike').setAttribute('x2',80+ease((t-26.3)/1.1)*1120);$('pgood').setAttribute('opacity',ease((t-27.4)/0.9));
+ $('s5').setAttribute('opacity',ease((t-29.4)/1));
+ var ci=0;CAPS.forEach(function(c,i){if(t>=c[0])ci=i});if(ci!==lc){lc=ci;cap.innerHTML=CAPS[ci][1]}
+ var ti=0;TT.forEach(function(c,i){if(t>=c[0])ti=i});if(ti!==lt){lt=ti;$('ttl').textContent=TT[ti][1]}
  sc.value=Math.round(t/D*1000);var s=Math.floor(t);tm.textContent='0:'+(s<10?'0':'')+s;
 }
 function loop(ts){if(!run)return;var dt=last?(ts-last)/1000:0;last=ts;t=Math.min(D,t+dt);draw();if(t>=D){run=false;bp.innerHTML='&#9654; Play';return}requestAnimationFrame(loop)}
