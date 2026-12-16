@@ -1,598 +1,539 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adaptix Ortho350 | Lotus Medical</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Lotus"><meta name="theme-color" content="#000000">
-<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><style>
-:root{--black:#000;--panel:#121110;--gold:#D5B863;--gold-hi:#F1DC9C;--bone:#EFE6D2;--gray:#a39b8b;--line:rgba(213,184,99,.28);color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptix Ortho350 Sizzler | Lotus Medical and Spartan Medical</title>
+<style>
+/* Lotus black and gold, bone ivory. One knob (root size) scales every panel to the screen. */
+:root{--gold:#D5B863;--hi:#F1DC9C;--bone:#EFE8D0;--gray:#b1a998;--line:rgba(213,184,99,.32);color-scheme:dark}
+html{font-size:clamp(14px,min(1.4vw,2.28vh),25px)}
+html.mini{font-size:clamp(15px,min(1.56vw,2.36vh),22px)}
+@media (orientation:portrait){html,html.mini{font-size:clamp(14px,min(2.42vw,1.78vh),24px)}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#000;color:#fff;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{overflow:hidden}
-#deck{height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
-.panel{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:64px clamp(18px,4.5vw,64px) 60px;overflow:hidden;
- background:radial-gradient(ellipse at 75% 35%,#17130b 0%,#000 62%)}
-.wrap{width:100%;max-width:1240px;position:relative;z-index:2}
-.two{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(22px,3.5vw,54px);align-items:center}
-.two.flip .copy{order:2}
-h1,h2{font-weight:800;letter-spacing:-.01em;line-height:1.02}
-h1{font-size:clamp(64px,10vw,150px);letter-spacing:-.02em}
-h2{font-size:clamp(30px,3.6vw,50px)}
+#deck{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.panel{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding:3.5rem 3.2rem 3.1rem;overflow:hidden}
+.wrap{width:100%;max-width:76rem;margin:auto;position:relative;z-index:2}
+h1,h2,h3{font-weight:700;line-height:1.02;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:4.5rem}h2{font-size:3.1rem}h3{font-size:1.35rem;letter-spacing:-.01em;line-height:1.15}
+p{line-height:1.42}
 .gold{color:var(--gold)}
-.reg{font-size:.45em;vertical-align:super;color:var(--gold)}
-.eyebrow{font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.eyebrow::before{content:"";width:38px;height:2px;background:var(--gold)}
-.lede{font-size:clamp(16px,1.45vw,19px);line-height:1.55;color:#e6e1d6;margin-top:16px;max-width:58ch}
-.lede.c{margin:16px auto 0;text-align:center}
-.note{font-size:13.5px;color:var(--gray);line-height:1.5;margin-top:12px;border-left:2px solid var(--line);padding-left:12px}
-.pts{list-style:none;margin-top:16px;display:grid;gap:9px}
-.pts li{font-size:15.5px;line-height:1.4;color:#ece6d8;padding-left:22px;position:relative}
-.pts li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d8,#D5B863 60%,#8a6f2e)}
-.stage .an{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#050504;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(213,184,99,.08) inset}
-.svgw{position:relative}.svgw svg{display:block;width:100%;height:auto}
-.an-h{opacity:0}
-.rp{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font:700 12px Arial;letter-spacing:.06em;cursor:pointer;opacity:0;transition:opacity .3s}
-.an.done .rp,.an:hover .rp{opacity:1}
-.cap{min-height:74px;padding:13px 16px 6px;font-size:15px;line-height:1.5;color:#ece6d8;border-top:1px solid #1d1a14;transition:opacity .35s}
-.cap b{color:var(--gold)}.cap.fade{opacity:0}
-.dots{display:flex;gap:6px;padding:0 16px 13px}.dots i{flex:1;height:3px;border-radius:2px;background:#2b271e;overflow:hidden;position:relative}
-.dots i.on::after,.dots i.done::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:fill var(--d,3s) linear forwards}
-.dots i.done::after{animation:none}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-/* hero */
-.hero .wrap{text-align:left}
-#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.85));z-index:1;pointer-events:none}
-.lockup{display:flex;align-items:center;gap:22px;margin-bottom:34px}.lockup .lt{height:clamp(80px,11vw,130px)}.lockup .kr{height:clamp(30px,3.6vw,44px)}.lockup .x{color:var(--gold);font-size:30px}
-.hero h1{margin:4px 0 10px;background:linear-gradient(90deg,#fff 0%,#fff 40%,var(--gold-hi) 50%,#fff 60%,#fff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5.5s ease-in-out infinite}
-.hero h1 .gold{color:transparent}
-@keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-.tag{font-size:clamp(18px,2vw,26px);color:#ece6d8;max-width:30ch;line-height:1.35}
-.stats{display:flex;gap:clamp(18px,4vw,54px);margin-top:36px;flex-wrap:wrap}
-.stats b{display:block;font-size:clamp(38px,4.4vw,58px);color:var(--gold);font-weight:800;line-height:1}
-.stats span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);font-weight:700}
-.cue{position:absolute;left:0;bottom:-36px;font-size:12px;letter-spacing:.3em;color:var(--gray);text-transform:uppercase}.cue span{display:inline-block;color:var(--gold);animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(5px)}}
-.hero .lockup,.hero .eyebrow,.hero h1,.hero .tag,.hero .stats{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
-.hero.in .lockup{opacity:1;transform:none}.hero.in .eyebrow{opacity:1;transform:none;transition-delay:.25s}.hero.in h1{opacity:1;transform:none;transition-delay:.45s}
-.hero.in .tag{opacity:1;transform:none;transition-delay:.7s}.hero.in .stats{opacity:1;transform:none;transition-delay:.95s}
-.hart{position:absolute;right:3%;top:20%;width:min(45%,640px);border-radius:14px;overflow:hidden;border:1px solid rgba(213,184,99,.18);z-index:1;opacity:0;transform:translateX(40px);transition:opacity 1.4s 1.1s,transform 1.4s 1.1s}.hero.in .hart{opacity:.95;transform:none}.hart svg{width:100%;height:auto}
-@media (max-width:900px){.hart{position:relative;width:100%;right:auto;bottom:auto;margin-top:20px}}
+.lede{font-size:1.32rem;color:#ebe6d9;margin-top:1.2rem;max-width:34em}
+.small{font-size:.95rem;color:var(--gray);margin-top:1rem;line-height:1.45}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 74% 44%,rgba(213,184,99,.24),transparent 52%),radial-gradient(ellipse at 8% 100%,rgba(213,184,99,.10),transparent 46%)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:50;transition:width .5s}
+#brand{position:fixed;top:.6rem;left:1.1rem;z-index:40;height:3rem;display:flex;align-items:center;gap:.9rem;transition:opacity .4s}
+#brand img{height:3rem;width:auto;display:block}#brand img:last-child{height:1.95rem}#brand i{width:1px;height:2.2rem;background:var(--gold);opacity:.7}
+.duo{display:flex;align-items:center;justify-content:center;gap:2.6rem;margin-bottom:1.5rem}.duo>i{width:2px;align-self:stretch;background:var(--gold);margin:.6rem 0}
+.duo .sp{text-align:center}.duo .sp span{display:block;color:var(--hi);font-size:1.02rem;font-weight:700;margin-top:.9rem}
+.close .duo img{margin:0;height:min(25vh,13rem)}.close .duo .sp img{height:min(12.5vh,6.4rem);margin:0 auto}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:2rem}.ohead img{height:3.3rem;width:auto;flex:none}
+#dots{position:fixed;right:.35rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;z-index:40}
+#dots button{width:2rem;height:1.75rem;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+#dots button::before{content:"";width:.62rem;height:.62rem;border-radius:50%;border:2px solid var(--gold);transition:.3s}
+#dots button.on::before{background:var(--gold);transform:scale(1.35)}
+#next{position:fixed;bottom:.2rem;left:50%;margin-left:-1.5rem;width:3rem;height:2.6rem;z-index:40;background:none;border:0;color:var(--gold);cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+#next svg{width:1.9rem;height:1.9rem}
+@keyframes bob{50%{transform:translateY(6px)}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+/* entrances: visible at rest, replayed each time a panel arrives */
+.in .r{animation:r .85s cubic-bezier(.2,.9,.25,1.08) both;animation-delay:calc(var(--d,0)*.11s)}
+.in .p{animation:p .75s cubic-bezier(.3,1.5,.4,1) both;animation-delay:calc(var(--d,0)*.11s)}
+@keyframes r{from{opacity:0;transform:translateY(2.6rem)}}
+@keyframes p{from{opacity:0;transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero .name{font-size:1.5rem;font-weight:700;color:var(--hi);margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem}
+.chips span{border:2px solid var(--gold);padding:.6rem 1rem;font-weight:700;font-size:1.08rem;color:var(--hi)}
+.chips span:first-child{background:var(--gold);color:#000}
+.pic{position:relative;display:grid;place-items:center}
+.pic .g{position:absolute;height:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(241,220,156,.34),transparent 66%);animation:glow 5s ease-in-out infinite}
+.pic img{position:relative;height:min(78vh,38rem);max-width:100%;object-fit:contain;animation:flo 8s ease-in-out infinite;filter:drop-shadow(0 2rem 2.4rem rgba(0,0,0,.65))}
+@keyframes flo{50%{transform:translateY(-1rem) rotate(2.4deg)}}
+@keyframes glow{50%{transform:scale(1.14);opacity:.65}}
+
+/* watch */
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:.9rem}
+.sbs{display:flex;gap:.45rem;flex:1 1 34rem;max-width:44rem}
+.sb{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;padding:.75rem .3rem;font:700 1.12rem Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.sb.on{background:var(--gold);border-color:var(--gold);color:#000}
+.sim{position:relative;background:#070707;border:1px solid var(--line);overflow:hidden}
+.sim canvas{display:block;width:100%;height:calc(100dvh - 18.6rem)}
+.prog{height:5px;background:#1d1a12}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+.hud{display:flex;align-items:center;gap:1.4rem;border:1px solid var(--line);border-top:0;padding:.8rem 1.1rem;background:#0c0b09}
+.hud b{font-size:2rem;color:var(--gold);flex:0 0 8.4rem;letter-spacing:-.02em}
+.hud p{font-size:1.28rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;flex:1}
+.fs{flex:none;background:none;border:2px solid var(--gold);color:var(--hi);font:700 1rem Arial,sans-serif;padding:.7rem .9rem;cursor:pointer}
+html.big #brand,html.big #dots,html.big #next,html.big #bar{display:none}
+html.big #deck{overflow:hidden}
+.wrap.big{position:fixed;inset:0;max-width:none;z-index:60;background:#000;padding:.7rem;display:flex;flex-direction:column;justify-content:center}
+.wrap.big h2{display:none}.wrap.big .whead{margin-bottom:.5rem}.wrap.big .sbs{max-width:none}
+.wrap.big .sim canvas{height:calc(100dvh - 11rem)}
+
+/* why it matters */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.dots100{display:grid;grid-template-columns:repeat(10,1fr);gap:.5rem;max-width:30rem;margin:0 auto;width:100%}
+.dots100 svg{width:100%;display:block;color:#3b372e}
+.dots100 svg.hit{color:var(--gold)}
+.in .dots100 svg.hit{animation:hit .5s both;animation-delay:calc(.7s + var(--i)*.085s)}
+@keyframes hit{from{color:#3b372e;transform:scale(.6)}60%{transform:scale(1.4)}}
+.huge{font-size:7rem;font-weight:700;line-height:.9;color:var(--gold);letter-spacing:-.05em}
+.stat{border-top:2px solid var(--gold);padding-top:1rem;margin-top:1.6rem;font-size:1.28rem;line-height:1.4}
+.stat b{color:var(--hi)}
+
+/* implant */
+.imp{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.6rem;align-items:center}
+.imp .pic img{height:min(66vh,32rem)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.6rem}
+.f{background:#14120d;border:1px solid var(--line);padding:1.15rem 1.2rem;position:relative;overflow:hidden}
+.f b{display:block;font-size:2.15rem;color:var(--gold);letter-spacing:-.03em;line-height:1;margin-bottom:.5rem}
+.f p{font-size:1.12rem;color:#e4dfd2}
+.f::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.2),transparent);transform:skewX(-18deg)}
+.in .f::after{animation:sh 1.4s both;animation-delay:calc(.9s + var(--d,0)*.12s)}
+@keyframes sh{to{left:130%}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:8.6rem 1fr 1fr;margin-top:1.5rem}
+.cmp>div{padding:.85rem 1.1rem;font-size:1.2rem;line-height:1.3;border-bottom:1px solid #2b2820;display:flex;align-items:center}
+.cmp .k{color:var(--gray);font-size:1.08rem;padding-left:0}
+.cmp .o{background:#1b170c;border-left:3px solid var(--gold);color:#fff;font-weight:700}
+.cmp .h{padding:0;border:0;display:block;position:relative}
+.cmp .h canvas{width:100%;display:block;height:min(24vh,12rem);object-fit:contain;background:#0d0c0a}
+.cmp .h strong{display:block;padding:.7rem 1.1rem;font-size:1.5rem}
+.cmp .h.o strong{color:var(--gold)}
+
+/* technique */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:1.8rem}
+.flow figure{text-align:center}
+.cir{aspect-ratio:1;border-radius:50%;overflow:hidden;border:.28rem solid #3a3527;transition:border-color .5s,transform .5s,box-shadow .5s;background:#222}
+.cir img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);display:block;transition:transform 2.6s}
+.flow figure.on .cir{border-color:var(--gold);transform:scale(1.045);box-shadow:0 0 2.2rem rgba(213,184,99,.4)}
+.flow figure.on .cir img{transform:scale(1.22)}
+.flow h3{margin:1rem 0 .4rem;font-size:1.5rem}.flow figure.on h3{color:var(--gold)}
+.flow p{font-size:1.1rem;color:#ddd6c6}
+
 /* evidence */
-.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 18px}
-.evc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(160deg,rgba(213,184,99,.1),rgba(18,17,16,.95) 60%)}
-.evc .k{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700}
-.evc .nums{display:flex;align-items:flex-end;gap:16px;margin:10px 0 8px}
-.evc .nums b{display:block;font-size:clamp(40px,4.6vw,62px);font-weight:800;color:var(--gold);line-height:1}.evc .nums b.dim{color:#bdb3a0}
-.evc .nums span{font-size:12px;color:var(--gray);letter-spacing:.05em}.evc .vs{color:var(--gray);font-size:14px;padding-bottom:22px}
-.evc p{font-size:13.5px;line-height:1.45;color:#d9d2c3}.evc.astra{border-color:rgba(127,181,201,.55);background:linear-gradient(160deg,rgba(127,181,201,.12),rgba(10,16,20,.95) 60%)}.evc.astra .k,.evc.astra b{color:#9fd0e2}
-.stage.wide{max-width:820px;margin:0 auto}
-/* lotus */
-.lotus .center{text-align:center}.lbig{height:clamp(130px,17vw,210px);margin-bottom:24px}
-.contact{display:flex;justify-content:center;gap:40px;margin-top:28px;flex-wrap:wrap;text-align:left}
-.contact b{display:block;font-size:20px}.contact span{color:var(--gray);font-size:14px}.contact a{display:block;color:var(--gold);text-decoration:none;font-size:17px;line-height:1.6}
-.tagl{margin-top:30px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-size:13px;font-weight:700}
-.refs .rl{margin:14px 0 18px 20px;display:grid;gap:8px}.refs li{font-size:14px;color:#d9d2c3;line-height:1.45}.fine{font-size:12.5px;color:var(--gray);line-height:1.55;margin-top:10px;max-width:110ch}
-/* nav */
-#nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:9px}
-#nav button{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;cursor:pointer;padding:0}#nav button.on{background:var(--gold)}
-#top{position:fixed;left:16px;top:12px;z-index:10;display:flex;gap:10px;align-items:center}
-#top a,#top button{color:var(--gold);text-decoration:none;font:700 12px Arial;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:20px;padding:7px 13px;cursor:pointer}
-@media (max-width:900px){.two{grid-template-columns:1fr}.two.flip .copy{order:0}.ev{grid-template-columns:1fr}.panel{padding-top:58px}}
-@media (prefers-reduced-motion:reduce){.hero h1{animation:none}}
-</style><!-- iPad mini only: bigger text, animations and pictures (added 12/14/2026). Other devices unchanged. -->
-<script>(function(){try{var u=navigator.userAgent,ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),s=Math.min(screen.width,screen.height);if((ipad&&s<800)||/[?&#]mini=1/.test(location.href))document.documentElement.classList.add('mini')}catch(e){}})();</script>
-<style id="ipad-mini">
-html.mini .panel{padding:64px 14px 60px}
-html.mini h1{font-size:clamp(60px,8.4vw,112px)}
-html.mini h2{font-size:clamp(44px,6.4vw,82px)!important}
-html.mini h3{font-size:clamp(26px,2.9vw,33px)}
-html.mini #brand{font-size:19px}html.mini #brand .lmark{width:38px}
-html.mini #next svg{width:38px;height:38px}
-html.mini .eyebrow{font-size:20px}
-html.mini .sub{font-size:21px}
-html.mini .lede{font-size:23px}
-html.mini .note{font-size:20px!important}
-html.mini .mfr{font-size:17px}
-html.mini .chip{font-size:21px;padding:11px 18px}
-html.mini .lockup .lmark{width:150px}html.mini .lockup .wm{font-size:56px}html.mini .lockup .tl{font-size:18px}
-/* animations and their captions */
-html.mini .sim svg{max-height:64vh}
-html.mini .sb{font-size:24px;padding:13px 16px}html.mini .sb small{font-size:16px}
-html.mini .hud .k{font-size:19px}
-html.mini .hud .v{font-size:clamp(40px,4.6vw,58px)}
-html.mini .hud .cap{font-size:25px}
-html.mini .zl{font-size:clamp(34px,4.4vw,54px)}
-html.mini .mtpanim{width:min(100%,1100px,calc((100svh - 230px) * 1.7778))}
-html.mini .an-title{font-size:23px}html.mini .an-cap{font-size:19px}html.mini .an-ctl button{font-size:17px;padding:10px 15px}html.mini .an-count{font-size:15px}
-/* pictures */
-html.mini .heroimg img{max-height:70vh}
-html.mini .herovid img{width:min(86%,460px)}
-html.mini .split img.pic{max-height:66vh}
-html.mini .photo{max-height:80vh}
-html.mini .app .ph{max-height:56vh}
-html.mini .dvprod{height:min(60vh,420px)}
-html.mini .fxgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-html.mini .cut img{width:min(380px,75%)}
-/* cards and lists */
-html.mini .ft .n,html.mini .rs .n{font-size:18px}
-html.mini .ft p,html.mini .rs p,html.mini .pl p{font-size:21px}
-html.mini .slist li{font-size:20px;padding:12px 14px 12px 58px}html.mini .slist li::before{font-size:23px;top:10px}
-html.mini .stage .num{font-size:27px}
-html.mini .tsteps li{font-size:21px}
-html.mini .gal figcaption{font-size:20px}html.mini .gal figcaption b{font-size:23px}
-html.mini .bacard p{font-size:23px}html.mini .bacard .tag{font-size:16px}
-html.mini .mult span{font-size:27px}
-html.mini .track{height:38px}html.mini .track em{font-size:18px}
-html.mini .lbl,html.mini .barrow .lbl,html.mini .bgrp .lbl{font-size:23px}
-html.mini .cite{font-size:18px}
-html.mini .sztab th,html.mini .sztab td{font-size:20px}html.mini .sztab thead th{font-size:17px}html.mini .sztab td b{font-size:30px}
-html.mini .names span,html.mini .where span{font-size:18px}
-html.mini .duo div,html.mini .dvspec div{font-size:21px}html.mini .duo b{font-size:23px}html.mini .dvspec b{font-size:30px}
-html.mini .sizes span{font-size:24px}
-html.mini .vframe figcaption{font-size:24px}
-html.mini .cttabs button,html.mini .dvsteps button{font-size:20px}
-html.mini .ctcap{font-size:22px}
-html.mini .case p,html.mini .case p b{font-size:20px}
-html.mini .ipx figcaption{font-size:18px}
-html.mini .app b{font-size:32px}html.mini .app span{font-size:20px}
-html.mini .photo .cap{font-size:19px}
-html.mini .cmp{font-size:17px}html.mini .cmp2{font-size:16px}html.mini .cmp thead th{font-size:22px}html.mini .cmp thead th small,html.mini .cmp2 tbody th,html.mini .cmp2 td small{font-size:15px}html.mini .cmp2 td.y,html.mini .cmp2 td.n{font-size:21px}
-html.mini .who{font-size:26px}html.mini .who small{font-size:19px}
-html.mini .sz span{font-size:18px}
-html.mini .ct b{font-size:28px}html.mini .ct i{font-size:16px}html.mini .ct a,html.mini .ct span{font-size:20px}
-html.mini .close .tag,html.mini .tag2{font-size:20px}
-html.mini .fine{font-size:16px}
-/* portrait: one picture per row so each one fills the screen width */
-@media (orientation:portrait){
-html.mini .gal{grid-template-columns:1fr!important}html.mini .gal .ph{height:40vh!important}
-html.mini .ba{grid-template-columns:1fr 1fr!important}
-html.mini .cases,html.mini .ipx{grid-template-columns:1fr 1fr}
-html.mini .cmp2{font-size:15px}html.mini .cmp2 th,html.mini .cmp2 td{padding:8px 6px}html.mini .cmp2 thead th{font-size:19px;letter-spacing:.02em}html.mini .cmp2 thead th small{font-size:12px;letter-spacing:.06em}html.mini .cmp2 tbody th{font-size:14px}html.mini .cmp2 td.y,html.mini .cmp2 td.n{font-size:18px}
+.ev{display:grid;grid-template-columns:1.12fr .88fr;gap:2.6rem;margin-top:1.4rem;align-items:start}
+.bars{display:grid;gap:.85rem}
+.bars label{font-size:1.15rem;font-weight:700;display:block;margin-bottom:.3rem}
+.tr{height:3.1rem;background:#1a1813;position:relative}
+.tr i{position:absolute;inset:0 auto 0 0;background:var(--gold);transform-origin:left}
+.tr i.a{background:#b4534a}
+.in .tr i{animation:fx 1.5s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(.3s + var(--d)*.28s)}
+@keyframes fx{from{transform:scaleX(0)}}
+.tr b{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1.8rem;color:#000;letter-spacing:-.03em}
+.tr i.a+b{color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.3rem}
+.trio b{display:block;font-size:3.1rem;color:var(--gold);letter-spacing:-.04em;line-height:1}
+.trio span{font-size:1.06rem;line-height:1.3;display:block;margin-top:.3rem}
+.full{background:#14120d;border:1px solid var(--line);padding:1.3rem 1.4rem}
+.full h3{color:var(--hi);margin-bottom:.8rem}
+.full li{list-style:none;font-size:1.08rem;line-height:1.38;padding:.55rem 0;border-top:1px solid #2f2b20;color:#e4dfd2}
+
+/* healing */
+.heal{display:grid;grid-template-columns:1fr 1fr .72fr;gap:1.3rem;margin-top:1.2rem;align-items:center}
+.heal .big{font-size:5.4rem;font-weight:700;color:var(--gold);letter-spacing:-.05em;line-height:.9}.heal .big small{display:block;font-size:1.7rem;letter-spacing:-.01em;margin-top:.4rem}.heal .lede{margin-top:1.2rem;min-height:5.8em}
+.slot{position:relative;aspect-ratio:1;max-height:calc(100dvh - 18.5rem);width:100%;background:#111;overflow:hidden;border:1px solid var(--line)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.slot img.on{opacity:1}
+.slot span{position:absolute;left:0;bottom:0;background:#000;padding:.5rem .8rem;font-size:1.05rem;font-weight:700;z-index:2}
+.wk{display:flex;gap:.6rem;margin-top:1.2rem}
+.wk button{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;font:700 1.35rem Arial,sans-serif;padding:.8rem;cursor:pointer;position:relative;overflow:hidden}
+.wk button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.6rem}
+.kit div{background:#14120d;border:1px solid var(--line);padding:1.1rem;text-align:center}
+.kit svg{width:100%;height:min(20vh,9.5rem);display:block;margin-bottom:.8rem}
+.kit h3{font-size:1.25rem}.kit p{font-size:1.06rem;color:#ddd6c6;margin-top:.4rem}
+.ord{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.9rem}
+.ord div{background:var(--gold);color:#000;padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ord b{font-size:2rem;letter-spacing:-.03em}.ord span{font-size:1.06rem;line-height:1.3;text-align:right}
+
+/* orders */
+table{width:100%;border-collapse:collapse;margin-top:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.46rem .8rem;border-bottom:1px solid #2b2820;font-size:1.13rem}
+th{color:var(--gold);font-size:1.05rem}
+td:nth-child(n+2){font-weight:700;white-space:nowrap}
+tr.main td{background:var(--gold);color:#000;font-weight:700}
+.cons{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1rem;margin-top:1.3rem}
+.cons span{display:block;font-size:1rem;color:var(--gray)}.cons b{font-size:1.18rem;white-space:nowrap}
+
+/* close */
+.close{text-align:center}
+.close img{height:min(28vh,15rem);width:auto;margin-bottom:1.1rem}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:50rem;margin:1.2rem auto 0}
+.cts div{border:2px solid var(--gold);padding:.9rem 1.2rem;text-align:left;background:#14120d}
+.cts b{font-size:1.6rem;display:block}.cts i{font-style:normal;color:var(--gold);font-size:1.05rem;display:block;margin:.2rem 0 .6rem}
+.cts a{display:block;color:#fff;text-decoration:none;font-size:1.18rem;padding:.2rem 0}
+.tag{color:var(--gold);font-weight:700;font-size:1.25rem;margin-top:1rem}
+.fine{font-size:.86rem;color:#aaa290;line-height:1.42;max-width:74em;margin:.8rem auto 0}
+
+@media (orientation:portrait){.duo{gap:1.8rem}.close .duo img{height:10.5rem}.close .duo .sp img{height:5rem}.ohead img{height:2.9rem}
+ .panel{padding:4.2rem 2.4rem 3.6rem 1.7rem}
+ h1{font-size:4.3rem}h2{font-size:3.1rem}
+ .hero,.two,.imp,.ev{grid-template-columns:1fr;gap:1.8rem}
+ .pic img{height:36vh}.imp .pic img{height:25vh}
+ .dots100{max-width:24rem}
+ .whead{margin-bottom:1.2rem}.sbs{flex-basis:100%;max-width:none}
+ .hud{flex-wrap:wrap}.hud b{flex:1}.hud p{flex:1 0 100%;order:3}
+ .flow{grid-template-columns:1fr 1fr;gap:1.8rem 1.4rem}.flow .cir{max-width:14.2rem;margin:auto}.flow h3{margin:.7rem 0 .2rem}.flow{margin-top:1.2rem}
+ .full{padding:1rem 1.2rem}.full li{padding:.42rem 0}.tr{height:2.6rem}.bars{gap:.6rem}.ev{gap:1.2rem}.trio{margin-top:.7rem}[data-name="Published results"] h2{font-size:2.7rem}[data-name="Published results"] .small{margin-top:.6rem}.flow p{font-size:1.06rem}
+ .kit svg{height:8.5rem}
+ .cmp{grid-template-columns:6.4rem 1fr 1fr}
+ .cons{grid-template-columns:1fr 1fr}
+ .slot{max-height:none}.heal{grid-template-columns:1fr 1fr}.heal>div:last-child{grid-column:1/-1;display:flex;gap:2rem;align-items:center}.heal .lede{margin:0;min-height:3em}
+ .sim canvas{height:54vh}
+ .wrap.big .sim canvas{height:calc(100dvh - 15rem)}
 }
-/* full screen animations (iPad mini) */
-.fs-go,.fs-x,.fs-tip{display:none}
-html.mini .opplayer,html.mini .player{width:min(100%,calc((100svh - 250px) * 1.7778))}
-html.mini .opctl button,html.mini .ctl button,html.mini .opchap button,html.mini .chap button{font-size:18px}
-html.mini .fs-go{display:block;position:absolute;right:10px;top:10px;z-index:30;background:rgba(0,0,0,.72);color:#F1DC9C;border:1px solid #D5B863;font:800 19px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 15px;cursor:pointer}
-html.fs-on .fs-anc{transform:none!important;filter:none!important;animation:none!important;contain:none!important;will-change:auto!important;z-index:400!important}
-html.mini .fsbox{position:fixed!important;inset:0!important;z-index:450!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:62px 12px 12px!important;background:#000!important;border:0!important;border-radius:0!important;overflow:auto;overscroll-behavior:contain;display:flex!important;flex-direction:column;justify-content:center;transform:none!important;animation:none!important}
-html.fs-on #deck{overflow:hidden}
-html.fs-on #brand,html.fs-on #next,html.fs-on #dots,html.fs-on #bar{display:none!important}
-html.mini .fsbox .fs-go{display:none}
-html.mini .fsbox>.fs-x{display:block;position:fixed;top:10px;right:12px;z-index:500;background:#D5B863;color:#000;border:0;font:800 21px/1 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;cursor:pointer}
-@media (orientation:portrait){html.mini .fsbox>.fs-tip{display:block;position:fixed;top:18px;left:14px;right:150px;z-index:500;color:#D5B863;font:700 17px/1.2 "Barlow Condensed",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}}
-html.mini .fsbox .opchap,html.mini .fsbox .chap,html.mini .fsbox .an-head{display:none!important}
-html.mini .fsbox{justify-content:flex-start!important}
-html.mini .fsbox>*{flex-shrink:0}
-@media (orientation:landscape){html.mini .wrap:not(.fsbox) .sim svg{max-height:max(190px,calc(100svh - 530px))}html.mini .wrap:not(.fsbox) .hud .cap{font-size:19px;min-height:0}html.mini .wrap:not(.fsbox) .hud>div{padding:6px 14px}html.mini .wrap:not(.fsbox) .hud .v{font-size:34px}html.mini .wrap:not(.fsbox) .hud .k{font-size:16px}html.mini .wrap:not(.fsbox) .workhead{flex-wrap:nowrap;align-items:flex-end;margin-bottom:8px}html.mini .wrap:not(.fsbox) .workhead h2{font-size:46px!important}html.mini .wrap:not(.fsbox) .workhead .eyebrow{margin-bottom:6px}html.mini .wrap:not(.fsbox) .stagebtns .sb{padding:8px 12px;font-size:20px;min-width:0}html.mini .wrap:not(.fsbox) .stagebtns .sb small{font-size:13px}html.mini .wrap:not(.fsbox) .fctl{padding:6px 10px}html.mini .wrap:not(.fsbox) .fctl button{padding:7px 14px}}
-/* procedure films */
-html.mini .fsbox .opstage,html.mini .fsbox>.stage{width:min(100%,calc((100svh - 190px) * 1.7778));margin:0 auto;flex:none}
-/* step animations */
-html.mini .fsbox .an-stage svg{max-height:none;width:min(100%,calc((100svh - 260px) * 1.7778));margin:0 auto}
-html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 150px) * 1.7778));margin:0 auto}
-html.mini .fsbox .an-cap,html.mini .fsbox .cap{font-size:21px}
-/* moving diagrams with step buttons */
-html.mini .wrap.fsbox .eyebrow,html.mini .wrap.fsbox h2{display:none}
-html.mini .wrap.fsbox .workhead{margin-bottom:8px}
-html.mini .wrap.fsbox .stagebtns{width:100%;flex-wrap:nowrap}
-html.mini .wrap.fsbox .sb{flex:1;min-width:0;font-size:20px;padding:8px 10px;transform:none}
-html.mini .wrap.fsbox .sb small{font-size:13px}
-html.mini .wrap.fsbox .sim svg{max-height:calc(100svh - 250px);margin:0 auto}
-html.mini .wrap.fsbox .hud .k{display:none}
-html.mini .wrap.fsbox .hud>div{padding:8px 14px}
-html.mini .wrap.fsbox .hud .cap{font-size:22px;min-height:4.1em;margin-top:0}
-html.mini .wrap.fsbox .hud .v{font-size:34px;margin-top:0}
+@media (max-width:600px){html,html.mini{font-size:13.5px}.panel{padding:4rem 2.2rem 3.6rem 1.1rem}h1{font-size:3.1rem}h2{font-size:2.3rem}.facts,.cts,.ord{grid-template-columns:1fr}.sb{font-size:.95rem}.trio b{font-size:2.3rem}.cmp>div{padding:.8rem .6rem;font-size:1.08rem}.cmp .h strong{padding:.6rem;font-size:1.2rem}.cmp{grid-template-columns:4.8rem 1fr 1fr}th,td{padding:.5rem .35rem;font-size:1rem}}
+
+.hero .pic img{height:min(76vh,37rem)}
+.scan{position:absolute;left:50%;width:min(37vh,18rem);margin-left:calc(min(37vh,18rem)/-2);top:40%;height:.28rem;background:var(--hi);box-shadow:0 0 1.6rem .5rem rgba(241,220,156,.6);animation:scn 4.4s ease-in-out infinite}
+@keyframes scn{0%,100%{top:40%;opacity:0}12%,88%{opacity:.9}50%{top:70%}}
+.sim canvas{height:calc(100dvh - 18.6rem)}
+.film{display:grid;grid-template-columns:1.06fr .94fr;gap:2.6rem;align-items:center}
+.wipe{position:relative;aspect-ratio:628/560;width:100%;max-width:calc((100dvh - 12rem)*1.12);margin:0 auto;overflow:hidden;border:1px solid var(--line);background:#111;--x:50%}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wipe .b{clip-path:inset(0 0 0 var(--x));-webkit-clip-path:inset(0 0 0 var(--x))}
+.wipe i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--gold)}
+.wipe i::after{content:"";position:absolute;top:50%;left:50%;width:2.6rem;height:2.6rem;margin:-1.3rem;border-radius:50%;background:var(--gold);box-shadow:0 0 1.2rem rgba(0,0,0,.7)}
+.wipe i::before{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);z-index:2;color:#000;font-size:1.6rem;font-weight:700}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.wipe span{position:absolute;bottom:0;background:#000;padding:.5rem .8rem;font-weight:700;font-size:1.1rem;pointer-events:none}.wipe span.l{left:0}.wipe span.rr{right:0;color:var(--gold)}
+.ser{list-style:none;margin-top:1.4rem}.ser li{font-size:1.28rem;line-height:1.38;padding:.85rem 0;border-top:1px solid #3a3527}.ser b{color:var(--gold)}
+.wri{position:relative;width:100%;max-width:calc((100dvh - 12rem)*1.32);margin:0 auto;border:1px solid var(--line);overflow:hidden}.wri img{display:block;width:100%}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.6rem}.spec .f b{font-size:2.35rem}.spec .f b small{font-size:1.3rem;letter-spacing:0}
+.heads{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:1.5rem}
+.heads button{background:radial-gradient(ellipse at 50% 42%,#2f2a1c,#12110e 74%);border:.22rem solid #3a3527;padding:.8rem .3rem 0;cursor:pointer;font-family:inherit;color:#fff;display:flex;flex-direction:column;align-items:center;transition:border-color .4s,transform .4s}
+.heads button.on{border-color:var(--gold);transform:translateY(-.5rem);box-shadow:0 1rem 2rem rgba(213,184,99,.25)}
+.heads img{display:block;height:min(35vh,17rem);width:100%;object-fit:contain;object-position:50% 100%}
+.heads b{font-size:1.22rem;padding:.8rem .2rem;width:100%;text-align:center}.heads button.on b{color:var(--gold)}
+.hcap{display:flex;gap:1.6rem;align-items:center;border:1px solid var(--line);background:#14120d;margin-top:1.3rem;padding:1rem 1.3rem;min-height:5.8rem}.hcap b{font-size:1.8rem;color:var(--gold);flex:0 0 13rem;line-height:1.1;letter-spacing:-.02em}.hcap p{font-size:1.24rem}
+.stand{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.4rem}.stand>div{background:radial-gradient(ellipse at 50% 34%,#322c1d,#14120d 70%);border:1px solid var(--line);padding:1.1rem 1.4rem 1.2rem}.stand img{display:block;width:100%;height:min(26vh,13rem);object-fit:contain;margin-bottom:.7rem}.stand h3{font-size:1.5rem;color:var(--gold)}.stand p{font-size:1.16rem;margin-top:.35rem;color:#e4dfd2}
+.mx{display:flex;align-items:center;gap:1.2rem;background:var(--gold);color:#000;padding:.8rem 1.4rem;margin-top:1.1rem}.mx b{flex:none;font-size:2.1rem;letter-spacing:-.03em;white-space:nowrap}.mx span{font-size:1.14rem;line-height:1.3}
+.lane{margin-top:1.5rem;padding:1.1rem 1.4rem 1.3rem;border:1px solid var(--line);background:#14120d}.lane h3{font-size:1.4rem;color:#c9c2b2}.lane.y{border:2px solid var(--gold)}.lane.y h3{color:var(--gold)}
+.lane ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:1.2rem}
+.lane ol::before{content:"";position:absolute;left:12.5%;right:12.5%;top:.62rem;height:4px;background:repeating-linear-gradient(90deg,#6b6555 0 .6rem,transparent .6rem 1.1rem);transform-origin:left}.lane.y ol::before{background:var(--gold)}
+.in .lane.y ol::before{animation:fx 1.3s .6s both cubic-bezier(.6,0,.2,1)}.in .lane.n ol::before{animation:fx 5s .6s both linear}
+.lane li{text-align:center;position:relative;padding:2rem .4rem 0}.lane li::before{content:"";position:absolute;top:0;left:50%;margin-left:-.75rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#6b6555;border:.28rem solid #14120d}.lane.y li::before{background:var(--gold)}
+.in .lane li{animation:p .5s both;animation-delay:calc(.5s + var(--i)*1.2s)}.in .lane.y li{animation-delay:calc(.5s + var(--i)*.32s)}
+.lane b{display:block;font-size:1.36rem;line-height:1.15}.lane span{display:block;font-size:1.06rem;color:#d6cfbe;margin-top:.25rem;line-height:1.28}
+.stop{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.5rem}
+.stop>div{border:2px solid var(--gold);background:#14120d;padding:1.4rem 1.5rem}.stop>div.no{border-color:#c4564b}
+.stop h3{font-size:1.6rem;margin-bottom:.7rem;color:var(--gold)}.stop .no h3{color:#ef8d82}.stop li{list-style:none;font-size:1.2rem;line-height:1.36;padding:.62rem 0;border-top:1px solid #2f2b20}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1.4rem}.steps .f b{font-size:2.6rem;margin-bottom:.35rem}.steps .f h3{font-size:1.35rem;margin-bottom:.4rem}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.1rem;border-top:2px solid var(--gold);padding-top:1rem}.who b{display:block;color:var(--hi);font-size:1.22rem}.who span{font-size:1.1rem;line-height:1.35;display:block;margin-top:.2rem;color:#e4dfd2}
+@media (orientation:portrait){.film{grid-template-columns:1fr;gap:1.5rem}.wipe{max-width:32rem}.wri{max-width:27rem}.hero .pic img{height:34vh}.scan{width:17vh;margin-left:-8.5vh}.sim canvas{height:54vh}.spec{grid-template-columns:1fr 1fr}.heads{grid-template-columns:repeat(3,1fr)}.heads img{height:12.5rem}.hcap b{flex-basis:10rem}.hcap{min-height:7.4rem}.steps{grid-template-columns:1fr 1fr}.stop,.who{gap:1rem}.stop{grid-template-columns:1fr}.stand img{height:11rem}.ser li{padding:.65rem 0}}
+@media (max-width:600px){.heads{grid-template-columns:repeat(2,1fr)}.heads img{height:8rem}.stand,.who,.steps{grid-template-columns:1fr}.hcap{display:block}}
+
+/* app standard: Brochures and Share at top right, one Play button per film */
+#home{position:fixed;top:.75rem;right:clamp(14px,2.4vw,30px);z-index:60;font:700 14px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D5B863;text-decoration:none;border:1px solid rgba(213,184,99,.5);padding:9px 12px;background:rgba(0,0,0,.75)}
+#lshare{letter-spacing:.1em!important;font-family:Arial,sans-serif!important}
+html.big #home,html.big #lshare{display:none!important}
+.sim{position:relative}
+#sim canvas{height:calc(100dvh - 22.6rem)}.wrap.big #sim canvas{height:calc(100dvh - 15rem)}
+.fctl{padding:.55rem .9rem!important;flex-wrap:nowrap!important}.fctl button{font:700 1.05rem Arial,sans-serif!important;letter-spacing:.03em!important;text-transform:none!important;padding:.6rem 1rem!important;white-space:nowrap}.fctl button.g{min-width:8.4rem!important}.fctl input[type=range]{min-width:5rem!important;height:2rem}
+.fbig{font-family:Arial,sans-serif;padding-left:.12em!important}
+@media (orientation:portrait){#sim canvas{height:49vh}.wrap.big #sim canvas{height:calc(100dvh - 19.5rem)}}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}.docs a{display:flex;gap:1.1rem;align-items:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:#14120d;padding:1.2rem 1.3rem}.docs a:hover,.docs a:focus-visible{border-color:var(--gold)}.docs i{font:700 1.05rem Arial;background:var(--gold);color:#000;padding:.55rem .6rem}.docs b{display:block;font-size:1.36rem;line-height:1.2}.docs span{display:block;font-size:1.12rem;line-height:1.35;color:#d6cfbe;margin-top:.25rem}
+@media (max-width:640px){.docs{grid-template-columns:1fr}}
+@media (orientation:portrait) and (min-width:641px){html:not(.mini){font-size:clamp(15px,min(2.3vw,1.62vh),23px)!important}}
+@media (max-width:640px){#sim canvas{height:41vh}.duo{gap:1rem!important}.close .duo img{height:6.4rem!important}.close .duo .sp img{height:2.7rem!important}.duo .sp span{font-size:.8rem!important}.ohead{flex-wrap:wrap;gap:.6rem}#brand img{height:2.2rem!important}#brand img:last-child{height:1.4rem!important}#brand{gap:.5rem!important}.sbs{gap:.3rem!important}.panel{overflow-x:hidden}table{font-size:.86em}.fctl .fre{display:none}}
+</style>
+<script>(function(){try{var u=navigator.userAgent,i=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if((i&&Math.min(screen.width,screen.height)<800)||/[?&#]mini/.test(location.href))document.documentElement.classList.add('mini')}catch(e){}})();</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Lotus"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png">
+</head>
+<body>
+<a id="home" href="../index.html">&#8249; Brochures</a>
+<div id="bar"></div>
+<div id="brand"><img src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer."><i></i><img src="img/spartan.webp" alt="Spartan Medical"></div>
+<nav id="dots" aria-label="Sections"></nav>
+<button id="next" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 9l7 7 7-7"/></svg></button>
+<main id="deck">
+<section class="panel" data-name="Home"><div class=bg></div>
+<div class="wrap hero"><div>
+ <div class="name r">Adaptix Ortho350</div>
+ <h1 class="r" style="--d:1">3D X-ray in the exam room.</h1>
+ <p class="lede r" style="--d:2">A compact system that images hands, wrists, elbows, knees, ankles and feet in slices. It shows what a flat X-ray can hide, in the same visit.</p>
+ <div class="chips"><span class="p" style="--d:4">Scans in under 20 seconds</span><span class="p" style="--d:5">Tabletop or cart</span><span class="p" style="--d:6">Standard wall power</span></div>
+ <p class="small r" style="--d:7">Made by Adaptix Ltd. Presented by Lotus Medical and Spartan Medical.</p></div>
+ <div class="pic p" style="--d:2"><div class="g"></div><img src="img/unit.webp" alt="Adaptix Ortho350 unit"><div class="scan" aria-hidden="true"></div></div></div>
+</section>
+<section class="panel" data-name="Watch it work">
+<div class="wrap" id="watch"><div class="whead"><h2 class="r">Watch it work.</h2>
+ <div class="sbs r" style="--d:1" role="group" aria-label="Animation stage"><button class="sb on">Position</button><button class="sb">Flat view</button><button class="sb">Sweep</button><button class="sb">Rebuild</button><button class="sb">Slices</button></div></div>
+ <div class="r" style="--d:2"><div class="sim" id="sim"><canvas id="cv" width="1500" height="560" role="img" aria-label="A wrist under the Ortho350. A flat X-ray overlaps the bones. The source then takes views from many positions, and the slices reveal a scaphoid break."></canvas><div class="prog"><i id="pb"></i></div></div>
+ <div class="hud"><b id="hv">Position</b><p id="cap"></p><button class="fs" id="fs">Full screen</button></div></div></div>
+</section>
+<section class="panel" data-name="See the difference"><div class=bg></div>
+<div class="wrap film"><div class="wipe p" id="wipe"><img src="img/e2.webp" alt="Flat X-ray of an elbow"><img class="b" src="img/e3.webp" alt="One Ortho350 slice of the same elbow"><span class="l">Flat X-ray</span><span class="rr">Ortho350 slice</span><i></i><input type="range" id="wr" min="2" max="98" value="50" aria-label="Compare the flat X-ray with the Ortho350 slice"></div>
+ <div><h2 class="r" style="--d:1">Same elbow. Same visit.</h2><p class="lede r" style="--d:2">A flat X-ray presses every structure into one picture. One slice shows a single layer.</p>
+ <ul class="ser"><li class="r" style="--d:3"><b>Joint surfaces</b> separate from what sits in front of them.</li><li class="r" style="--d:4"><b>Bone texture</b> and margins come into view.</li></ul><p class="small r" style="--d:5">Drag the gold handle. Images supplied by Adaptix and Spartan Medical; the flat X-ray is resized to line up with the slice. One example, not a measure of accuracy.</p></div></div>
+</section>
+<section class="panel" data-name="The wrist">
+<div class="wrap film"><div><h2 class="r">Eight small bones. One crowded picture.</h2><p class="lede r" style="--d:1">On a flat X-ray the carpal bones overlap. A break in the scaphoid is easy to miss.</p>
+ <ul class="ser"><li class="r" style="--d:2"><b>First visit.</b> Look through the carpal rows when the film is unclear.</li><li class="r" style="--d:3"><b>Follow-up.</b> Check healing in 3D, at a dose comparable to a plain X&#8209;ray.</li><li class="r" style="--d:4"><b>In your system.</b> Studies go to RIS and PACS as native DICOM, with the dose recorded.</li></ul>
+ <p class="small r" style="--d:5">Wrist image and dose comparison from Adaptix and Spartan Medical.</p></div><div class="wri p" style="--d:1"><img src="img/wrist.webp" alt="Ortho350 slice through a wrist, showing the carpal bones"></div></div>
+</section>
+<section class="panel" data-name="The system"><div class=bg></div>
+<div class="wrap"><h2 class="r">Small enough for the room you have.</h2><div class="spec"><div class="f r" style="--d:1"><b>&lt; 20 <small>seconds</small></b><p>to take the 3D scan</p></div><div class="f r" style="--d:2"><b>15 <small>seconds</small></b><p>or less to the full set of slices after the scan</p></div><div class="f r" style="--d:3"><b>98 <small>microns</small></b><p>detector pixel size, for 2D and 3D</p></div><div class="f r" style="--d:4"><b>16 &times; 24 <small>cm</small></b><p>detector, sized for hands, feet and joints</p></div><div class="f r" style="--d:5"><b>16 &times; 17 &times; 24 <small>in</small></b><p>overall size. No gantry</p></div><div class="f r" style="--d:6"><b>52 <small>lb</small></b><p>for the imaging unit. The computer adds 17&nbsp;lb</p></div></div><p class="small r" style="--d:8">Standard wall power. Shielding needs are usually small; the facility&rsquo;s radiation safety officer confirms them at the site check. Sources: Spartan Medical Ortho350 brochure, Rev A, August 2026; FDA 510(k) K252133.</p></div>
+</section>
+<section class="panel" data-name="Setups">
+<div class="wrap"><h2 class="r">Put it where the patient is.</h2><div class="heads r" style="--d:1" id="heads"><button class=on><img src="img/table.webp" alt=""><b>Tabletop</b></button><button><img src="img/orbis.webp" alt=""><b>Orbis</b></button><button><img src="img/orbis90.webp" alt=""><b>Orbis, turned</b></button><button><img src="img/rise.webp" alt=""><b>Rise</b></button><button><img src="img/invar.webp" alt=""><b>Invar</b></button><button><img src="img/vision.webp" alt=""><b>Vision</b></button></div><div class="hcap r" style="--d:3"><b id="hn"></b><p id="hc"></p></div><p class="small r" style="--d:4">Carts are optional and sold separately.</p></div><script type="application/json" id="cd">[["Tabletop", "16 by 17 by 24 inches, on standard wall power. It fits an exam room that already exists."], ["Orbis", "Raises and lowers the unit on a column, 5.5 to 34.6 inches. One person can adjust it by hand."], ["Orbis, turned", "The unit turns 90 degrees left or right, so it can meet the patient instead of the other way around."], ["Rise", "A hydraulic foot pump sets the height, 25.6 to 35.4 inches, with both hands free."], ["Invar", "A fixed height, chosen when ordering. The unit tilts and slots into place with no tools."], ["Vision", "A rolling stand for the control computer, with a monitor mount and a keyboard tray."]]</script>
+</section>
+<section class="panel" data-name="Standing images"><div class=bg></div>
+<div class="wrap"><h2 class="r">See the joint under load.</h2><div class="stand"><div class="p" style="--d:1"><img src="img/lat.webp" alt="Clear lateral weight-bearing stand"><h3>Side view</h3><p>Raises the foot to the right height for a standing lateral of the foot or ankle.</p></div><div class="p" style="--d:2"><img src="img/ap.webp" alt="Clear AP weight-bearing stand"><h3>Top-down view</h3><p>Covers the detector so the patient can stand on it in a natural stance.</p></div></div>
+ <div class="mx r" style="--d:4"><b>253 lb limit</b><span>Maximum patient weight for both stands. Check it before anyone steps on.</span></div><p class="small r" style="--d:5">The stands are optional and sold separately. Spartan Medical Adaptix Accessories brochure, Rev A, August 2026.</p></div>
+</section>
+<section class="panel" data-name="The visit">
+<div class="wrap"><h2 class="r">Answer it in the same visit.</h2><div class="lane n r" style="--d:1"><h3>When imaging is referred out</h3><ol><li style="--i:0"><b>Unclear X&#8209;ray</b><span>the film does not settle it</span></li><li style="--i:1"><b>Referral</b><span>community care or the CT queue</span></li><li style="--i:2"><b>A later trip</b><span>travel and another appointment</span></li><li style="--i:3"><b>Decision</b><span>delayed</span></li></ol></div><div class="lane y r" style="--d:2"><h3>With the Ortho350 on site</h3><ol><li style="--i:0"><b>Unclear X&#8209;ray</b><span>the film does not settle it</span></li><li style="--i:1"><b>3D scan</b><span>under 20 seconds</span></li><li style="--i:2"><b>Same visit</b><span>the slices are read</span></li><li style="--i:3"><b>Decision</b><span>today</span></li></ol></div><p class="small r" style="--d:4">Illustrative pathways based on the Spartan Medical Ortho350 brochure for VA and DoD, Rev A, August 2026. Waiting and reading times vary by facility. Some patients will still need CT or MRI.</p></div>
+</section>
+<section class="panel" data-name="Cleared use"><div class=bg></div>
+<div class="wrap"><h2 class="r">Know what it is cleared for.</h2><div class="stop"><div class="r" style="--d:1"><h3>FDA 510(k) cleared</h3><ul><li>Diagnostic tomosynthesis images of the arms, legs, hands and feet, and adjacent anatomy</li><li>Adults and children</li><li>Use by trained doctors and technicians in hospitals, clinics and imaging centers</li></ul></div>
+ <div class="no r" style="--d:2"><h3>Not for</h3><ul><li>Skull, chest, spine, hip or shoulder</li><li>Mammography</li><li>Replacing CT or MRI when a patient needs one. That remains a clinical decision</li></ul></div></div>
+ <p class="small r" style="--d:4">FDA 510(k) K252133, November 2025. Image testing for clearance used phantoms and cadavers, reviewed by radiologists and orthopedic clinicians. Refer to the instructions for use.</p></div>
+</section>
+<section class="panel" data-name="VA and DoD ordering">
+<div class="wrap"><div class="ohead"><h2 class="r">Bring it to your VA or DoD facility.</h2><img class="r" src="img/spartan.webp" alt="Spartan Medical"></div><div class="steps"><div class="f r" style="--d:1"><b>1</b><h3>Map the referrals</h3><p>Count the extremity studies that leave your facility today.</p></div><div class="f r" style="--d:2"><b>2</b><h3>Call Spartan</h3><p>Ask for a quote and the current contract vehicle.</p></div><div class="f r" style="--d:3"><b>3</b><h3>Check the room</h3><p>Review space, power and shielding. Often a same-day visit.</p></div><div class="f r" style="--d:4"><b>4</b><h3>See it live</h3><p>Spartan and Adaptix arrange a demonstration and staff training.</p></div></div>
+ <div class="who r" style="--d:6"><div><b>Exclusive supplier</b><span>Spartan Medical is the only source of the Ortho350 for the VA and DoD.</span></div><div><b>SDVOSB</b><span>A Service-Disabled Veteran-Owned Small Business, with priority under Veterans First.</span></div><div><b>Made in the UK</b><span>A designated country under the Trade Agreements Act.</span></div></div>
+ <p class="small r" style="--d:7">Spartan Medical Inc., Gaithersburg, Maryland. (888) 240-8091, cs@spartanmedical.com. Price, availability and contract vehicle are confirmed by Spartan at the time of the quote. Nothing here implies an endorsement by the US Government, VA or DoD.</p></div>
+</section>
+<section class="panel" data-name="Documents">
+<div class="wrap"><h2 class="r">The documents.</h2><div class="docs"><a class="r" style="--d:1" href="docs/Ortho350-VA-DoD-Brochure.pdf" target="_blank" rel="noopener"><i>PDF</i><div><b>Ortho350 VA and DoD brochure</b><span>Pathway, contracting, evidence and technology. 8 pages.</span></div></a><a class="r" style="--d:2" href="docs/Adaptix-Accessories-Brochure.pdf" target="_blank" rel="noopener"><i>PDF</i><div><b>Adaptix accessories brochure</b><span>Carts, weight-bearing stands and the computer cart. 7 pages.</span></div></a><a class="r" style="--d:3" href="docs/Ortho350-Capability-Overview-Walter-Reed.pdf" target="_blank" rel="noopener"><i>PDF</i><div><b>Ortho350 capability overview</b><span>One page, prepared for Walter Reed, September 2026.</span></div></a><a class="r" style="--d:4" href="docs/Spartan-Medical-Capability-Statement.pdf" target="_blank" rel="noopener"><i>PDF</i><div><b>Spartan Medical capability statement</b><span>SDVOSB profile, contract vehicles and codes. Rev G, May 2026.</span></div></a></div><p class="small r" style="--d:6">Documents from Adaptix and Spartan Medical. Prices and contract details can change; confirm with Spartan Medical.</p></div>
+</section>
+<section class="panel" data-name="Lotus Medical"><div class="bg" style="transform:scaleX(-1)"></div>
+ <div class="wrap close">
+  <div class="duo p"><img src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer."><i></i><div class="sp"><img src="img/spartan.webp" alt="Spartan Medical"><span>Service-Disabled Veteran-Owned<br>Small Business</span></div></div>
+  <h2 class="r" style="--d:1">Bring 3D X-ray to your exam room.</h2>
+  <div class="cts"><div class="r" style="--d:2"><b>Scott Stojetz</b><i>Owner, Lotus Medical<br>Principal, Spartan Medical</i><a href="tel:+15133176971">513-317-6971</a><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a></div><div class="r" style="--d:3"><b>John Callahan</b><i>VP Sales, Lotus Medical<br>Sales Specialist, Spartan Medical</i><a href="tel:+13308586718">330-858-6718</a><a href="mailto:john@lotusmedcompany.com">john@lotusmedcompany.com</a></div></div>
+  <p class="tag r" style="--d:4">We Serve Before We Sell.</p>
+  <p class="fine r" style="--d:5">Adaptix and Ortho350 are trademarks of Adaptix Ltd, Oxford, United Kingdom. For use by trained healthcare professionals. Refer to the instructions for use for indications, warnings and precautions. Product and patient images courtesy of Adaptix and Spartan Medical. The scan animation is an illustration.</p>
+ </div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+/* ---------- wrist model: each bone has an outline, a depth and a half-thickness ---------- */
+const BN={
+radius:[[520,700],[540,672],[650,682],[790,648],[848,606],[874,645],[858,745],[805,900],[765,1010],[548,1010],[528,850],.48,.6],
+ulna:[[342,640],[400,618],[470,625],[510,668],[512,722],[442,800],[402,1010],[288,1010],[318,800],[335,705],.42,.5],
+lunate:[[455,562],[515,535],[575,590],[622,608],[580,642],[530,655],[490,618],.5,.36],
+scaphoid:[[618,642],[668,588],[712,545],[762,512],[828,515],[852,548],[812,600],[745,648],[680,666],.46,.34],
+triquetrum:[[418,398],[462,430],[500,500],[458,548],[400,545],[386,480],.3,.3],
+pisiform:[[345,510],[388,505],[425,555],[398,606],[340,612],[305,578],.86,.2],
+capitate:[[580,312],[630,302],[690,337],[730,362],[716,440],[692,540],[642,592],[596,572],[572,500],[584,400],.5,.4],
+hamate:[[442,322],[500,298],[565,306],[574,400],[560,482],[532,515],[482,440],[436,380],.55,.36],
+trapezoid:[[752,432],[790,400],[850,406],[866,458],[842,508],[792,500],[757,470],.36,.28],
+trapezium:[[862,420],[910,395],[942,430],[942,492],[902,520],[862,490],.74,.28],
+mc1:[[962,342],[1060,325],[1180,262],[1310,170],[1330,290],[1180,385],[1095,435],[1030,487],[965,470],.78,.3],
+mc2:[[742,362],[812,250],[880,150],[948,-20],[1035,-20],[955,180],[945,290],[956,352],[890,388],[820,388],.4,.36],
+mc3:[[625,222],[682,130],[706,-20],[802,-20],[776,230],[738,325],[682,326],[630,288],.44,.36],
+mc4:[[502,215],[552,110],[560,-20],[626,-20],[620,150],[636,212],[610,295],[545,290],[500,264],.5,.36],
+mc5:[[370,-20],[438,-20],[470,120],[510,202],[495,280],[440,300],[394,280],[380,180],.6,.34]};
+const bones=Object.entries(BN).map(([n,a])=>{const h=a[a.length-1],z=a[a.length-2],p=a.slice(0,-2);return{n,p,z,h,cx:p.reduce((s,q)=>s+q[0],0)/p.length,cy:p.reduce((s,q)=>s+q[1],0)/p.length,tube:/mc|rad|uln/.test(n)}});
+const X0=262,Y0=40,SZ=730,N=9;
+const path=(x,b,k=1,dx=0)=>{if(!b.tube)k*=1.13;const q=b.p.map(([a,c])=>[b.cx+(a-b.cx)*k+dx,b.cy+(c-b.cy)*(b.tube?1:k)]);x.beginPath();const m=(i,j)=>[(q[i][0]+q[j][0])/2,(q[i][1]+q[j][1])/2],L=q.length;let s=m(L-1,0);x.moveTo(...s);for(let i=0;i<L;i++)x.quadraticCurveTo(...q[i],...m(i,(i+1)%L));x.closePath()};
+const hand=x=>{x.beginPath();x.moveTo(245,-20);x.bezierCurveTo(250,200,235,330,245,450);x.bezierCurveTo(255,620,215,800,190,1010);x.lineTo(860,1010);x.bezierCurveTo(930,800,1060,720,1200,620);x.lineTo(1400,480);x.lineTo(1400,-20);x.closePath()};
+const PX=560,tr=(x,p=PX)=>x.setTransform(p/SZ,0,0,p/SZ,-X0*p/SZ,-Y0*p/SZ);
+const blur=(src,f)=>{const[a,x]=mk(PX/f,PX/f);x.imageSmoothingQuality='high';x.drawImage(src,0,0,PX/f,PX/f);const[b,y]=mk(PX,PX);y.imageSmoothingQuality='high';y.drawImage(a,0,0,PX,PX);return b};
+/* trabecular texture */
+const[tex,TX]=mk(700,700);TX.fillStyle='#7d7d7d';TX.fillRect(0,0,700,700);
+for(let i=0;i<15000;i++){const l=rnd();TX.strokeStyle=l<.5?`rgba(225,225,222,${.1+rnd()*.3})`:`rgba(30,30,30,${.08+rnd()*.25})`;TX.lineWidth=.7+rnd()*1.7;const a=rnd()*700,b=rnd()*700,g=1.57+(rnd()-.5)*1.7,n=4+rnd()*11;TX.beginPath();TX.moveTo(a,b);TX.lineTo(a+Math.cos(g)*n,b+Math.sin(g)*n);TX.stroke()}
+const tissue=x=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#0c0b0a';x.fillRect(0,0,PX,PX);tr(x);hand(x);x.fillStyle='#3d3d3c';x.fill()};
+const flat=(p,k=1)=>{const[c,x]=mk(PX,PX);tissue(x);x.globalCompositeOperation='lighter';bones.forEach(b=>{const dx=(b.z-.5)*p;path(x,b,b.tube?1:1.2,dx);x.fillStyle='rgba(50,50,49,.95)';x.fill();x.strokeStyle='rgba(50,50,49,.6)';x.lineWidth=b.tube?26:15;x.stroke()});x.globalCompositeOperation='source-over';return blur(c,3.6)};
+const film=flat(0),projs=[...Array(N)].map((_,i)=>flat((i-4)*26));
+const crack=(x,w)=>{x.beginPath();x.moveTo(706,536);x.lineTo(726,560);x.lineTo(722,582);x.lineTo(746,604);x.lineTo(744,626);x.lineTo(766,648);x.strokeStyle='#0a0a0a';x.lineWidth=w;x.lineJoin='round';x.stroke()};
+const slices=[...Array(N)].map((_,i)=>{const d=(i+.5)/N;const[g,G]=mk(PX,PX);tissue(G);bones.forEach(b=>{path(G,b);G.fillStyle='rgba(120,120,118,.34)';G.fill()});const gb=blur(g,20);const[c,x]=mk(PX,PX);x.drawImage(gb,0,0);tr(x);
+ bones.forEach(b=>{const u=Math.abs(d-b.z)/b.h;if(u>=1)return;const k=.7+.3*Math.sqrt(1-u*u),a=cl((1-u)*3);x.save();x.globalAlpha=a;path(x,b,k);x.save();x.clip();x.drawImage(tex,b.cx-350,b.cy-350);if(b.tube){const m=x.createLinearGradient(b.cx-70,0,b.cx+70,0);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(.5,'rgba(20,20,20,.32)');m.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=m;x.fillRect(b.cx-400,b.cy-500,800,1000)}if(b.n==='scaphoid'&&Math.abs(d-.46)<.2){x.save();x.globalAlpha=1;crack(x,Math.abs(d-.46)<.1?10:6);x.restore()}x.restore();
+  path(x,b,k*1.02);x.strokeStyle='rgba(8,8,8,.75)';x.lineWidth=12;x.stroke();path(x,b,k*.985);x.strokeStyle='#e9e8e4';x.lineWidth=6.5;x.stroke();
+  if(b.n==='scaphoid'&&Math.abs(d-.46)<.2){crack(x,Math.abs(d-.46)<.1?9:5)}x.restore()});return c});
+/* ---------- scene ---------- */
+const cv=$('cv'),C=cv.getContext('2d');let W=1500,H=560,por=false,Z=1;
+const T=[0,3.4,7.4,12.6,15.8,25];
+const fit=()=>{const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;const d=Math.min(2,devicePixelRatio||1),w=Math.round(cw*d),h=Math.round(ch*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}por=w/h<1.45;if(por){W=700;H=W*h/w}else{H=560;W=H*w/h}Z=w/W;C.setTransform(Z,0,0,Z,0,0)};
+const rr=(x,y,w,h,r)=>{C.beginPath();C.moveTo(x+r,y);C.arcTo(x+w,y,x+w,y+h,r);C.arcTo(x+w,y+h,x,y+h,r);C.arcTo(x,y+h,x,y,r);C.arcTo(x,y,x+w,y,r);C.closePath()};
+const gv=(y0,y1,...c)=>{const g=C.createLinearGradient(0,y0,0,y1);c.forEach((k,i)=>g.addColorStop(i/(c.length-1),k));return g};
+const label=(t,x,y,a,al='left',fs=25)=>{if(a<=0)return;C.save();C.globalAlpha*=cl(a);C.font=`700 ${fs}px Arial,sans-serif`;C.textAlign=al;C.lineWidth=6;C.strokeStyle='rgba(0,0,0,.85)';C.lineJoin='round';C.strokeText(t,x,y);C.fillStyle='#F4E6B8';C.fillText(t,x,y);C.restore()};
+const pos=i=>lerp(-112,112,i/(N-1));
+const stage=t=>{let s=0;for(let k=0;k<5;k++)if(t>=T[k])s=k;return s};
+/* order in which the slices are shown: scroll, hold on the break, scroll on */
+const depth=t=>{const k=t-T[4];if(k<0)return 0;if(k<2.7)return k/2.7*4;if(k<5.9)return 4;return Math.min(8,4+(k-5.9)/2.5*4)};
+const device=(t,left)=>{
+ const st=stage(t),slide=ease(t/1.7);
+ C.fillStyle=gv(500,560,'#37332a','#15130f');C.fillRect(left,500,900,90);C.fillStyle='rgba(213,184,99,.5)';C.fillRect(left,500,900,2);
+ C.fillStyle='rgba(0,0,0,.45)';C.beginPath();C.ellipse(0,503,185,9,0,0,7);C.fill();
+ /* post */
+ C.fillStyle=(()=>{const g=C.createLinearGradient(98,0,142,0);g.addColorStop(0,'#b9b6ae');g.addColorStop(.4,'#f2f0ea');g.addColorStop(1,'#9d9a92');return g})();C.fillRect(98,200,44,262);
+ /* base */
+ rr(-152,456,304,44,9);C.fillStyle=gv(456,500,'#ffffff','#c4c1b9');C.fill();C.fillStyle='#34383b';C.fillRect(-96,452,188,7);
+ const sx=st===1?0:st===2?pos(Math.min(N-1,Math.floor((t-T[2]-.25)/(T[3]-T[2]-.5)*N))):0;
+ const shot=st===1?cl(1-Math.abs(t-T[1]-.95)/.45):st===2&&t>T[2]+.25&&t<T[3]-.25?.35+.65*Math.abs(Math.sin(((t-T[2]-.25)/(T[3]-T[2]-.5)*N%1)*Math.PI)):0;
+ const beam=()=>{if(shot<=0)return;const g=C.createLinearGradient(0,214,0,452);g.addColorStop(0,`rgba(255,232,160,${.75*shot})`);g.addColorStop(1,`rgba(213,184,99,${.22*shot})`);C.fillStyle=g;C.beginPath();C.moveTo(sx-5,212);C.lineTo(sx+5,212);C.lineTo(92,452);C.lineTo(-96,452);C.closePath();C.fill();C.fillStyle=`rgba(255,236,170,${shot})`;C.fillRect(-96,451,188,5)};
+ beam();
+ /* arm, lying on the detector */
+ C.save();C.translate(-(1-slide)*520,0);
+ const arm=()=>{C.beginPath();C.moveTo(-900,330);C.bezierCurveTo(-520,345,-300,372,-120,396);C.bezierCurveTo(-60,401,-20,388,20,388);C.bezierCurveTo(62,390,80,404,112,414);C.bezierCurveTo(150,420,186,424,206,433);C.bezierCurveTo(217,443,208,451,192,451);C.lineTo(60,452);C.bezierCurveTo(0,452,-40,448,-90,450);C.bezierCurveTo(-300,456,-520,470,-900,480);C.closePath()};
+ arm();C.fillStyle=gv(340,460,'#e9b897','#d59a78','#9b6247');C.fill();C.save();C.clip();
+ C.fillStyle='rgba(60,24,12,.30)';C.fillRect(-900,300,1200,200);C.lineCap='round';
+ const bn=(x1,y1,x2,y2,w)=>{C.strokeStyle='rgba(60,36,14,.55)';C.lineWidth=w+4;C.beginPath();C.moveTo(x1,y1);C.lineTo(x2,y2);C.stroke();C.strokeStyle='#f0e4c4';C.lineWidth=w;C.beginPath();C.moveTo(x1,y1);C.lineTo(x2,y2);C.stroke();C.strokeStyle='rgba(255,255,255,.55)';C.lineWidth=w*.25;C.beginPath();C.moveTo(x1,y1-w*.2);C.lineTo(x2,y2-w*.2);C.stroke()};
+ bn(-900,425,-84,432,17);bn(-900,385,-70,415,21);
+ [[-46,414,15],[-40,434,11],[-18,410,15],[-16,431,13],[8,407,13],[8,429,12]].forEach(([x,y,r])=>{C.fillStyle='rgba(60,36,14,.55)';C.beginPath();C.arc(x,y,r+2,0,7);C.fill();const g=C.createRadialGradient(x-r*.3,y-r*.4,1,x,y,r);g.addColorStop(0,'#fff8e4');g.addColorStop(1,'#d9c79a');C.fillStyle=g;C.beginPath();C.arc(x,y,r,0,7);C.fill()});
+ bn(30,409,92,419,13);bn(32,430,90,433,12);bn(106,422,142,429,11);bn(154,432,172,436,9);bn(184,439,196,441,7);
+ C.restore();arm();C.strokeStyle='rgba(70,32,18,.55)';C.lineWidth=2;C.stroke();C.restore();
+ if(shot>0){C.save();C.globalAlpha=.35;beam();C.restore()}
+ /* head */
+ rr(-152,58,304,132,16);C.fillStyle=gv(58,190,'#ffffff','#f3f2ee','#d9d7d0');C.fill();rr(-128,84,256,104,10);C.strokeStyle='rgba(0,0,0,.08)';C.lineWidth=2;C.stroke();C.fillStyle='#1d6fa5';C.fillRect(-152,180,304,8);C.fillStyle=gv(188,212,'#a5a7a8','#76797b');C.fillRect(-152,188,304,24);
+ /* source positions */
+ const on=st===2?1:st===1?.0:0;
+ for(let i=0;i<N;i++){const cur=st===2&&Math.abs(pos(i)-sx)<1,done=st===2&&pos(i)<sx;C.fillStyle=cur?'#FFE9A8':done?'#D5B863':st>2?'#D5B863':'#3d4143';C.beginPath();C.arc(pos(i),201,cur?9:5.5,0,7);C.fill()}
+ if(st===1&&shot>0){C.fillStyle=`rgba(255,233,168,${shot})`;C.beginPath();C.arc(0,201,10,0,7);C.fill()}
+ /* slice plane */
+ if(st>=4){const d=depth(t),y=lerp(396,446,d/8);C.save();C.shadowColor='#FFE9A8';C.shadowBlur=18*Z;C.strokeStyle='#FFE9A8';C.lineWidth=4;C.beginPath();C.moveTo(-92,y);C.lineTo(92,y);C.stroke();C.restore()}
+ if(st===3){for(let i=0;i<N;i++){const k=cl((t-T[3]-i*.22)*2);C.strokeStyle=`rgba(255,233,168,${k*.8})`;C.lineWidth=2.4;C.beginPath();C.moveTo(-92,lerp(396,446,i/8));C.lineTo(-92+184*k,lerp(396,446,i/8));C.stroke()}}
+};
+const render=t=>{
+ fit();const st=stage(t);const g=C.createRadialGradient(W*.3,H*.4,40,W*.3,H*.4,W*.6);g.addColorStop(0,'#221d11');g.addColorStop(1,'#070707');C.fillStyle=g;C.fillRect(0,0,W,H);
+ let ix,iy,is,sc,ax,ay;
+ if(por){const a=H*.47;sc=a/560;ax=W*.56;ay=2;is=H-a-62;ix=24;iy=a+44;if(is>500){is=500}}else{is=476;ix=W-is-(W>1180?250:26);iy=56;sc=Math.min(1,(ix-26)/430);ax=Math.min(ix*.6,ix-30-222*sc);ay=(560-560*sc)*.55}
+ C.save();if(!por){C.beginPath();C.rect(0,0,ix-26,H);C.clip()}else{C.beginPath();C.rect(0,0,W,H*.47+2);C.clip()}C.translate(ax,ay);C.scale(sc,sc);const lf=-ax/sc;device(t,lf);
+ const fs=por?25/sc*.86:25/sc,tight=-lf<400,LB=(t,y,a)=>tight?label(t,lf+20,36,a,'left',fs):label(t,-190,y,a,'right',fs);
+ if(st===0){if(!tight||por)label('Detector',-180,por?540:536,cl((t-1.4)*2),'right',fs);LB('Adaptix Ortho350',por?112:116,cl((t-.6)*2))}
+ if(st===1)LB('One shot',150,cl((t-T[1]-.3)*2));
+ if(st===2)LB('Many positions',150,cl((t-T[2]-.2)*2));
+ if(st===3)LB('Layer by layer',150,cl((t-T[3]-.2)*2));
+ if(st===4)LB('Layer on screen',150,cl((t-T[4]-.2)*2));
+ C.restore();
+ /* screen */
+ C.fillStyle='#000';C.fillRect(ix-5,iy-5,is+10,is+10);C.strokeStyle='#6b5c32';C.lineWidth=3;C.strokeRect(ix-5,iy-5,is+10,is+10);
+ const I=(im,a=1,dx=0)=>{C.save();C.beginPath();C.rect(ix,iy,is,is);C.clip();C.globalAlpha=a;C.drawImage(im,ix+dx,iy,is,is);C.restore()};
+ let head='',hold=0;
+ if(st===0){head='No image yet';const k=(t*.6)%1;C.fillStyle='rgba(213,184,99,.12)';C.fillRect(ix,iy+k*is,is,3)}
+ if(st===1){head='Flat X-ray';const k=cl((t-T[1]-1.1)/.9);I(film,k)}
+ const pi=Math.max(0,Math.min(N-1,Math.floor((t-T[2]-.25)/(T[3]-T[2]-.5)*N)));
+ if(st===2){head='View '+(pi+1);I(projs[pi])}
+ if(st===3){head='Rebuilding';const k=ease((t-T[3]-.3)/2.4);I(projs[4]);C.save();C.beginPath();C.rect(ix,iy,is,is*k);C.clip();C.drawImage(slices[0],ix,iy,is,is);C.restore();C.fillStyle='#FFE9A8';C.fillRect(ix,iy+is*k-2,is,4)}
+ if(st===4){const d=depth(t),i=Math.floor(d),f=d-i;head='3D slice';I(slices[i]);if(f>0&&i<N-1)I(slices[i+1],f);hold=cl((t-T[4]-2.9)*2.4)*cl((T[4]+5.9-t)*3);
+  if(hold>0){const q=[(738-X0)/SZ*is+ix,(592-Y0)/SZ*is+iy];C.save();C.globalAlpha=hold;C.strokeStyle='#FFD75E';C.lineWidth=5;C.beginPath();C.arc(q[0],q[1],is*.125*(1+.05*Math.sin(t*6)),0,7);C.stroke();C.restore();label('Scaphoid break',q[0]+(por?0:0),q[1]+is*.125+32,hold,'center',por?24:26)}}
+ label(head,ix,iy-16,1,'left',por?24:25);label('Illustration',ix+is,iy-16,.75,'right',por?19:18);
+ /* stack of layers */
+ const sx=ix+is+(por?34:46),sw=por?Math.min(190,W-sx-30):170;
+ if(W-sx>120){const top=iy+26,gap=(is-110)/(N-1),sh=por?34:46;for(let i=N-1;i>=0;i--){const y=top+i*gap;let a=0,cur=false;if(st===2)a=i<=pi?.9:0;if(st===3)a=.9;if(st===4){a=.9;cur=Math.round(depth(t))===i}
+   const im=st===2?projs[i]:slices[i],ok=st===2?1:st===3?cl((t-T[3]-.3-i*.24)*3):1;
+   C.save();C.translate(sx+(cur?-12:0),y);C.transform(1,0,-.42,1,sh*.42*1.2,0);C.globalAlpha=1;C.fillStyle='#12110d';C.fillRect(0,0,sw,sh);if(a){C.globalAlpha=a*ok*(st===4&&!cur?.5:1);C.drawImage(im,0,PX*.25,PX,PX*.5,0,0,sw,sh)}C.globalAlpha=1;C.strokeStyle=cur||(st===2&&i===pi)?'#FFE9A8':'#5b4e2b';C.lineWidth=cur||(st===2&&i===pi)?4:2;C.strokeRect(0,0,sw,sh);C.restore()}
+  label(st<2?'':st===2?'Views':'Slices',sx+8,iy-16,1,'left',por?24:25)}
+};
+const names=['Position','Flat view','Sweep','Rebuild','Slices'],caps=['The wrist rests on the detector. The unit sits on a table or rolls in on a cart.','A flat X-ray stacks every bone into one picture. A fine break can hide in the overlap.','The source takes low-dose X-rays from many positions, in under 20 seconds.','Software turns those views into slices. The full set is ready within 15 seconds.','Scroll through the wrist one layer at a time. Here, a scaphoid break comes into view.'];
+const sim=(()=>{let t=0,last=null,raf=0,s0=-1;const bt=[...document.querySelectorAll('.sb')];
+ const draw=()=>{render(t);$('pb').style.width=t/T[5]*100+'%';const s=stage(t);if(s!==s0){s0=s;$('hv').textContent=names[s];$('cap').textContent=caps[s];bt.forEach((b,k)=>b.classList.toggle('on',k===s))}};
+ const tick=n=>{if(last==null)last=n;t+=Math.min(.05,(n-last)/1000);last=n;if(t>=T[5]){t=T[5]-.001;draw();raf=0;return}draw();raf=requestAnimationFrame(tick)};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0};
+ bt.forEach((b,k)=>b.addEventListener('click',()=>{stop();t=T[k]+.01;draw();last=null;raf=requestAnimationFrame(tick)}));t=20;draw();
+ window.__sim=v=>{stop();t=v;draw()};
+ return{draw,start(keep){if(!window.SIMGO||raf)return;last=null;if(!keep)t=0;raf=requestAnimationFrame(tick)},stop,get(){return[t,T[5]]},set(v){t=Math.max(0,Math.min(T[5]-.001,v));draw()},running(){return!!raf}}})();window.SIMAPI=sim;
+{const w=$('watch'),b=$('fs'),tog=()=>{const on=w.classList.toggle('big');document.documentElement.classList.toggle('big',on);b.textContent=on?'Close':'Full screen';sim.draw()};b.addEventListener('click',tog);addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('big'))tog()})}
+
+/* drag to compare */
+const wipe=(()=>{const w=$('wipe'),r=$('wr');let raf=0,t0=0,own=false;const set=v=>{w.style.setProperty('--x',v+'%');r.value=v};
+ const tick=n=>{if(!t0)t0=n;const k=(n-t0)/1000;set(50-44*Math.sin(k*.75-1.57+.2));raf=requestAnimationFrame(tick)};
+ r.addEventListener('input',()=>{own=true;cancelAnimationFrame(raf);raf=0;set(+r.value)});r.addEventListener('keydown',e=>e.stopPropagation());set(50);
+ window.__wipe=v=>{cancelAnimationFrame(raf);raf=0;set(v)};
+ return{start(){own=false;t0=0;if(reduce)set(50);else if(!raf)raf=requestAnimationFrame(tick)},stop(){cancelAnimationFrame(raf);raf=0}}})();
+
+/* setups */
+const cb=[...document.querySelectorAll('#heads button')],ci=JSON.parse($('cd').textContent);
+const carts=(()=>{let k=0,tm=0;const show=i=>{k=i;cb.forEach((b,j)=>b.classList.toggle('on',i===j));$('hn').textContent=ci[i][0];$('hc').textContent=ci[i][1]};cb.forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(tm);show(i)}));show(0);return{start(){clearInterval(tm);show(0);if(!reduce)tm=setInterval(()=>show((k+1)%cb.length),3400)},stop(){clearInterval(tm)}}})();
+
+/* deck */
+const deck=$('deck'),pn=[...document.querySelectorAll('.panel')],by=n=>pn.findIndex(p=>p.dataset.name===n),acts={[by('Watch it work')]:sim,[by('See the difference')]:wipe,[by('Setups')]:carts};let cur=-1;
+pn.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p.dataset.name);b.addEventListener('click',()=>go(i));$('dots').appendChild(b)});
+const go=i=>{i=Math.max(0,Math.min(pn.length-1,i));deck.scrollTo({top:pn[i].offsetTop,behavior:reduce?'auto':'smooth'})};
+$('next').addEventListener('click',()=>go(cur+1>=pn.length?0:cur+1));
+addEventListener('keydown',e=>{if(document.documentElement.classList.contains('big'))return;const k=e.key,b=e.target.closest&&e.target.closest('button,a');if(k===' '&&b)return;if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}});
+const enter=i=>{if(i===cur)return;if(acts[cur])acts[cur].stop();cur=i;[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('bar').style.width=(i+1)/pn.length*100+'%';$('next').style.opacity=i===pn.length-1?.4:1;$('brand').style.opacity=i===pn.length-1?0:1;pn.forEach(p=>p.classList.remove('in'));pn[i].classList.add('in');if(acts[i])acts[i].start()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enter(pn.indexOf(e.target))}),{root:deck,threshold:.5});pn.forEach(p=>io.observe(p));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sim.draw();if(cur>=0)deck.scrollTop=pn[cur].offsetTop},120)});
+enter(0);
+}
+
+</script>
+<!-- FILM CONTROLS (12/14/2026): every animation plays from one Play button, straight through, like the TTC nail film -->
+<style id="film-ctl">
+.fbig{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
+@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.fstarted .fbig{display:none}
+.fctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(213,184,99,.28);border-top:0;background:#0b0a08;flex-wrap:wrap}
+.fctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.fctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.fctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+html.mini .fctl button{font-size:19px;padding:10px 16px}
+.an [data-an="prev"],.an [data-an="next"]{display:none!important}
+.an .an-dots{pointer-events:none}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 260px) * 1.7778))!important}
+@media (prefers-reduced-motion:reduce){.fbig{animation:none}}
 </style>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
-  var H=document.documentElement;if(!H.classList.contains('mini'))return;
-  /* full screen: the animation is lifted out of the page onto the screen itself, sized to fit, and put back on Close (12/14/2026) */
-  var cur=null;
-  function target(b){var st=b._fsStage,sv=st.tagName.toLowerCase()==='svg'?st:null;
-    if(!sv&&(b.classList.contains('wrap')||st.classList.contains('svgw')||st.classList.contains('an-stage')||st.classList.contains('sim')))sv=st.querySelector('svg');return sv||st}
-  function fit(){var b=cur;if(!b)return;var tg=target(b),isSvg=tg.tagName.toLowerCase()==='svg';
-    b.style.removeProperty('padding-top');tg.style.maxWidth='none';tg.style.maxHeight='none';tg.style.height='';tg.style.width='1000px';
-    var ar=1000/Math.max(1,tg.getBoundingClientRect().height);
-    tg.style.width='4px';if(isSvg)tg.style.height=(4/ar)+'px';
-    var used=0;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;var r=c.getBoundingClientRect();used+=r.height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});
-    var bs=getComputedStyle(b),padV=parseFloat(bs.paddingTop)+parseFloat(bs.paddingBottom),padH=parseFloat(bs.paddingLeft)+parseFloat(bs.paddingRight);
-    var availH=window.innerHeight-padV-used-30,availW=b.clientWidth-padH-2,pw=tg.parentElement&&tg.parentElement!==b?tg.parentElement.getBoundingClientRect().width:0;if(pw>80)availW=Math.min(availW,pw);var w=Math.max(200,Math.min(availW,availH*ar));
-    tg.style.width=w+'px';tg.style.margin='0 auto';tg.style.display='block';if(isSvg)tg.style.height=(w/ar)+'px';var ch=padV;[].forEach.call(b.children,function(c){var cs=getComputedStyle(c);if(cs.position==='fixed'||cs.display==='none')return;ch+=c.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});var left=window.innerHeight-ch;if(left>2)b.style.setProperty('padding-top',(parseFloat(bs.paddingTop)+left/2)+'px','important')}
-  function shut(){var b=cur;if(!b)return;cur=null;b.classList.remove('fsbox');b.style.removeProperty('padding-top');H.classList.remove('fs-on');
-    var tg=target(b);['width','height','maxWidth','maxHeight','margin','display'].forEach(function(k){tg.style[k]=''});
-    if(b._fsPh&&b._fsPh.parentNode){b._fsPh.parentNode.insertBefore(b,b._fsPh);b._fsPh.parentNode.removeChild(b._fsPh)}b._fsPh=null;
-    try{b.scrollIntoView({block:'center'})}catch(e){}}
-  function setup(box,stage,triggers){
-    if(!box||!stage||box._fs)return;box._fs=1;box._fsStage=stage;
-    function open(){if(cur===box)return;shut();var ph=document.createComment('fs');box.parentNode.insertBefore(ph,box);box._fsPh=ph;document.body.appendChild(box);
-      cur=box;box.classList.add('fsbox');H.classList.add('fs-on');box.scrollTop=0;fit();setTimeout(fit,120)}
-    var x=document.createElement('button');x.type='button';x.className='fs-x';x.textContent='✕ Close';box.appendChild(x);
-    var tip=document.createElement('div');tip.className='fs-tip';tip.textContent='Turn the iPad sideways for the biggest view';box.appendChild(tip);
-    var go=document.createElement('button');go.type='button';go.className='fs-go';go.textContent='⤢ Full screen';
-    if(getComputedStyle(stage).position==='static')stage.style.position='relative';stage.appendChild(go);
-    x.addEventListener('click',function(e){e.stopPropagation();shut()});
-    go.addEventListener('click',function(e){e.stopPropagation();open()});
-    stage.addEventListener('click',function(e){if(!e.target.closest('button,a,input'))open()});
-    [].forEach.call(box.querySelectorAll(triggers),function(b){if(b!==x&&b!==go)b.addEventListener('click',open)});
+(function(){
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function bar(){var b=el('div','fctl'),p=el('button','g fplay','▶ Play'),r=el('button','fre','↺ Replay'),s=el('input','fscrub');
+    p.type='button';r.type='button';s.type='range';s.min=0;s.max=1000;s.value=0;s.setAttribute('aria-label','Scrub through the animation');s.addEventListener('keydown',function(e){e.stopPropagation()});
+    b.appendChild(p);b.appendChild(s);b.appendChild(r);return {bar:b,play:p,re:r,scrub:s}}
+  function big(host,attr){var b=el('button','fbig','▶');b.type='button';b.setAttribute('aria-label','Play the animation');if(attr)b.setAttribute('data-an','play');
+    if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(b);return b}
+  /* 1. moving diagrams with step buttons (FibFix, OsteoCrete, Shark Screw, Integrity) */
+  var A=window.SIMAPI,s=document.getElementById('sim');
+  if(A&&A.get&&s){
+    var sim=s.classList.contains('sim')?s:s.closest('.sim'),box=sim.parentElement,hud=box.querySelector('.hud'),c=bar(),bg=big(sim),started=false;
+    box.setAttribute('data-own-snd','1');
+    (hud||sim).insertAdjacentElement('afterend',c.bar);
+    function go(){window.SIMGO=1;started=true;sim.classList.add('fstarted')}
+    function play(){var g=A.get();if(!started||g[0]>=g[1]-.05){A.stop();A.set(0)}go();A.start(true)}
+    bg.onclick=function(e){e.stopPropagation();play()};
+    c.play.onclick=function(){A.running()?A.stop():play()};
+    c.re.onclick=function(){A.stop();A.set(0);go();A.start(true)};
+    c.scrub.oninput=function(){var g=A.get();A.stop();go();A.set(c.scrub.value/1000*g[1])};
+    sim.addEventListener('click',function(e){if(e.target.closest('button'))return;if(!started)play();else c.play.onclick()});
+    var wrap=sim.closest('.wrap');
+    if(wrap)wrap.addEventListener('click',function(e){if(e.target.closest('.sb'))go()},true);
+    setInterval(function(){var g=A.get(),on=A.running();c.play.textContent=on?'❚❚ Pause':(started&&g[0]>=g[1]-.05?'↺ Play again':'▶ Play');if(started)c.scrub.value=Math.round(g[0]/g[1]*1000)},150);
   }
-  [].forEach.call(document.querySelectorAll('.opplayer'),function(p){setup(p,p.querySelector('.opstage'),'.opbig,.opctl button,.opchap button')});
-  [].forEach.call(document.querySelectorAll('.player'),function(p){setup(p,p.querySelector('.stage'),'.big,.ctl button,.chap button')});
-  [].forEach.call(document.querySelectorAll('.an'),function(p){setup(p,p.querySelector('.an-stage,.svgw'),'[data-an="play"],[data-an="replay"],[data-an="next"],.an-big,.rp')});
-  [].forEach.call(document.querySelectorAll('.sim'),function(p){var w=p.closest('.wrap');if(w&&!w.querySelector('.opplayer,.player,.an'))setup(w,p,'.sb,.fplay,.fbig,.fre')});
-  addEventListener('resize',function(){if(cur)setTimeout(fit,60)});
-  addEventListener('orientationchange',function(){if(cur)setTimeout(fit,300)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
-});
+  /* 2. OsteoCrete filler chart */
+  var C=window.CMPAPI,cmp=document.getElementById('cmp');
+  if(C&&cmp){
+    var csim=cmp.closest('.sim'),cc=bar(),cb=big(csim);cc.scrub.style.display='none';
+    csim.insertAdjacentElement('afterend',cc.bar);csim.parentElement.setAttribute('data-own-snd','1');
+    function cgo(){csim.classList.add('fstarted')}
+    cb.onclick=function(e){e.stopPropagation();cgo();C.play(true)};
+    cc.play.onclick=function(){cgo();C.on()?C.pause():C.play(false)};
+    cc.re.onclick=function(){cgo();C.play(true)};
+    csim.addEventListener('click',function(e){if(e.target.closest('button'))return;cc.play.onclick()});
+    setInterval(function(){cc.play.textContent=C.on()?'❚❚ Pause':(C.done()?'↺ Play again':'▶ Play')},150);
+  }
+  /* 3. MagnetOs step players: one button, straight through */
+  var MP=window.MGPLAYERS;
+  if(MP){Object.keys(MP).forEach(function(k){var P=MP[k],b=P.box,w=b.querySelector('.svgw')||b,c=bar(),bg=big(w,true);c.scrub.style.display='none';
+    c.play.setAttribute('data-an','play');c.re.setAttribute('data-an','replay');
+    b.insertAdjacentElement('beforeend',c.bar);
+    [bg,c.play,c.re].forEach(function(x){x.addEventListener('click',function(e){e.stopPropagation()})});
+    function st(){b.classList.add('fstarted')}
+    bg.addEventListener('click',function(){st();P.play()});
+    c.play.addEventListener('click',function(){st();P.playing?P.pause():P.play()});
+    c.re.addEventListener('click',function(){st();P.reset();P.play()});
+    var rp=b.querySelector('.rp');if(rp)rp.style.display='none';
+    setInterval(function(){c.play.textContent=P.playing?'❚❚ Pause':(b.classList.contains('done')?'↺ Play again':'▶ Play')},150)})}
+})();
 </script>
-
-<style id="kx-css">
-/* Kuros training pictures and data (12/14/2026) */
-.kx-gal{display:grid;gap:12px;margin-top:18px}
-.kx-gal.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.kx-gal.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kx-gal.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
-.kx-fig{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#050504;position:relative;cursor:zoom-in}
-.kx-fig img{display:block;width:100%;height:auto;background:#000}
-.kx-fig.fit img{height:clamp(150px,22vh,240px);object-fit:contain}
-.kx-fig figcaption{padding:9px 12px 10px;font-size:13.5px;line-height:1.4;color:#d9d2c3;border-top:1px solid #1d1a14}
-.kx-fig figcaption b{color:var(--gold);display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
-.kx-fig::after{content:"\2922  TAP";position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);color:var(--gold);border:1px solid var(--line);border-radius:14px;padding:4px 9px;font:700 11px Arial;letter-spacing:.12em}
-.kx-big{max-width:1000px;margin:18px auto 0}
-.kx-pill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-.kx-pill div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(160deg,rgba(213,184,99,.12),rgba(18,17,16,.95) 60%)}
-.kx-pill b{display:block;color:var(--gold);font-size:19px;margin-bottom:6px}.kx-pill p{font-size:14.5px;line-height:1.45;color:#e2dccf}
-.kx-stat{display:flex;gap:26px;align-items:flex-end;margin:18px 0 6px;flex-wrap:wrap}
-.kx-stat div{min-width:150px}.kx-stat b{display:block;font-size:clamp(46px,5.4vw,76px);font-weight:800;color:var(--gold);line-height:1}.kx-stat b.dim{color:#bdb3a0}
-.kx-stat span{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:700}
-.kx-bars{margin-top:14px;display:grid;gap:10px;max-width:620px}
-.kx-bar{display:grid;grid-template-columns:120px 1fr 74px;align-items:center;gap:10px;font-size:14px;color:#e2dccf}
-.kx-bar i{display:block;height:26px;border-radius:5px;background:#2b271e;overflow:hidden;position:relative}
-.kx-bar i em{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#9c7f2f,#F1DC9C);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.kx-bar.au i em{background:linear-gradient(90deg,#4f4a40,#a8a090)}
-.kx-bar b{color:var(--gold);font-size:20px}.kx-bar.au b{color:#bdb3a0}
-.panel.in .kx-bar i em{width:var(--w)}
-.kx-case{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(18,17,16,.7);margin-top:14px}
-.kx-case h3{font-size:clamp(20px,2vw,26px);margin-bottom:4px}.kx-case .meta{font-size:13.5px;color:var(--gray);line-height:1.45}
-.kx-case .kx-gal{margin-top:10px}
-.kx-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
-.kx-tab th,.kx-tab td{border-bottom:1px solid #2a261d;padding:7px 8px;text-align:left;color:#e2dccf}.kx-tab th{color:var(--gold);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
-.kx-steps{list-style:none;display:grid;gap:10px;margin-top:14px;counter-reset:k}
-.kx-steps li{position:relative;padding-left:44px;font-size:15px;line-height:1.45;color:#ece6d8;counter-increment:k}
-.kx-steps li::before{content:counter(k);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#000;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
-.kx-steps li b{color:var(--gold)}
-.hart img{display:block;width:100%;height:auto}
-/* viewer */
-.kxlb{position:fixed;inset:0;z-index:3000;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 12px 16px}
-.kxlb.on{display:flex}
-.kxlb img{width:calc(100vw - 24px);height:calc(100svh - 170px);object-fit:contain;display:block}
-.kxlb .c{margin-top:12px;text-align:center;max-width:92vw;color:#ece6d8;font-size:clamp(16px,1.9vw,21px);line-height:1.4}.kxlb .c b{color:var(--gold)}
-.kxlb .x{position:fixed;top:12px;right:14px;background:var(--gold);color:#000;border:0;border-radius:24px;font:800 20px/1 Arial;padding:12px 20px;cursor:pointer}
-.kxlb .nv{position:fixed;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);background:rgba(0,0,0,.6);color:var(--gold);font:800 30px/1 Arial;cursor:pointer}
-.kxlb .pv{left:10px}.kxlb .nx{right:10px}.kxlb .n{position:fixed;top:24px;left:18px;color:var(--gray);font:700 16px Arial;letter-spacing:.16em}
-@media (max-width:900px){.kx-gal.c3,.kx-pill{grid-template-columns:1fr}.kx-gal.c5{grid-template-columns:repeat(2,1fr)}}
-html.mini .kx-gal.c3{grid-template-columns:repeat(3,minmax(0,1fr))}html.mini .kx-gal.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (orientation:portrait){html.mini .kx-gal.c5{grid-template-columns:repeat(3,minmax(0,1fr))}html.mini [data-name="Cases"] .kx-fig.fit img,html.mini [data-name="MTP case"] .kx-fig.fit img{height:20vh}}
-html.mini .kx-fig figcaption{font-size:19px}html.mini .kx-fig figcaption b{font-size:16px}
-html.mini .kx-pill b{font-size:26px}html.mini .kx-pill p{font-size:20px}
-html.mini .kx-stat span{font-size:17px}html.mini .kx-bar{font-size:19px;grid-template-columns:150px 1fr 90px}html.mini .kx-bar b{font-size:26px}
-html.mini .kx-case h3{font-size:30px}html.mini .kx-case .meta{font-size:19px}
-html.mini .kx-tab{font-size:19px}html.mini .kx-tab th{font-size:15px}
-html.mini .kx-steps li{font-size:20px;padding-left:52px}html.mini .kx-steps li::before{width:36px;height:36px;font-size:19px}
-html.mini .kx-fig.fit img{height:clamp(150px,22vh,280px)}
-html.mini [data-name="Cases"] .kx-fig.fit img{height:clamp(200px,33vh,420px)}html.mini [data-name="MTP case"] .kx-fig.fit img{height:clamp(200px,29vh,420px)}
-html.mini [data-name="Up close"] .kx-big{max-width:1000px}
-html.mini [data-name="Technique"] .kx-fig.fit img{height:clamp(120px,19vh,240px)}
-html.mini [data-name="Technique"] .kx-steps{gap:7px}html.mini [data-name="Technique"] .kx-steps li{font-size:18px}
-html.mini [data-name="Technique"] .kx-tab td{padding:4px 8px;font-size:16px}
-html.mini [data-name="Up close"] .kx-big{max-width:900px}
-@media (orientation:landscape){html.mini .hart{width:40%;top:12%}html.mini .hero .eyebrow{max-width:54%}}
-html.mini .kx-fig::after{font-size:14px;padding:6px 11px}
-</style><style id="o3-css">
-.o3-logos{display:flex;align-items:center;gap:22px;margin-bottom:28px;flex-wrap:wrap}.o3-logos .lt{height:clamp(78px,10vw,120px)}.o3-logos .x{color:var(--gold);font-size:28px}
-.o3-logos .pl.sp img{height:clamp(44px,5.4vw,68px)}.o3-cob{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:24px}.o3-cob .x{color:var(--gold);font-size:30px}.o3-cob .pl{background:#fff;border-radius:12px;padding:14px 20px}.o3-cob .pl img{height:clamp(48px,6vw,74px);display:block}.o3-logos .pl{background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:16px;align-items:center}.o3-logos .pl img{height:clamp(26px,3vw,38px);display:block}
-.hero h1{font-size:clamp(60px,9vw,138px)}
-.hsys{position:absolute;right:4%;top:12%;height:76%;z-index:1;opacity:0;transform:translateX(40px);transition:opacity 1.3s .9s,transform 1.3s .9s;filter:drop-shadow(0 30px 60px rgba(213,184,99,.18))}
-.hero.in .hsys{opacity:1;transform:none}
-@media (max-width:900px){.hsys{position:relative;height:auto;width:60%;right:auto;top:auto;margin:20px auto 0;display:block}}
-.o3-grid{display:grid;gap:14px;margin-top:20px}.o3-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.o3-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.o3-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:linear-gradient(160deg,rgba(213,184,99,.1),rgba(18,17,16,.95) 60%)}
-.o3-card .k{font-size:11.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;text-transform:uppercase}
-.o3-card h3{font-size:clamp(19px,1.8vw,24px);margin:6px 0 8px;line-height:1.15}
-.o3-card p,.o3-card li{font-size:14.5px;line-height:1.45;color:#e2dccf}.o3-card ul{list-style:none;display:grid;gap:6px}.o3-card li{padding-left:16px;position:relative}.o3-card li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.o3-path{display:grid;gap:14px;margin-top:20px}
-.o3-row{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(18,17,16,.7)}
-.o3-row .lab{font-size:12px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;margin-bottom:8px}
-.o3-row.bad .lab{color:#c98b7a}.o3-row.good .lab{color:var(--gold)}
-.o3-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.o3-steps div{border-radius:10px;padding:10px 12px;background:#0c0b09;border:1px solid #2a261d;font-size:14px;line-height:1.35;color:#e2dccf;position:relative;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
-.o3-steps div b{display:block;font-size:15.5px;color:#fff;margin-bottom:2px}
-.o3-row.good .o3-steps div{border-color:rgba(213,184,99,.45);background:linear-gradient(160deg,rgba(213,184,99,.14),#0c0b09 70%)}
-.o3-row.good .o3-steps div b{color:var(--gold-hi)}
-.panel.in .o3-steps div{opacity:1;transform:none}
-.panel.in .o3-steps div:nth-child(2){transition-delay:.25s}.panel.in .o3-steps div:nth-child(3){transition-delay:.5s}.panel.in .o3-steps div:nth-child(4){transition-delay:.75s}
-.panel.in .o3-row.good .o3-steps div{transition-delay:1.1s}.panel.in .o3-row.good .o3-steps div:nth-child(2){transition-delay:1.35s}.panel.in .o3-row.good .o3-steps div:nth-child(3){transition-delay:1.6s}.panel.in .o3-row.good .o3-steps div:nth-child(4){transition-delay:1.85s}
-.o3-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.o3-spec div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#0d0c0a}
-.o3-spec b{display:block;color:var(--gold);font-size:clamp(22px,2.4vw,32px);font-weight:800;line-height:1.05}
-.o3-spec i{display:block;font-style:normal;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);font-weight:700;margin:4px 0 6px}
-.o3-spec p{font-size:14px;line-height:1.42;color:#e2dccf}
-.o3-tab{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
-.o3-tab th,.o3-tab td{border-bottom:1px solid #2a261d;padding:9px 10px;text-align:center;color:#e2dccf}.o3-tab th{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase}.o3-tab td:first-child,.o3-tab th:first-child{text-align:left}
-.o3-tab td b{color:var(--gold);font-size:18px}
-.o3-big{font-size:clamp(46px,5.6vw,80px);font-weight:800;color:var(--gold);line-height:1}
-.o3-acc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
-.o3-acc .kx-fig{background:#fff;cursor:zoom-in}.o3-acc .kx-fig img{height:clamp(130px,22vh,250px);object-fit:contain;background:#fff;padding:10px}
-.o3-acc .kx-fig figcaption{background:#0d0c0a}
-.o3-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
-.o3-doc{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#0d0c0a;text-decoration:none;color:#fff}
-.o3-doc .ic{flex:none;width:54px;height:66px;border-radius:6px;background:var(--gold);color:#000;font:800 14px Arial;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;position:relative}
-.o3-doc .ic::before{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 14px 14px 0;border-color:transparent #000 transparent transparent;opacity:.25}
-.o3-doc b{display:block;font-size:17px;margin-bottom:3px}.o3-doc span{font-size:13.5px;color:var(--gray);line-height:1.4}.o3-doc em{font-style:normal;color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.1em;margin-left:auto;flex:none}
-.o3-xr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
-.o3-xr .kx-fig img{height:clamp(170px,34vh,380px);object-fit:cover}
-/* film */
-.player{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#050504;position:relative}
-.player .stage{position:relative}.player svg{display:block;width:100%;height:auto}
-.player .big{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
-.player.started .big{display:none}
-@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
-.player .pcap{min-height:3.2em;padding:12px 16px;font-size:16px;line-height:1.45;color:#ece6d8;border-top:1px solid #1d1a14}.player .pcap b{color:var(--gold)}
-.player .ctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #1d1a14;background:#0b0a08}
-.player .ctl button{background:#000;border:1px solid var(--line);color:#fff;padding:8px 14px;font:800 15px Arial;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.player .ctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
-.player .ctl input{flex:1;accent-color:#D5B863}
-.player .ctl .tm{font:700 13px Arial;color:var(--gray);min-width:52px;text-align:right}
-@media (max-width:900px){.o3-grid.c2,.o3-grid.c3,.o3-spec,.o3-docs{grid-template-columns:1fr}.o3-steps{grid-template-columns:1fr 1fr}.o3-acc{grid-template-columns:repeat(2,1fr)}.o3-xr{grid-template-columns:1fr}}
-[data-name="Technology"] .o3-spec{grid-template-columns:repeat(2,minmax(0,1fr))}
-/* iPad mini */
-.o3-fw{max-width:1100px;margin:18px auto 0}
-html.mini .o3-fw{max-width:min(1100px,calc((100svh - 410px) * 1.7778 + 2px))}
-.o3-tall img{max-height:58vh;width:auto!important;margin:0 auto;background:#fff}.o3-tall{background:#fff}.o3-tall figcaption{background:#0d0c0a}
-html.mini [data-name="Technology"] .two{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)}html.mini [data-name="Technology"] .o3-spec{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}html.mini [data-name="Technology"] .o3-spec div{padding:8px 12px}html.mini [data-name="Technology"] .o3-spec b{font-size:25px}html.mini [data-name="Technology"] .o3-spec p{font-size:15px}html.mini [data-name="Technology"] .lede{font-size:19px}
-html.mini .o3-xr .kx-fig img{height:clamp(170px,30vh,380px)}
-html.mini [data-name="How to buy"] .kx-steps li{font-size:17px}html.mini [data-name="How to buy"] .o3-card li{font-size:17px}
-html.mini [data-name="Economics"] .o3-card p,html.mini [data-name="Economics"] .o3-card li{font-size:17px}
-html.mini .lotus .lbig{height:150px}html.mini [data-name="Economics"] .lede,html.mini [data-name="2D vs 3D"] .lede{font-size:19px}html.mini [data-name="Economics"] .note{font-size:16px!important}html.mini .lotus .fine{font-size:14px}
-html.mini .o3-card p,html.mini .o3-card li{font-size:19px}html.mini .o3-card h3{font-size:27px}html.mini .o3-card .k{font-size:15px}
-html.mini .o3-steps div{font-size:17px}html.mini .o3-steps div b{font-size:19px}html.mini .o3-row .lab{font-size:15px}
-html.mini .o3-spec p{font-size:17px}html.mini .o3-spec i{font-size:14px}html.mini .o3-spec b{font-size:34px}
-html.mini .o3-tab{font-size:19px}html.mini .o3-tab th{font-size:15px}html.mini .o3-tab td b{font-size:23px}
-html.mini .o3-doc b{font-size:22px}html.mini .o3-doc span{font-size:17px}html.mini .o3-doc em{font-size:16px}
-html.mini .player .pcap{font-size:22px}html.mini .player .ctl button{font-size:19px;padding:10px 16px}html.mini .player .ctl .tm{font-size:16px}
-html.mini .o3-grid.c2,html.mini .o3-grid.c3,html.mini .o3-spec,html.mini .o3-docs{grid-template-columns:repeat(2,minmax(0,1fr))}
-html.mini .o3-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}html.mini .o3-spec{grid-template-columns:repeat(3,minmax(0,1fr))}
-html.mini .o3-steps{grid-template-columns:repeat(4,minmax(0,1fr))}html.mini .o3-xr{grid-template-columns:repeat(3,minmax(0,1fr))}
-html.mini .o3-acc{grid-template-columns:repeat(5,minmax(0,1fr))}
-html.mini .fsbox.player svg{width:min(100%,calc((100svh - 230px) * 1.7778))!important;margin:0 auto}
-@media (orientation:portrait){html.mini .o3-acc{grid-template-columns:repeat(3,minmax(0,1fr))}html.mini .o3-spec{grid-template-columns:repeat(2,minmax(0,1fr))}html.mini .o3-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.player .big{animation:none}}
-</style></head><body>
-<div id="top"><a href="../index.html">&#8249; Brochures</a></div><nav id="nav"></nav>
-<main id="deck">
-<section class="panel hero" data-name="Home"><div class="vig"></div><div class="wrap">
-<div class="o3-logos"><img src="img/lotus.png" alt="Lotus Medical" class="lt"><span class="x">&times;</span><span class="pl sp"><img src="img/spartan_logo.webp" alt="Spartan Medical"></span></div>
-<div class="eyebrow">Adaptix Ortho350 · Point-of-care 3D imaging · VA and DoD</div>
-<h1>Ortho<span class="gold">350</span></h1>
-<p class="tag">Beyond X-ray. Before CT. 3D digital tomosynthesis for the extremities, in the exam room.</p>
-<div class="stats"><div><b>&lt;20 s</b><span>full 3D sweep</span></div><div><b>16 &times; 24 cm</b><span>flat panel detector</span></div><div><b>$165K</b><span>base federal system price</span></div></div>
-<div class="cue">Scroll <span>&#8595;</span></div></div><img class="hsys" src="img/sys_stand.webp" alt="Adaptix Ortho350 imaging system"></section>
-
-<section class="panel" data-name="Watch it work"><div class="wrap">
-<div class="eyebrow">2D stacks the anatomy. The Ortho350 slices it.</div><h2>Watch it <span class="gold">work.</span></h2>
-<div class="o3-fw"><div class="player" id="o3film"><div class="stage"><svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Arial,Helvetica,sans-serif">
-<defs>
-<linearGradient id="otop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
-<linearGradient id="oscan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D5B863" stop-opacity="0"/><stop offset=".5" stop-color="#F1DC9C" stop-opacity=".9"/><stop offset="1" stop-color="#D5B863" stop-opacity="0"/></linearGradient>
-<clipPath id="owipe"><rect id="wiperect" x="0" y="0" width="0" height="720"/></clipPath>
-</defs>
-<rect width="1280" height="720" fill="#000"/>
-<g id="z1">
- <image id="x2d" href="img/xr_2d_elbow.jpg" x="329.6" y="90" width="620.8" height="600" preserveAspectRatio="none"/>
- <g clip-path="url(#owipe)"><image id="x3d" href="img/xr_3d_elbow.jpg" x="363.5" y="119.9" width="572.1" height="563" preserveAspectRatio="none"/></g>
- <rect id="scan" x="0" y="90" width="26" height="600" fill="url(#oscan)" opacity="0"/>
-</g>
-<image id="xw" href="img/xr_3d_wrist.jpg" x="269" y="120" width="742" height="560" preserveAspectRatio="none" opacity="0"/>
-<image id="dev" href="img/sys_orbis.jpg" x="60" y="140" width="262" height="519" preserveAspectRatio="xMidYMid meet" opacity="0"/>
-<rect width="1280" height="170" fill="url(#otop)"/>
-<text x="40" y="52" fill="#D5B863" font-size="17" font-weight="700" letter-spacing="4">ADAPTIX ORTHO350 · POINT-OF-CARE 3D</text>
-<text id="ttl" x="40" y="96" fill="#fff" font-size="40" font-weight="800"></text>
-<g id="tag2d" opacity="0"><rect x="980" y="560" width="250" height="40" rx="6" fill="#000" opacity=".75" stroke="#6d675b"/><text x="1105" y="587" text-anchor="middle" fill="#ece6d8" font-size="17" font-weight="700" letter-spacing="2">CONVENTIONAL 2D</text></g>
-<g id="tag3d" opacity="0"><rect x="980" y="560" width="250" height="40" rx="6" fill="#000" opacity=".75" stroke="#D5B863"/><text x="1105" y="587" text-anchor="middle" fill="#D5B863" font-size="17" font-weight="700" letter-spacing="2">ORTHO350 · 3D SLICE</text></g>
-<g id="ring2d" opacity="0"><ellipse cx="707" cy="392" rx="92" ry="92" fill="none" stroke="#e6b4a6" stroke-width="3" stroke-dasharray="9 7"/><text x="820" y="300" fill="#e6b4a6" font-size="20" font-weight="700">Joint surfaces</text><text x="820" y="326" fill="#e6b4a6" font-size="20" font-weight="700">lost in the overlap</text></g>
-<g id="call3d" opacity="0" font-size="19" font-weight="700" fill="#F1DC9C">
- <line x1="760" y1="352" x2="990" y2="250" stroke="#D5B863" stroke-width="2"/><circle cx="760" cy="352" r="6" fill="#D5B863"/><text x="1000" y="256">Joint surfaces</text>
- <line x1="560" y1="420" x2="990" y2="330" stroke="#D5B863" stroke-width="2"/><circle cx="560" cy="420" r="6" fill="#D5B863"/><text x="1000" y="336">Trabecular detail</text>
- <line x1="760" y1="505" x2="990" y2="410" stroke="#D5B863" stroke-width="2"/><circle cx="760" cy="505" r="6" fill="#D5B863"/><text x="1000" y="416">Cortical margins</text>
-</g>
-<g id="hud" opacity="0"><text x="1000" y="280" fill="#a39b8b" font-size="16" letter-spacing="2">3D SWEEP</text>
- <text id="clk" x="1000" y="345" fill="#D5B863" font-size="66" font-weight="800">0 s</text>
- <text x="1000" y="380" fill="#ece6d8" font-size="18">MultiSweepDT™: many</text><text x="1000" y="404" fill="#ece6d8" font-size="18">angles, one sweep,</text><text x="1000" y="428" fill="#ece6d8" font-size="18">under 20 seconds</text></g>
-<g id="hudw" opacity="0" font-size="19" fill="#ece6d8"><rect x="1018" y="230" width="236" height="200" rx="10" fill="#000" opacity=".72" stroke="#D5B863" stroke-opacity=".5"/>
- <text x="1036" y="270" fill="#D5B863" font-weight="700" font-size="17" letter-spacing="2">WRIST · 3D SLICE</text><text x="1036" y="306">Carpal rows,</text><text x="1036" y="332">sectioned, not</text><text x="1036" y="358">stacked. Occult</text><text x="1036" y="384">fracture queries</text><text x="1036" y="410">on the first visit.</text></g>
-<g id="s4" opacity="0"><rect width="1280" height="720" fill="#000" opacity=".9"/>
- <g font-size="19" fill="#ece6d8"><text x="90" y="230" fill="#c98b7a" font-size="18" font-weight="700" letter-spacing="3">TODAY</text>
-  <rect x="90" y="248" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="110" y="282">2D inconclusive</text>
-  <rect x="380" y="248" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="400" y="282">Referral out</text><text x="400" y="308" fill="#a39b8b" font-size="16">community care / CT queue</text>
-  <rect x="670" y="248" width="250" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="690" y="282">Weeks later</text><text x="690" y="308" fill="#a39b8b" font-size="16">travel paid, episode bought</text>
-  <rect x="960" y="248" width="230" height="80" rx="10" fill="#1a1210" stroke="#5a3a32"/><text x="980" y="282">Delayed decision</text><text x="980" y="308" fill="#a39b8b" font-size="16">duty days lost</text></g>
- <line id="strike" x1="80" y1="288" x2="80" y2="288" stroke="#c98b7a" stroke-width="5"/>
- <g id="pgood" opacity="0" font-size="19" fill="#fff"><text x="90" y="410" fill="#D5B863" font-size="18" font-weight="700" letter-spacing="3">WITH THE ORTHO350</text>
-  <rect x="90" y="428" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="110" y="462">2D inconclusive</text>
-  <rect x="380" y="428" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="400" y="462">Ortho350 3D</text><text x="400" y="488" fill="#F1DC9C" font-size="16">under 20 s, in the room</text>
-  <rect x="670" y="428" width="250" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="690" y="462">Same visit</text><text x="690" y="488" fill="#F1DC9C" font-size="16">3D read and decision</text>
-  <rect x="960" y="428" width="230" height="80" rx="10" fill="#211b10" stroke="#D5B863"/><text x="980" y="462">Decided today</text><text x="980" y="488" fill="#F1DC9C" font-size="16">care stays in system</text></g>
-</g>
-<g id="s5" opacity="0"><rect width="1280" height="720" fill="#000" opacity=".78"/>
- <text x="640" y="320" text-anchor="middle" fill="#fff" font-size="64" font-weight="800">BEYOND X-RAY.</text>
- <text x="640" y="398" text-anchor="middle" fill="#D5B863" font-size="64" font-weight="800">BEFORE CT.</text>
- <text x="640" y="452" text-anchor="middle" fill="#a39b8b" font-size="20" letter-spacing="3">THE ANSWER, IN THE ROOM</text></g>
-<text x="1240" y="706" text-anchor="end" fill="#6d675b" font-size="13">Clinical images: Adaptix / Spartan Medical customer brochure</text>
-</svg><button class="big" type="button" aria-label="Play">&#9654;</button></div><div class="pcap"></div><div class="ctl"><button class="g" data-p type="button">&#9654; Play</button><button data-r type="button">&#8635; Replay</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub"><span class="tm">0:00</span></div></div></div></div></section>
-
-<section class="panel" data-name="2D vs 3D"><div class="wrap">
-<div class="eyebrow">See what 2D can't show</div><h2>Same anatomy. <span class="gold">Same visit.</span></h2>
-<p class="lede">Superimposition is the limit of every plain radiograph. The Ortho350 reconstructs the anatomy in slices, the same principle as CT, delivered in the exam room.</p>
-<div class="o3-xr"><figure class="kx-fig"><img src="img/xr_2d_elbow.jpg" alt="Conventional 2D" loading="lazy" data-cap="Conventional 2D" data-sub="Elbow. Structures compressed into one plane."><figcaption><b>Conventional 2D</b>Elbow. Structures compressed into one plane.</figcaption></figure><figure class="kx-fig"><img src="img/xr_3d_elbow.jpg" alt="Ortho350 3D slice" loading="lazy" data-cap="Ortho350 3D slice" data-sub="Same elbow. Trabecular detail, margins and joint surfaces resolved."><figcaption><b>Ortho350 3D slice</b>Same elbow. Trabecular detail, margins and joint surfaces resolved.</figcaption></figure><figure class="kx-fig"><img src="img/xr_3d_wrist.jpg" alt="Ortho350 3D · wrist" loading="lazy" data-cap="Ortho350 3D · wrist" data-sub="The carpus, unstacked. Sectional views through the carpal rows."><figcaption><b>Ortho350 3D · wrist</b>The carpus, unstacked. Sectional views through the carpal rows.</figcaption></figure></div>
-<p class="note">Images: Adaptix / Spartan Medical customer brochure. The scaphoid is the most commonly missed fracture in the emergency pathway.</p></div></section>
-
-<section class="panel" data-name="The pathway"><div class="wrap">
-<div class="eyebrow">The pathway</div><h2>Rethink <span class="gold">the referral out.</span></h2>
-<p class="lede">For VA, an inconclusive extremity film often becomes a community care referral: a purchased episode, travel reimbursement and weeks before a decision. For DoD, it becomes duty days lost.</p>
-<div class="o3-path">
-<div class="o3-row bad"><div class="lab">Today</div><div class="o3-steps"><div><b>Presentation</b>2D inconclusive</div><div><b>Referral out</b>Community care or CT queue</div><div><b>Weeks later</b>Episode purchased, travel paid</div><div><b>Disposition</b>Delayed, duty days lost</div></div></div>
-<div class="o3-row good"><div class="lab">With the Ortho350</div><div class="o3-steps"><div><b>Presentation</b>2D inconclusive</div><div><b>Ortho350 3D</b>Under 20 s, on site</div><div><b>Same visit</b>3D read and decision</div><div><b>Disposition</b>Today, inside the system</div></div></div>
-</div></div></section>
-
-<section class="panel" data-name="Two starting points"><div class="wrap">
-<div class="eyebrow">Sixty miles away or one floor down</div><h2>Two starting points. <span class="gold">One logic.</span></h2>
-<div class="o3-grid c2">
-<div class="o3-card"><div class="k">No sectional imaging on site · CBOCs, clinics, smaller MTFs</div><h3>The access case</h3><ul><li>The inconclusive film becomes a community care referral, a travel claim and weeks of delay.</li><li>The Ortho350 resolves it in the same visit, in the same exam room.</li><li>Fewer purchased episodes and travel reimbursements; fewer veterans lost between consult and appointment.</li></ul></div>
-<div class="o3-card"><div class="k">CT or MRI on site · VA Medical Centers, large MTFs</div><h3>The capacity and stewardship case</h3><ul><li>Having a scanner is not having a slot. Extremity cases come off the CT queue.</li><li>Serial fracture follow-up at radiograph-comparable dose instead of repeat CT.</li><li>Weightbearing 3D of knees, ankles and feet, which fixed CT largely cannot provide.</li></ul></div>
-</div>
-<p class="note">The Ortho350 complements CT and MRI and never replaces them where clinically indicated. Referral for sectional imaging remains a clinical judgement, made with radiology.</p></div></section>
-
-<section class="panel" data-name="Technology"><div class="wrap two flip"><div class="copy">
-<div class="eyebrow">The technology</div><h2>Engineered, <span class="gold">not adapted.</span></h2>
-<p class="lede">A ground-up 3D digital tomosynthesis platform with a proprietary multi-emitter source. Installed in days on standard wall power, with minimal shielding.</p>
-<div class="o3-spec">
-<div><b>MultiSweepDT&trade;</b><i>Multi-directional</i><p>Acquires from an array of angles, not a single line.</p></div>
-<div><b>15 s</b><i>Turbo DT Recon</i><p>First slices in seconds; full dataset within 15 seconds.</p></div>
-<div><b>98 &micro;m</b><i>16 &times; 24 cm panel</i><p>High resolution in both 2D and 3D.</p></div>
-<div><b>Low dose</b><i>2D-comparable</i><p>3D datasets at plain-radiograph dose, a fraction of CT.</p></div>
-<div><b>Weightbearing</b><i>Knees, ankles, feet</i><p>Optional stands show alignment as the patient stands.</p></div>
-<div><b>DICOM</b><i>RIS and PACS</i><p>Native connectivity with structured dose reporting.</p></div>
-</div></div><div class="copy"><figure class="kx-fig o3-tall"><img src="img/sys_orbis.jpg" alt="Ortho350 on the Orbis cart" loading="lazy" data-cap="Ortho350 on the Orbis cart" data-sub="Cart-mobile, shared across ED, clinic and outpatient."><figcaption><b>Ortho350 on the Orbis cart</b>Cart-mobile, shared across ED, clinic and outpatient.</figcaption></figure></div></div></section>
-
-<section class="panel" data-name="Where it fits"><div class="wrap">
-<div class="eyebrow">Where it fits</div><h2>Built for <span class="gold">the mission.</span></h2>
-<div class="o3-grid c3">
-<div class="o3-card"><div class="k">VA Medical Centers</div><h3>ED, urgent care, ortho and podiatry</h3><ul><li>Occult fracture confidence, disposition in the same visit</li><li>Serial 3D healing and hardware checks without CT slots</li><li>Weightbearing 3D of knees, ankles and feet</li></ul></div>
-<div class="o3-card"><div class="k">CBOCs</div><h3>Advanced imaging where veterans live</h3><ul><li>Fewer community care referrals and travel claims</li><li>Deploys in an exam room: standard power, no construction</li></ul></div>
-<div class="o3-card"><div class="k">DoD MTFs and clinics</div><h3>Readiness</h3><ul><li>Faster return-to-duty decisions for MSK injuries</li><li>On-site 3D for sports medicine, PT and orthopedics</li><li>Compact, low-power, one asset across departments</li></ul></div>
-</div></div></section>
-
-<section class="panel" data-name="Economics"><div class="wrap two"><div class="copy">
-<div class="eyebrow">The economics</div><h2>The avoided <span class="gold">referral.</span></h2>
-<p class="lede">In an integrated system the value isn't a billing code. It is every purchased episode, travel reimbursement and repeat visit that never happens.</p>
-<table class="o3-tab"><tr><th>Avoided referrals / month</th><th>10</th><th>20</th><th>30</th></tr>
-<tr><td>@ $500 per episode</td><td>33.0 mo</td><td>16.5 mo</td><td><b>11.0 mo</b></td></tr>
-<tr><td>@ $750 per episode</td><td>22.0 mo</td><td><b>11.0 mo</b></td><td><b>7.3 mo</b></td></tr></table>
-<p class="note">Illustrative months to recover the $165,000 base price from avoided referral spend alone. Spartan and Adaptix build the analysis on each facility's own community care, travel and access data.</p>
-</div><div class="copy">
-<div class="o3-card"><div class="k">The VA facility threshold</div><div class="o3-big">~$230K</div><p style="margin-top:8px">Fully configured with the Orbis cart and a four-year extended warranty, the all-in five-year cost of ownership comes to about $230,000. Under $250,000, a VA purchase can typically be approved at facility level, with no referral up to the VISN.</p></div>
-<div class="o3-card" style="margin-top:14px"><div class="k">Costs never incurred</div><ul><li>No shielded-room build</li><li>No electrical works; installed in days</li><li>No new footprint; cart-mobile between clinics</li><li>No CT-class service economics</li></ul></div>
-</div></div></section>
-
-<section class="panel" data-name="How to buy"><div class="wrap two"><div class="copy">
-<div class="eyebrow">Contracting</div><h2>The Veterans <span class="gold">First route.</span></h2>
-<p class="lede">The Ortho350 reaches VA and DoD exclusively through Spartan Medical, a VIP-listed Service-Disabled Veteran-Owned Small Business founded in 2008.</p>
-<div class="o3-card" style="margin-top:16px"><div class="k">Why SDVOSB status matters</div><ul><li>Veterans First Contracting Program, 38 U.S.C. &sect; 8127</li><li>The Rule of Two, affirmed by the Supreme Court in Kingdomware (2016)</li><li>Supports the facility's small business and SDVOSB spend goals</li><li>UK-manufactured: a designated country under the Trade Agreements Act</li></ul></div>
-</div><div class="copy">
-<div class="o3-card"><div class="k">Getting started</div><ol class="kx-steps"><li><b>Map the referrals.</b> Community care extremity volume and travel spend (VA); MSK referral pattern and duty days (DoD).</li><li><b>Engage Spartan Medical.</b> Quotation from the $165,000 base price and the current contract vehicle.</li><li><b>Site check.</b> Room, power and shielding, typically a same-day assessment.</li><li><b>Demonstration.</b> On-site demo and staff training with Spartan and Adaptix.</li></ol></div>
-<p class="note">Spartan Medical, Inc. · Gaithersburg, MD · (888) 240-8091 · CAGE 65VT5. Contract vehicles and pricing are subject to change; confirm with Spartan Medical. No endorsement by the U.S. Government, VA or DoD is implied.</p>
-</div></div></section>
-
-<section class="panel" data-name="Accessories"><div class="wrap">
-<div class="eyebrow">Accessories · sold separately</div><h2>Put it <span class="gold">where the patient is.</span></h2>
-<div class="o3-acc"><figure class="kx-fig"><img src="img/orbis.webp" alt="Orbis positioning cart" loading="lazy" data-cap="Orbis positioning cart" data-sub="AD01-0901. Height 140 to 880 mm, 90&deg; rotation, lockable wheels."><figcaption><b>Orbis positioning cart</b>AD01-0901. Height 140 to 880 mm, 90&deg; rotation, lockable wheels.</figcaption></figure><figure class="kx-fig"><img src="img/rise.webp" alt="Rise adjustable cart" loading="lazy" data-cap="Rise adjustable cart" data-sub="AD01-0904. Hydraulic foot pump, 650 to 900 mm, tool-free mount."><figcaption><b>Rise adjustable cart</b>AD01-0904. Hydraulic foot pump, 650 to 900 mm, tool-free mount.</figcaption></figure><figure class="kx-fig"><img src="img/invar.webp" alt="Invar fixed-height cart" loading="lazy" data-cap="Invar fixed-height cart" data-sub="AD01-0905. Ordered 650 to 900 mm in 50 mm steps."><figcaption><b>Invar fixed-height cart</b>AD01-0905. Ordered 650 to 900 mm in 50 mm steps.</figcaption></figure><figure class="kx-fig"><img src="img/wb_lat.webp" alt="Weightbearing stands" loading="lazy" data-cap="Weightbearing stands" data-sub="AD02-3196 / 3197. Lateral and DP/AP foot and ankle, to 253 lb."><figcaption><b>Weightbearing stands</b>AD02-3196 / 3197. Lateral and DP/AP foot and ankle, to 253 lb.</figcaption></figure><figure class="kx-fig"><img src="img/vision.webp" alt="Vision control PC cart" loading="lazy" data-cap="Vision control PC cart" data-sub="AD01-0903. Display and keyboard on one mobile station."><figcaption><b>Vision control PC cart</b>AD01-0903. Display and keyboard on one mobile station.</figcaption></figure></div></div></section>
-
-<section class="panel" data-name="Documents"><div class="wrap">
-<div class="eyebrow">Ortho350 documents</div><h2>The full set, <span class="gold">one tap away.</span></h2>
-<div class="o3-docs">
-<a class="o3-doc" href="docs/Ortho350-VA-DoD-Brochure.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Ortho350 VA / DoD Brochure</b><span>Customer leave-behind, 8 pages. Pathway, economics, contracting, evidence, technology.</span></span><em>OPEN</em></a>
-<a class="o3-doc" href="docs/Adaptix-Accessories-Brochure.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Adaptix Accessories Brochure</b><span>Orbis, Rise and Invar carts, weightbearing stands, Vision PC cart. 7 pages.</span></span><em>OPEN</em></a>
-<a class="o3-doc" href="docs/Ortho350-Capability-Overview-Walter-Reed.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Ortho350 Capability Overview</b><span>One page, prepared for Walter Reed National Military Medical Center, September 2026.</span></span><em>OPEN</em></a>
-<a class="o3-doc" href="docs/Spartan-Medical-Capability-Statement.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Spartan Medical Capability Statement</b><span>SDVOSB profile, contract vehicles and codes. Rev G, May 2026.</span></span><em>OPEN</em></a>
-</div>
-<p class="note">The Spartan Federal Sales Playbooks and Federal FAQ are marked internal and not for external distribution. They are kept in the Spartan folder on Scott's computer, not in this app.</p></div></section>
-
-<section class="panel lotus" data-name="Lotus Medical"><div class="wrap center">
-<div class="o3-cob"><img src="img/lotus.png" alt="Lotus Medical" class="lbig" style="margin:0"><span class="x">&times;</span><span class="pl"><img src="img/spartan_logo.webp" alt="Spartan Medical"></span></div>
-<h2>Lotus Medical and Spartan Medical. <span class="gold">In the room for the veteran.</span></h2>
-<p class="lede c">A Northeast Ohio company that brings the Ortho350 to the clinic for a demonstration, knows the technology behind it, and answers every question with the facts as they stand.</p>
-<div class="contact"><div><b>Scott Stojetz</b><span>Owner, Lotus Medical</span><span style="display:block">Principal, Spartan Medical</span></div><div><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a><a href="tel:+15133176971">(513) 317-6971</a></div></div>
-<p class="tagl">Integrity First. Patient First. Always.</p>
-<p class="fine" style="margin:24px auto 0">Adaptix Ortho350: FDA cleared (December 2025). Supplied to VA and DoD exclusively through Spartan Medical, Inc., an independent SDVOSB. Pricing shown is the base federal system price; configured quotations are higher. Avoided-cost figures are illustrative and should be validated against each facility's own data. The Ortho350 supports clinical decisions at the point of care; referral for CT or MRI remains the treating physician's judgement. Nothing here constitutes an endorsement by the U.S. Government, VA or DoD.</p>
-</div></section>
-</main>
-<script>(function(){
-var P=document.getElementById('o3film'),svg=P.querySelector('svg'),cap=P.querySelector('.pcap'),bp=P.querySelector('[data-p]'),br=P.querySelector('[data-r]'),sc=P.querySelector('input'),tm=P.querySelector('.tm'),big=P.querySelector('.big');
-var D=32,t=0,run=false,last=0;function $(id){return svg.querySelector('#'+id)}
-var CAPS=[[0,'A plain film compresses the elbow into <b>one plane</b>. Bone overlaps bone, and the joint surfaces blur in the stack.'],
-[6.5,'The Ortho350 acquires from <b>an array of angles in one sweep</b>, <b>MultiSweepDT™</b>, in under 20 seconds, in the exam room.'],
-[12.5,'<b>Same elbow, same visit.</b> One reconstructed 3D slice, the same sectional principle as CT.'],
-[16.5,'<b>Trabecular detail, cortical margins and joint surfaces</b>, resolved. Full dataset within 15 seconds, at dose comparable to a plain film.'],
-[20.5,'The wrist: <b>eight carpal bones that overlap on every plain film</b>, sectioned. The scaphoid is the most commonly missed fracture in the emergency pathway.'],
-[25,'Today an inconclusive film becomes a <b>referral out</b>. With the Ortho350, the answer comes <b>in the same visit</b>.'],
-[29.5,'<b>Beyond X-ray. Before CT.</b>']];
-var TT=[[0,'2D: everything in one plane.'],[6.5,'Many angles. One sweep.'],[12.5,'Same elbow. Sliced.'],[20.5,'The carpus, unstacked.'],[25,'Keep the answer in the room.']];
-function cl(v){return v<0?0:v>1?1:v}function ease(v){v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2}
-function fade(a,b,c,d){return ease((t-a)/(b-a))*(1-ease((t-c)/(d-c)))}
-function zoomG(id,cx,cy,s){$(id).setAttribute('transform','translate('+cx+' '+cy+') scale('+s+') translate('+(-cx)+' '+(-cy)+')')}
-var lc=-1,lt=-1;
-function draw(){
- // scene 1-3: elbow, 2D then wiped to 3D, slow push-in
- $('z1').setAttribute('opacity',1-ease((t-20)/0.9));
- zoomG('z1',707,392,1+0.06*cl(t/12)+0.22*ease((t-16)/4));
- $('ring2d').setAttribute('opacity',fade(2.2,3.2,6,6.6));$('tag2d').setAttribute('opacity',fade(0.6,1.4,12.6,13.2));
- var sweep=t>7&&t<12.4;$('scan').setAttribute('opacity',sweep?.85:0);
- if(sweep){var ph=((t-7)*1.1)%1;$('scan').setAttribute('x',329+ph*600)}
- $('x2d').setAttribute('opacity',t<6.5?1:1-0.45*ease((t-6.5)/0.8)+0.45*ease((t-12.2)/0.4));
- $('dev').setAttribute('opacity',fade(6.6,7.6,12,12.8));$('hud').setAttribute('opacity',fade(6.8,7.6,12,12.8));
- var sw=cl((t-7.2)/5);$('clk').textContent=(t<7.2?0:Math.min(19,Math.round(sw*19)))+' s';
- $('wiperect').setAttribute('width',1280*ease((t-12.6)/2.6));
- $('tag3d').setAttribute('opacity',fade(13.4,14.2,19.6,20.4));$('call3d').setAttribute('opacity',fade(16.6,17.6,19.8,20.4));
- // wrist
- $('xw').setAttribute('opacity',fade(20.2,21.2,24.8,25.6));
- var ws=1+0.2*cl((t-20.2)/5);$('xw').setAttribute('transform','translate(640 400) scale('+ws+') translate(-640 -400)');
- $('hudw').setAttribute('opacity',fade(21.4,22.2,24.6,25.2));
- // pathway and end card
- $('s4').setAttribute('opacity',fade(25,25.8,30.5,31.5));
- $('strike').setAttribute('x2',80+ease((t-26.3)/1.1)*1120);$('pgood').setAttribute('opacity',ease((t-27.4)/0.9));
- $('s5').setAttribute('opacity',ease((t-29.4)/1));
- var ci=0;CAPS.forEach(function(c,i){if(t>=c[0])ci=i});if(ci!==lc){lc=ci;cap.innerHTML=CAPS[ci][1]}
- var ti=0;TT.forEach(function(c,i){if(t>=c[0])ti=i});if(ti!==lt){lt=ti;$('ttl').textContent=TT[ti][1]}
- sc.value=Math.round(t/D*1000);var s=Math.floor(t);tm.textContent='0:'+(s<10?'0':'')+s;
-}
-function loop(ts){if(!run)return;var dt=last?(ts-last)/1000:0;last=ts;t=Math.min(D,t+dt);draw();if(t>=D){run=false;bp.innerHTML='&#9654; Play';return}requestAnimationFrame(loop)}
-function play(){if(t>=D)t=0;run=true;last=0;P.classList.add('started');bp.innerHTML='&#10074;&#10074; Pause';requestAnimationFrame(loop)}
-function pause(){run=false;bp.innerHTML='&#9654; Play'}
-bp.addEventListener('click',function(){run?pause():play()});big.addEventListener('click',play);
-br.addEventListener('click',function(){t=0;draw();play()});
-sc.addEventListener('input',function(){t=sc.value/1000*D;P.classList.add('started');draw()});
-window.O3FILM={play:play,pause:pause};draw();
-document.addEventListener('visibilitychange',function(){if(document.hidden)pause()});
-})();</script><script>(function(){
-var panels=[].slice.call(document.querySelectorAll('.panel')),nav=document.getElementById('nav');
-nav.innerHTML=panels.map(function(p){return '<button aria-label="'+p.dataset.name+'"></button>'}).join('');
-[].forEach.call(nav.children,function(b,i){b.onclick=function(){panels[i].scrollIntoView({behavior:'smooth'})}});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var p=e.target,i=panels.indexOf(p);p.classList.add('in');
- [].forEach.call(nav.children,function(b,j){b.className=j===i?'on':''});if(p.dataset.name!=='Watch it work'&&window.O3FILM)O3FILM.pause()})},{threshold:.5});
-panels.forEach(function(p){io.observe(p)});
-})();</script>
-<script src="../share.js?v=3" defer></script><div class="kxlb" id="kxlb" role="dialog" aria-modal="true"><span class="n"></span><button class="x" type="button">&#10005; Close</button><button class="nv pv" type="button" aria-label="Previous">&#8249;</button><img alt=""><div class="c"></div><button class="nv nx" type="button" aria-label="Next">&#8250;</button></div>
-<script>(function(){var L=document.getElementById('kxlb'),im=L.querySelector('img'),c=L.querySelector('.c'),n=L.querySelector('.n'),set=[],i=0;
-function show(){var e=set[i];im.src=e.src;c.innerHTML='<b>'+(e.dataset.cap||'')+'</b>'+(e.dataset.sub?'<br>'+e.dataset.sub:'');n.textContent=set.length>1?(i+1)+' / '+set.length:'';L.querySelector('.pv').style.display=L.querySelector('.nx').style.display=set.length>1?'':'none'}
-function open(e){var p=e.closest('.kx-gal,.kx-big,.copy,.wrap');set=[].slice.call(p.querySelectorAll('.kx-fig img'));i=Math.max(0,set.indexOf(e));show();L.classList.add('on')}
-function shut(){L.classList.remove('on');im.removeAttribute('src')}
-document.addEventListener('click',function(ev){var f=ev.target.closest('.kx-fig');if(f){ev.preventDefault();open(f.querySelector('img'))}});
-L.querySelector('.x').addEventListener('click',shut);L.querySelector('.pv').addEventListener('click',function(e){e.stopPropagation();i=(i-1+set.length)%set.length;show()});
-L.querySelector('.nx').addEventListener('click',function(e){e.stopPropagation();i=(i+1)%set.length;show()});
-L.addEventListener('click',function(e){if(e.target===L)shut()});document.addEventListener('keydown',function(e){if(!L.classList.contains('on'))return;if(e.key==='Escape')shut();if(e.key==='ArrowRight')L.querySelector('.nx').click();if(e.key==='ArrowLeft')L.querySelector('.pv').click()});
-var tx=0;L.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});L.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50&&set.length>1){i=(i+(d<0?1:-1)+set.length)%set.length;show()}});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.35});[].forEach.call(document.querySelectorAll('.panel'),function(p){io.observe(p)})}else{[].forEach.call(document.querySelectorAll('.panel'),function(p){p.classList.add('in')})}
-})();</script>
-<!-- PC FIT (12/14/2026): on computers and large screens every page is scaled to fill the screen without spilling off it -->
-<script id="pc-fit">(function(){
-var H=document.documentElement;
-function on(){return !H.classList.contains('mini')&&innerWidth>=1000&&innerHeight>=560}
-function fitOne(p){var w=p.querySelector(':scope>.wrap');if(!w)return;
- w.style.zoom='';if(!on())return;
- var cs=getComputedStyle(p),padV=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),padH=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
- var availH=innerHeight-padV-8,availW=p.clientWidth-padH,mw=parseFloat(getComputedStyle(w).maxWidth)||availW;
- var z=Math.min(1.55,Math.max(1,availW/Math.min(mw,availW)*.98));
- for(var i=0;i<5;i++){w.style.zoom=z;var h=w.getBoundingClientRect().height;if(h<=availH+1)break;z=Math.max(.45,z*availH/h*.99)}
- w.style.zoom=z;}
-var busy=0;function fitAll(){if(busy)return;busy=1;requestAnimationFrame(function(){[].forEach.call(document.querySelectorAll('.panel'),fitOne);busy=0})}
-if(document.readyState==='complete')fitAll();else addEventListener('load',fitAll);
-addEventListener('resize',function(){clearTimeout(fitAll.t);fitAll.t=setTimeout(fitAll,150)});
-document.addEventListener('DOMContentLoaded',fitAll);setTimeout(fitAll,1200);
-if(window.ResizeObserver){var ro=new ResizeObserver(function(es){es.forEach(function(e){var p=e.target.parentElement;clearTimeout(p._pf);p._pf=setTimeout(function(){fitOne(p)},120)})});document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('.panel>.wrap'),function(w){ro.observe(w)})})}
-window.PCFIT=fitAll;})();</script>
-</body></html>
+<script src="../share.js?v=4" defer></script>
+</body>
+</html>

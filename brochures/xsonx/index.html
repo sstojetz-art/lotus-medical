@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XSONX Sizzler | Lotus Medical and Spartan Medical</title>
+<style>
+/* Lotus black and gold, bone ivory. One knob (root size) scales every panel to the screen. */
+:root{--gold:#D5B863;--hi:#F1DC9C;--bone:#EFE8D0;--gray:#b1a998;--line:rgba(213,184,99,.32);color-scheme:dark}
+html{font-size:clamp(14px,min(1.4vw,2.28vh),25px)}
+html.mini{font-size:clamp(15px,min(1.56vw,2.36vh),22px)}
+@media (orientation:portrait){html,html.mini{font-size:clamp(14px,min(2.42vw,1.78vh),24px)}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#000;color:#fff;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{overflow:hidden}
+#deck{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.panel{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding:3.5rem 3.2rem 3.1rem;overflow:hidden}
+.wrap{width:100%;max-width:76rem;margin:auto;position:relative;z-index:2}
+h1,h2,h3{font-weight:700;line-height:1.02;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:4.5rem}h2{font-size:3.1rem}h3{font-size:1.35rem;letter-spacing:-.01em;line-height:1.15}
+p{line-height:1.42}
+.gold{color:var(--gold)}
+.lede{font-size:1.32rem;color:#ebe6d9;margin-top:1.2rem;max-width:34em}
+.small{font-size:.95rem;color:var(--gray);margin-top:1rem;line-height:1.45}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 74% 44%,rgba(213,184,99,.24),transparent 52%),radial-gradient(ellipse at 8% 100%,rgba(213,184,99,.10),transparent 46%)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:50;transition:width .5s}
+#brand{position:fixed;top:.6rem;left:1.1rem;z-index:40;height:3rem;display:flex;align-items:center;gap:.9rem;transition:opacity .4s}
+#brand img{height:3rem;width:auto;display:block}#brand img:last-child{height:1.95rem}#brand i{width:1px;height:2.2rem;background:var(--gold);opacity:.7}
+.duo{display:flex;align-items:center;justify-content:center;gap:2.6rem;margin-bottom:1.5rem}.duo>i{width:2px;align-self:stretch;background:var(--gold);margin:.6rem 0}
+.duo .sp{text-align:center}.duo .sp span{display:block;color:var(--hi);font-size:1.02rem;font-weight:700;margin-top:.9rem}
+.close .duo img{margin:0;height:min(25vh,13rem)}.close .duo .sp img{height:min(12.5vh,6.4rem);margin:0 auto}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:2rem}.ohead img{height:3.3rem;width:auto;flex:none}
+#dots{position:fixed;right:.35rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;z-index:40}
+#dots button{width:2rem;height:1.75rem;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+#dots button::before{content:"";width:.62rem;height:.62rem;border-radius:50%;border:2px solid var(--gold);transition:.3s}
+#dots button.on::before{background:var(--gold);transform:scale(1.35)}
+#next{position:fixed;bottom:.2rem;left:50%;margin-left:-1.5rem;width:3rem;height:2.6rem;z-index:40;background:none;border:0;color:var(--gold);cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+#next svg{width:1.9rem;height:1.9rem}
+@keyframes bob{50%{transform:translateY(6px)}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+/* entrances: visible at rest, replayed each time a panel arrives */
+.in .r{animation:r .85s cubic-bezier(.2,.9,.25,1.08) both;animation-delay:calc(var(--d,0)*.11s)}
+.in .p{animation:p .75s cubic-bezier(.3,1.5,.4,1) both;animation-delay:calc(var(--d,0)*.11s)}
+@keyframes r{from{opacity:0;transform:translateY(2.6rem)}}
+@keyframes p{from{opacity:0;transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero .name{font-size:1.5rem;font-weight:700;color:var(--hi);margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem}
+.chips span{border:2px solid var(--gold);padding:.6rem 1rem;font-weight:700;font-size:1.08rem;color:var(--hi)}
+.chips span:first-child{background:var(--gold);color:#000}
+.pic{position:relative;display:grid;place-items:center}
+.pic .g{position:absolute;height:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(241,220,156,.34),transparent 66%);animation:glow 5s ease-in-out infinite}
+.pic img{position:relative;width:100%;height:auto;object-fit:contain;animation:flo 8s ease-in-out infinite;filter:drop-shadow(0 2rem 2.4rem rgba(0,0,0,.65))}
+@keyframes flo{50%{transform:translateY(-1rem) rotate(2.4deg)}}
+@keyframes glow{50%{transform:scale(1.14);opacity:.65}}
+
+/* watch */
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:.9rem}
+.sbs{display:flex;gap:.45rem;flex:1 1 34rem;max-width:44rem}
+.sb{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;padding:.75rem .3rem;font:700 1.12rem Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.sb.on{background:var(--gold);border-color:var(--gold);color:#000}
+.sim{position:relative;background:#070707;border:1px solid var(--line);overflow:hidden}
+.sim canvas{display:block;width:100%;height:calc(100dvh - 18.6rem)}
+.prog{height:5px;background:#1d1a12}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+.hud{display:flex;align-items:center;gap:1.4rem;border:1px solid var(--line);border-top:0;padding:.8rem 1.1rem;background:#0c0b09}
+.hud b{font-size:2rem;color:var(--gold);flex:0 0 8.4rem;letter-spacing:-.02em}
+.hud p{font-size:1.28rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;flex:1}
+.fs{flex:none;background:none;border:2px solid var(--gold);color:var(--hi);font:700 1rem Arial,sans-serif;padding:.7rem .9rem;cursor:pointer}
+html.big #brand,html.big #dots,html.big #next,html.big #bar{display:none}
+html.big #deck{overflow:hidden}
+.wrap.big{position:fixed;inset:0;max-width:none;z-index:60;background:#000;padding:.7rem;display:flex;flex-direction:column;justify-content:center}
+.wrap.big h2{display:none}.wrap.big .whead{margin-bottom:.5rem}.wrap.big .sbs{max-width:none}
+.wrap.big .sim canvas{height:calc(100dvh - 11rem)}
+
+/* why it matters */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.dots100{display:grid;grid-template-columns:repeat(10,1fr);gap:.5rem;max-width:30rem;margin:0 auto;width:100%}
+.dots100 svg{width:100%;display:block;color:#3b372e}
+.dots100 svg.hit{color:var(--gold)}
+.in .dots100 svg.hit{animation:hit .5s both;animation-delay:calc(.7s + var(--i)*.085s)}
+@keyframes hit{from{color:#3b372e;transform:scale(.6)}60%{transform:scale(1.4)}}
+.huge{font-size:7rem;font-weight:700;line-height:.9;color:var(--gold);letter-spacing:-.05em}
+.stat{border-top:2px solid var(--gold);padding-top:1rem;margin-top:1.6rem;font-size:1.28rem;line-height:1.4}
+.stat b{color:var(--hi)}
+
+/* implant */
+.imp{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.6rem;align-items:center}
+.imp .pic img{height:min(66vh,32rem)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.6rem}
+.f{background:#14120d;border:1px solid var(--line);padding:1.15rem 1.2rem;position:relative;overflow:hidden}
+.f b{display:block;font-size:2.15rem;color:var(--gold);letter-spacing:-.03em;line-height:1;margin-bottom:.5rem}
+.f p{font-size:1.12rem;color:#e4dfd2}
+.f::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.2),transparent);transform:skewX(-18deg)}
+.in .f::after{animation:sh 1.4s both;animation-delay:calc(.9s + var(--d,0)*.12s)}
+@keyframes sh{to{left:130%}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:8.6rem 1fr 1fr;margin-top:1.5rem}
+.cmp>div{padding:.85rem 1.1rem;font-size:1.2rem;line-height:1.3;border-bottom:1px solid #2b2820;display:flex;align-items:center}
+.cmp .k{color:var(--gray);font-size:1.08rem;padding-left:0}
+.cmp .o{background:#1b170c;border-left:3px solid var(--gold);color:#fff;font-weight:700}
+.cmp .h{padding:0;border:0;display:block;position:relative}
+.cmp .h canvas{width:100%;display:block;height:min(24vh,12rem);object-fit:contain;background:#0d0c0a}
+.cmp .h strong{display:block;padding:.7rem 1.1rem;font-size:1.5rem}
+.cmp .h.o strong{color:var(--gold)}
+
+/* technique */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:1.8rem}
+.flow figure{text-align:center}
+.cir{aspect-ratio:1;border-radius:50%;overflow:hidden;border:.28rem solid #3a3527;transition:border-color .5s,transform .5s,box-shadow .5s;background:#222}
+.cir img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);display:block;transition:transform 2.6s}
+.flow figure.on .cir{border-color:var(--gold);transform:scale(1.045);box-shadow:0 0 2.2rem rgba(213,184,99,.4)}
+.flow figure.on .cir img{transform:scale(1.22)}
+.flow h3{margin:1rem 0 .4rem;font-size:1.5rem}.flow figure.on h3{color:var(--gold)}
+.flow p{font-size:1.1rem;color:#ddd6c6}
+
+/* evidence */
+.ev{display:grid;grid-template-columns:1.12fr .88fr;gap:2.6rem;margin-top:1.4rem;align-items:start}
+.bars{display:grid;gap:.85rem}
+.bars label{font-size:1.15rem;font-weight:700;display:block;margin-bottom:.3rem}
+.tr{height:3.1rem;background:#1a1813;position:relative}
+.tr i{position:absolute;inset:0 auto 0 0;background:var(--gold);transform-origin:left}
+.tr i.a{background:#b4534a}
+.in .tr i{animation:fx 1.5s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(.3s + var(--d)*.28s)}
+@keyframes fx{from{transform:scaleX(0)}}
+.tr b{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1.8rem;color:#000;letter-spacing:-.03em}
+.tr i.a+b{color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.3rem}
+.trio b{display:block;font-size:3.1rem;color:var(--gold);letter-spacing:-.04em;line-height:1}
+.trio span{font-size:1.06rem;line-height:1.3;display:block;margin-top:.3rem}
+.full{background:#14120d;border:1px solid var(--line);padding:1.3rem 1.4rem}
+.full h3{color:var(--hi);margin-bottom:.8rem}
+.full li{list-style:none;font-size:1.08rem;line-height:1.38;padding:.55rem 0;border-top:1px solid #2f2b20;color:#e4dfd2}
+
+/* healing */
+.heal{display:grid;grid-template-columns:1fr 1fr .72fr;gap:1.3rem;margin-top:1.2rem;align-items:center}
+.heal .big{font-size:5.4rem;font-weight:700;color:var(--gold);letter-spacing:-.05em;line-height:.9}.heal .big small{display:block;font-size:1.7rem;letter-spacing:-.01em;margin-top:.4rem}.heal .lede{margin-top:1.2rem;min-height:5.8em}
+.slot{position:relative;aspect-ratio:1;max-height:calc(100dvh - 18.5rem);width:100%;background:#111;overflow:hidden;border:1px solid var(--line)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.slot img.on{opacity:1}
+.slot span{position:absolute;left:0;bottom:0;background:#000;padding:.5rem .8rem;font-size:1.05rem;font-weight:700;z-index:2}
+.wk{display:flex;gap:.6rem;margin-top:1.2rem}
+.wk button{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;font:700 1.35rem Arial,sans-serif;padding:.8rem;cursor:pointer;position:relative;overflow:hidden}
+.wk button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.6rem}
+.kit div{background:#14120d;border:1px solid var(--line);padding:1.1rem;text-align:center}
+.kit svg{width:100%;height:min(20vh,9.5rem);display:block;margin-bottom:.8rem}
+.kit h3{font-size:1.25rem}.kit p{font-size:1.06rem;color:#ddd6c6;margin-top:.4rem}
+.ord{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.9rem}
+.ord div{background:var(--gold);color:#000;padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ord b{font-size:2rem;letter-spacing:-.03em}.ord span{font-size:1.06rem;line-height:1.3;text-align:right}
+
+/* orders */
+table{width:100%;border-collapse:collapse;margin-top:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.46rem .8rem;border-bottom:1px solid #2b2820;font-size:1.13rem}
+th{color:var(--gold);font-size:1.05rem}
+td:nth-child(n+2){font-weight:700;white-space:nowrap}
+tr.main td{background:var(--gold);color:#000;font-weight:700}
+.cons{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1rem;margin-top:1.3rem}
+.cons span{display:block;font-size:1rem;color:var(--gray)}.cons b{font-size:1.18rem;white-space:nowrap}
+
+/* close */
+.close{text-align:center}
+.close img{height:min(28vh,15rem);width:auto;margin-bottom:1.1rem}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:50rem;margin:1.2rem auto 0}
+.cts div{border:2px solid var(--gold);padding:.9rem 1.2rem;text-align:left;background:#14120d}
+.cts b{font-size:1.6rem;display:block}.cts i{font-style:normal;color:var(--gold);font-size:1.05rem;display:block;margin:.2rem 0 .6rem}
+.cts a{display:block;color:#fff;text-decoration:none;font-size:1.18rem;padding:.2rem 0}
+.tag{color:var(--gold);font-weight:700;font-size:1.25rem;margin-top:1rem}
+.fine{font-size:.86rem;color:#aaa290;line-height:1.42;max-width:74em;margin:.8rem auto 0}
+
+@media (orientation:portrait){.duo{gap:1.8rem}.close .duo img{height:10.5rem}.close .duo .sp img{height:5rem}.ohead img{height:2.9rem}
+ .panel{padding:4.2rem 2.4rem 3.6rem 1.7rem}
+ h1{font-size:4.3rem}h2{font-size:3.1rem}
+ .hero,.two,.imp,.ev{grid-template-columns:1fr;gap:1.8rem}
+ .pic img{height:36vh}.imp .pic img{height:25vh}
+ .dots100{max-width:24rem}
+ .whead{margin-bottom:1.2rem}.sbs{flex-basis:100%;max-width:none}
+ .hud{flex-wrap:wrap}.hud b{flex:1}.hud p{flex:1 0 100%;order:3}
+ .flow{grid-template-columns:1fr 1fr;gap:1.8rem 1.4rem}.flow .cir{max-width:14.2rem;margin:auto}.flow h3{margin:.7rem 0 .2rem}.flow{margin-top:1.2rem}
+ .full{padding:1rem 1.2rem}.full li{padding:.42rem 0}.tr{height:2.6rem}.bars{gap:.6rem}.ev{gap:1.2rem}.trio{margin-top:.7rem}[data-name="Published results"] h2{font-size:2.7rem}[data-name="Published results"] .small{margin-top:.6rem}.flow p{font-size:1.06rem}
+ .kit svg{height:8.5rem}
+ .cmp{grid-template-columns:6.4rem 1fr 1fr}
+ .cons{grid-template-columns:1fr 1fr}
+ .slot{max-height:none}.heal{grid-template-columns:1fr 1fr}.heal>div:last-child{grid-column:1/-1;display:flex;gap:2rem;align-items:center}.heal .lede{margin:0;min-height:3em}
+ .sim canvas{height:54vh}
+ .wrap.big .sim canvas{height:calc(100dvh - 15rem)}
+}
+@media (max-width:600px){html,html.mini{font-size:13.5px}.panel{padding:4rem 2.2rem 3.6rem 1.1rem}h1{font-size:3.1rem}h2{font-size:2.3rem}.facts,.cts,.ord{grid-template-columns:1fr}.sb{font-size:.95rem}.trio b{font-size:2.3rem}.cmp>div{padding:.8rem .6rem;font-size:1.08rem}.cmp .h strong{padding:.6rem;font-size:1.2rem}.cmp{grid-template-columns:4.8rem 1fr 1fr}th,td{padding:.5rem .35rem;font-size:1rem}}
+
+.hero{grid-template-columns:.95fr 1.05fr;gap:1.6rem}
+.hero .pic{margin-right:-3.2rem}
+.hero .pic img{animation:buzz .09s linear infinite alternate,flo 8s ease-in-out infinite}
+@keyframes buzz{from{translate:-.6px .4px}to{translate:.8px -.5px}}
+.ringw{position:absolute;left:8.5%;top:84%;width:0;height:0}
+.ringw i{position:absolute;left:-4rem;top:-4rem;width:8rem;height:8rem;border-radius:50%;border:2px solid var(--gold);animation:rw 1.5s linear infinite;opacity:0}
+.ringw i:nth-child(2){animation-delay:.5s}.ringw i:nth-child(3){animation-delay:1s}
+@keyframes rw{0%{transform:scale(.35);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+.dots100 svg.sev{color:#c4564b}
+.in .dots100 svg.sev{animation:hit2 .5s both;animation-delay:calc(.5s + var(--i)*.022s)}
+.in .dots100 svg.hit{animation-delay:calc(.5s + var(--i)*.022s)}
+@keyframes hit2{from{color:#3b372e;transform:scale(.6)}60%{transform:scale(1.4)}}
+.key{display:flex;gap:1.4rem;flex-wrap:wrap;margin:1.1rem auto 0;max-width:30rem;font-size:1.1rem}.key span::before{content:"";display:inline-block;width:.9rem;height:.9rem;background:var(--c);margin-right:.5rem;vertical-align:-.08rem}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.sys .pic img{animation:none;filter:drop-shadow(0 1.6rem 1.8rem rgba(0,0,0,.6))}
+.steps4{display:grid;gap:.6rem;margin-top:1.1rem}.sys h2{font-size:2.8rem}.dots100{max-width:25.5rem!important;gap:.4rem .7rem!important}.key{max-width:25.5rem!important}
+.steps4 div{display:grid;grid-template-columns:11rem 1fr;gap:1.1rem;align-items:center;background:#14120d;border:1px solid var(--line);padding:.8rem 1.1rem}
+.steps4 b{font-size:1.45rem;color:var(--gold);letter-spacing:-.02em;line-height:1.1}.steps4 p{font-size:1.14rem;color:#e4dfd2}
+.heads{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;margin-top:1.5rem}
+.heads button{background:#e5e5e5;border:.3rem solid #3a3527;padding:0;cursor:pointer;font-family:inherit;color:#fff;display:flex;flex-direction:column;transition:border-color .4s,transform .4s;text-align:center}
+.heads button.on{border-color:var(--gold);transform:translateY(-.5rem);box-shadow:0 1rem 2rem rgba(213,184,99,.25)}
+.heads img{display:block;height:min(38vh,18.5rem);width:100%;object-fit:contain;object-position:50% 100%}
+.heads b{background:#12110e;font-size:1.5rem;padding:.6rem .3rem 0;display:block;width:100%}.heads span{background:#12110e;font-size:1.02rem;padding:.1rem .4rem .7rem;display:block;width:100%;flex:1;color:#ddd6c6;line-height:1.25}
+.heads button.on b{color:var(--gold)}
+.hcap{display:flex;gap:1.4rem;align-items:center;border:1px solid var(--line);background:#14120d;margin-top:1.3rem;padding:1rem 1.3rem;min-height:5.6rem}.hcap b{font-size:2.6rem;color:var(--gold);flex:0 0 6.5rem}.hcap p{font-size:1.3rem}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.6rem}
+.uses .f b{font-size:1.55rem;letter-spacing:-.02em}.uses .f p{font-size:1.16rem}
+.ppl{display:grid;gap:1.2rem;margin-top:.2rem}
+.ppl .row{display:grid;grid-template-columns:8.6rem 1fr;gap:1.2rem;align-items:center}
+.ppl .row>b{font-size:3.5rem;line-height:1;color:var(--gold);letter-spacing:-.05em;white-space:nowrap}.ppl .row>b small{font-size:1.5rem;letter-spacing:0;color:#fff}
+.ppl .ic{display:flex;gap:.28rem}.ppl .ic svg{flex:1;max-width:2rem;color:#3b372e}.ppl .ic svg.y{color:var(--gold)}
+.in .ppl .ic svg.y{animation:hit .5s both;animation-delay:calc(.4s + var(--i)*.07s)}
+.ppl p{font-size:1.14rem;margin-top:.45rem;line-height:1.35}
+.stop{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.5rem}
+.stop>div{border:1px solid var(--line);background:#14120d;padding:1.4rem 1.5rem}.stop>div.no{border:2px solid #c4564b}
+.stop h3{font-size:1.6rem;margin-bottom:.7rem}.stop .no h3{color:#ef8d82}.stop li{list-style:none;font-size:1.18rem;line-height:1.36;padding:.6rem 0;border-top:1px solid #2f2b20}
+td small{display:block;font-weight:400;color:var(--gray);font-size:.92rem}
+tr.main td small{color:#3a3016}
+th.c,td.c{text-align:left}
+@media (orientation:portrait){.hero{grid-template-columns:1fr;gap:2.2rem}.hero .pic{margin:0}.hero .pic{height:29vh}.hero .pic img{width:auto;height:29vh}.hero{gap:1.4rem}.dots100,.key{max-width:19.5rem!important}.sys .pic img{width:auto;height:21vh}.sys{grid-template-columns:1fr}.heads{grid-template-columns:repeat(5,1fr);gap:.5rem}.heads img{height:15rem}.heads span{font-size:.95rem}.uses{grid-template-columns:1fr 1fr}.stop{grid-template-columns:1fr}.steps4 div{grid-template-columns:10rem 1fr}th,td{padding:.56rem .45rem;font-size:1.04rem}.ringw{display:none}}
+@media (orientation:landscape){.hero h1{font-size:4.1rem}.hero .lede{margin-top:.9rem}.hero .chips{margin-top:1.2rem;gap:.5rem}.hero .chips span{font-size:1rem;padding:.5rem .75rem}.hero .name{margin-bottom:.8rem}}
+@media (orientation:portrait){.hero .pic,.hero .pic img{height:27vh}}
+@media (max-width:600px){.heads{grid-template-columns:repeat(3,1fr)}.uses{grid-template-columns:1fr}.steps4 div{grid-template-columns:1fr;gap:.3rem}}
+
+/* app standard: Brochures and Share at top right, one Play button per film */
+#home{position:fixed;top:.75rem;right:clamp(14px,2.4vw,30px);z-index:60;font:700 14px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D5B863;text-decoration:none;border:1px solid rgba(213,184,99,.5);padding:9px 12px;background:rgba(0,0,0,.75)}
+#lshare{letter-spacing:.1em!important;font-family:Arial,sans-serif!important}
+html.big #home,html.big #lshare{display:none!important}
+.sim{position:relative}
+#sim canvas{height:calc(100dvh - 22.6rem)}.wrap.big #sim canvas{height:calc(100dvh - 15rem)}
+.fctl{padding:.55rem .9rem!important;flex-wrap:nowrap!important}.fctl button{font:700 1.05rem Arial,sans-serif!important;letter-spacing:.03em!important;text-transform:none!important;padding:.6rem 1rem!important;white-space:nowrap}.fctl button.g{min-width:8.4rem!important}.fctl input[type=range]{min-width:5rem!important;height:2rem}
+.fbig{font-family:Arial,sans-serif;padding-left:.12em!important}
+@media (orientation:portrait){#sim canvas{height:49vh}.wrap.big #sim canvas{height:calc(100dvh - 19.5rem)}}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}.docs a{display:flex;gap:1.1rem;align-items:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:#14120d;padding:1.2rem 1.3rem}.docs a:hover,.docs a:focus-visible{border-color:var(--gold)}.docs i{font:700 1.05rem Arial;background:var(--gold);color:#000;padding:.55rem .6rem}.docs b{display:block;font-size:1.36rem;line-height:1.2}.docs span{display:block;font-size:1.12rem;line-height:1.35;color:#d6cfbe;margin-top:.25rem}
+@media (max-width:640px){.docs{grid-template-columns:1fr}}
+@media (orientation:portrait) and (min-width:641px){html:not(.mini){font-size:clamp(15px,min(2.3vw,1.62vh),23px)!important}}
+@media (max-width:640px){#sim canvas{height:41vh}.duo{gap:1rem!important}.close .duo img{height:6.4rem!important}.close .duo .sp img{height:2.7rem!important}.duo .sp span{font-size:.8rem!important}.ohead{flex-wrap:wrap;gap:.6rem}#brand img{height:2.2rem!important}#brand img:last-child{height:1.4rem!important}#brand{gap:.5rem!important}.sbs{gap:.3rem!important}.panel{overflow-x:hidden}table{font-size:.86em}.fctl .fre{display:none}}
+</style>
+<script>(function(){try{var u=navigator.userAgent,i=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if((i&&Math.min(screen.width,screen.height)<800)||/[?&#]mini/.test(location.href))document.documentElement.classList.add('mini')}catch(e){}})();</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Lotus"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png">
+</head>
+<body>
+<a id="home" href="../index.html">&#8249; Brochures</a>
+<div id="bar"></div>
+<div id="brand"><img src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer."><i></i><img src="img/spartan.webp" alt="Spartan Medical"></div>
+<nav id="dots" aria-label="Sections"></nav>
+<button id="next" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 9l7 7 7-7"/></svg></button>
+<main id="deck">
+<section class="panel" data-name="Home"><div class=bg></div>
+<div class="wrap hero"><div>
+ <div class="name r">XSONX&reg; Wound Hygiene System</div>
+ <h1 class="r" style="--d:1">Sonic debridement. Less pain.</h1>
+ <p class="lede r" style="--d:2">A cordless handpiece that vibrates slough and biofilm off chronic and contaminated wounds. The clinician guides it. The vibration does the scrubbing.</p>
+ <div class="chips"><span class="p" style="--d:4">Over 300 vibrations a second</span><span class="p" style="--d:5">Cordless</span><span class="p" style="--d:6">No capital equipment</span></div>
+ <p class="small r" style="--d:7">Made by XSONX, LLC. Presented by Lotus Medical and Spartan Medical.</p></div>
+ <div class="pic r" style="--d:2"><div class="g"></div><img src="img/tool4.webp" alt="XSONX cordless handpiece with a debriding head"><div class="ringw" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+</section>
+<section class="panel" data-name="Watch it work">
+<div class="wrap" id="watch"><div class="whead"><h2 class="r">Watch it work.</h2>
+ <div class="sbs r" style="--d:1" role="group" aria-label="Animation stage"><button class="sb on">Stalled</button><button class="sb">Contact</button><button class="sb">Debride</button><button class="sb">Edges</button><button class="sb">Ready</button></div></div>
+ <div class="r" style="--d:2"><div class="sim" id="sim"><canvas id="cv" width="1600" height="800" role="img" aria-label="Cutaway of a wound. The vibrating head passes across it and lifts off slough and biofilm, then the skin around it is scrubbed."></canvas><div class="prog"><i id="pb"></i></div></div>
+ <div class="hud"><b id="hv">Stalled</b><p id="cap"></p><button class="fs" id="fs">Full screen</button></div></div></div>
+</section>
+<section class="panel" data-name="Why it matters"><div class=bg></div>
+<div class="wrap two"><div><h2 class="r">Wound procedures hurt.</h2>
+ <div class="huge p" style="--d:2;margin-top:1.4rem">74%</div>
+ <p class="lede r" style="--d:3;margin-top:.8rem">of patients have moderate to severe pain during a wound procedure.</p>
+ <p class="stat r" style="--d:4">For <b>36%</b>, the pain is severe.</p>
+ <p class="small r" style="--d:5">Admassie et al., systematic review, International Journal of Surgery Open 2022;47:100549, as cited by XSONX. The review focused on settings with limited resources.</p></div>
+ <div class="r" style="--d:2"><div class="dots100" id="d100" role="img" aria-label="Of 100 patients, 74 have moderate to severe pain, 36 of them severe"></div><div class="key" style="margin-inline:auto"><span style="--c:#c4564b">Severe</span><span style="--c:#D5B863">Moderate</span><span style="--c:#3b372e">Mild or none</span></div></div></div>
+</section>
+<section class="panel" data-name="The system">
+<div class="wrap sys"><div class="pic p"><div class="g"></div><img src="img/tool1.webp" alt="XSONX handpiece with the scrubbing head"></div><div><h2 class="r">One handpiece. A fresh head every time.</h2>
+ <div class="steps4"><div class="r" style="--d:2"><b>Handpiece</b><p>Cordless and reusable. Wipe it down with CaviWipes between patients.</p></div><div class="r" style="--d:3"><b>Sterile sleeve</b><p>Single use. Covers the handpiece and swaps out quickly.</p></div><div class="r" style="--d:4"><b>Wound head</b><p>Single use. Five styles, chosen for the wound.</p></div><div class="r" style="--d:5"><b>No console</b><p>Nothing to plug in, wheel in or budget as capital.</p></div></div>
+ <p class="small r" style="--d:6">Source: Spartan Medical XSONX brochure, Rev E; XSONX, LLC.</p></div></div>
+</section>
+<section class="panel" data-name="The heads">
+<div class="wrap"><h2 class="r">Five heads. Match the wound.</h2><div class="heads r" style="--d:1" id="heads"><button class=on><img src="img/n1.webp" alt=""><b>#1</b><span>Scrubbing head</span></button><button><img src="img/n4s.webp" alt=""><b>#4S</b><span>Small debriding head</span></button><button><img src="img/n4sc.webp" alt=""><b>#4SC</b><span>Small debriding head with curette</span></button><button><img src="img/n4.webp" alt=""><b>#4</b><span>Debriding head</span></button><button><img src="img/n4c.webp" alt=""><b>#4C</b><span>Debriding head with curette</span></button></div><div class="hcap r" style="--d:3"><b id="hn"></b><p id="hc"></p></div></div>
+</section>
+<section class="panel" data-name="Where it fits"><div class=bg></div>
+<div class="wrap"><h2 class="r">Where it fits.</h2><div class="uses"><div class="f r" style="--d:1"><b>Before a graft</b><p>Prepare the wound bed ahead of tissue grafting.</p></div><div class="f r" style="--d:2"><b>Infected wounds</b><p>One to three times a week for two weeks, as step-up therapy.</p></div><div class="f r" style="--d:3"><b>Routine care</b><p>About once a week, to disrupt biofilm.</p></div><div class="f r" style="--d:4"><b>Painful wounds</b><p>Vibration helps reduce how much pain the patient feels, compared with sharp debridement.</p></div><div class="f r" style="--d:5"><b>Wound edges</b><p>Clear aging cells that collect at the rim of a stalled wound.</p></div><div class="f r" style="--d:6"><b>Stalled wounds</b><p>Remove dead tissue and bacteria to help restart healing.</p></div></div><p class="small r" style="--d:8">Best uses as listed by XSONX and Spartan Medical. Indicated for cleansing and excisional debridement of chronic open wounds or contaminated acute wounds, including burns, diabetic ulcers, venous ulcers, pressure ulcers, traumatic wounds and surgical site wounds.</p></div>
+</section>
+<section class="panel" data-name="Clinical results">
+<div class="wrap"><h2 class="r">14 of 15 patients preferred it.</h2><div class="ev"><div class="ppl r" style="--d:1" id="ppl">
+ <div class="row"><b>14<small> of 15</small></b><div><div class="ic" data-y="14" data-t="15"></div><p>preferred sonic debridement to the curette</p></div></div>
+ <div class="row"><b>12<small> of 15</small></b><div><div class="ic" data-y="12" data-t="15"></div><p>reported less discomfort with XSONX</p></div></div>
+ <div class="row"><b>9<small> of 10</small></b><div><div class="ic" data-y="9" data-t="10"></div><p>in a second series needed no other instrument. Setup and cleanup took under 30 seconds.</p></div></div></div>
+ <div class="full r" style="--d:2"><h3>The full picture</h3><ul><li>These are two small conference posters, 15 and 10 patients.</li><li>In the first, all 15 had venous leg ulcers and numbing cream on the wound for five minutes beforehand.</li><li>Neither reported pain scores, bacterial counts or healing rates.</li><li>The second had no comparison group and left out grossly infected wounds and exposed bone or tendon.</li></ul></div></div>
+ <p class="small r" style="--d:4">Hanley ME, Roper St. Francis Wound Medicine, Charleston, SC, SAWC 2025. Horn C, Lantis JC II, Mount Sinai West, New York, Innovations in Wound Healing 2022. Posters supplied by Spartan Medical.</p></div>
+</section>
+<section class="panel" data-name="Safe use">
+<div class="wrap"><h2 class="r">Know when to hold off.</h2><div class="stop"><div class="no r" style="--d:1"><h3>Generally contraindicated</h3><ul><li>Malignant wounds, or wounds that may be malignant</li><li>Ulcers from advanced arterial disease that have not been revascularized</li><li>Heel pressure ulcers with closed eschar and no infection</li><li>Wounds with pathergy, or at high risk of it</li></ul></div>
+ <div class="r" style="--d:2"><h3 class="gold">Before you start</h3><ul><li>A qualified clinician assesses the wound first</li><li>The operator is trained in wound debridement</li><li>Let the patient feel the vibration on a gloved finger first</li><li>Use a new head and sleeve for each patient</li></ul></div></div>
+ <p class="small r" style="--d:4">This is a partial list. Read the instructions for use before treating a patient. Contraindications as listed on WoundSource.</p></div>
+</section>
+<section class="panel" data-name="VA and DoD ordering">
+<div class="wrap"><div class="ohead"><h2 class="r">On contract for the VA and DoD.</h2><img class="r" src="img/spartan.webp" alt="Spartan Medical"></div><table class="r" style="--d:1"><thead><tr><th>Item</th><th>VA, box of 20</th><th>VA, case of 100</th><th>DoD, box of 20</th><th>DoD, case of 100</th></tr></thead><tbody><tr class="main"><td>Handpiece, each</td><td colspan="2">100 001 5</td><td colspan="2">DLIN4098</td></tr><tr><td>#1 Scrubbing</td><td>210 020 5</td><td>210 100 5</td><td>DLIN4099</td><td>DLIN4100</td></tr><tr><td>#4S Small debriding</td><td>240 020 5</td><td>240 100 5</td><td>DLIN4101</td><td>DLIN4102</td></tr><tr><td>#4 Debriding</td><td>242 020 5</td><td>242 100 5</td><td>DLIN4103</td><td>DLIN4104</td></tr><tr><td>#4SC Small, with curette</td><td>241 020 5</td><td>241 100 5</td><td>DLIN4105</td><td>DLIN4106</td></tr><tr><td>#4C With curette</td><td>243 020 5</td><td>243 100 5</td><td>DLIN4107</td><td>DLIN4108</td></tr></tbody></table>
+ <div class="cons r" style="--d:3"><div><span>VA contract</span><b>36C10G23D0066</b></div><div><span>DoD DAPA</span><b>SP0200-19-H-0051</b></div><div><span>Cardinal Health PVON</span><b>118845</b></div><div><span>Owens &amp; Minor PVON</span><b>5967</b></div></div>
+ <p class="small r" style="--d:4">Spartan Medical Inc. is the exclusive supplier of XSONX to US government healthcare facilities. (888) 240-8091, cs@spartanmedical.com. Numbers from Spartan&rsquo;s VA catalog, Rev G (October 2026), and XSONX DoD brochure, Rev A (July 2025).</p></div>
+</section>
+<section class="panel" data-name="Lotus Medical"><div class="bg" style="transform:scaleX(-1)"></div>
+ <div class="wrap close">
+  <div class="duo p"><img src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer."><i></i><div class="sp"><img src="img/spartan.webp" alt="Spartan Medical"><span>Service-Disabled Veteran-Owned<br>Small Business</span></div></div>
+  <h2 class="r" style="--d:1">See it on your next wound.</h2>
+  <div class="cts"><div class="r" style="--d:2"><b>Scott Stojetz</b><i>Owner, Lotus Medical<br>Principal, Spartan Medical</i><a href="tel:+15133176971">513-317-6971</a><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a></div><div class="r" style="--d:3"><b>John Callahan</b><i>VP Sales, Lotus Medical<br>Sales Specialist, Spartan Medical</i><a href="tel:+13308586718">330-858-6718</a><a href="mailto:john@lotusmedcompany.com">john@lotusmedcompany.com</a></div></div>
+  <p class="tag r" style="--d:4">We Serve Before We Sell.</p>
+  <p class="fine r" style="--d:5">XSONX is a registered trademark of XSONX, LLC, Charlotte, North Carolina. For use by healthcare professionals trained in wound debridement. Refer to the instructions for use for indications, contraindications, warnings and precautions. Product images courtesy of XSONX and Spartan Medical; the handpiece is shown with a head attached by Lotus Medical for illustration. The cutaway animation is an illustration.</p>
+ </div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const person='<path fill="currentColor" d="M12 2a5 5 0 1 1 0 10a5 5 0 0 1 0-10zM2 27c0-8 4-13 10-13s10 5 10 13z"/>';
+$('d100').innerHTML=Array.from({length:100},(_,i)=>`<svg viewBox="0 0 24 28"${i<36?' class="sev"':i<74?' class="hit"':''} style="--i:${i}">${person}</svg>`).join('');
+document.querySelectorAll('.ic').forEach(e=>e.innerHTML=Array.from({length:+e.dataset.t},(_,i)=>`<svg viewBox="0 0 24 28"${i<+e.dataset.y?' class="y"':''} style="--i:${i}">${person}</svg>`).join(''));
+
+/* ---------- wound cutaway ---------- */
+const cv=$('cv'),C=cv.getContext('2d'),W=1600,H=800;
+const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return[c,c.getContext('2d')]};
+const SK=452,L=440,R=1090;
+const sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const floor=x=>x<=L||x>=R?SK+4*Math.sin(x/90):SK+4*Math.sin(x/90)+134*sm((x-L)/120)*sm((R-x)/120)+5*Math.sin(x/23);
+const thick=x=>x<L+14||x>R-14?0:(30+9*Math.sin(x/37)+6*Math.sin(x/13))*sm((x-L-14)/60)*sm((R-14-x)/60);
+const line=(x,f,a=-10,b=W+10)=>{x.moveTo(a,f(a));for(let i=a;i<=b;i+=6)x.lineTo(i,f(i))};
+const[clean,B]=mk(),[bed,D]=mk(),[film,F]=mk();
+{const x=B;let g=x.createLinearGradient(0,0,0,SK);g.addColorStop(0,'#0a0c12');g.addColorStop(1,'#1b1e2b');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const lay=(f,c1,c2)=>{x.beginPath();line(x,f);x.lineTo(W+10,H);x.lineTo(-10,H);x.closePath();const g=x.createLinearGradient(0,SK,0,H);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fill()};
+ lay(floor,'#e2a48c','#c67a66');
+ /* dermis fibres */
+ x.save();x.beginPath();line(x,floor);x.lineTo(W+10,H);x.lineTo(-10,H);x.clip();
+ for(let i=0;i<520;i++){const px=rnd()*W,py=SK+rnd()*170;x.strokeStyle=`rgba(${rnd()<.5?'255,214,196':'150,70,60'},${.08+rnd()*.16})`;x.lineWidth=1+rnd()*2.4;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+30,py+(rnd()-.5)*26,px+70,py+(rnd()-.5)*14);x.stroke()}
+ /* fat */
+ const ft=px=>618+10*Math.sin(px/70)+6*Math.sin(px/21);x.beginPath();line(x,ft);x.lineTo(W+10,735);x.lineTo(-10,735);x.closePath();x.fillStyle='#b98a3a';x.fill();
+ for(let i=0;i<620;i++){const px=rnd()*W,py=628+rnd()*104,r=9+rnd()*13;const g=x.createRadialGradient(px-r*.3,py-r*.35,1,px,py,r);g.addColorStop(0,'#fbe6a2');g.addColorStop(.7,'#e6bb5c');g.addColorStop(1,'#a87a2e');x.fillStyle=g;x.beginPath();x.ellipse(px,py,r,r*.86,rnd()*3,0,7);x.fill()}
+ /* muscle */
+ const mu=px=>732+7*Math.sin(px/110);x.beginPath();line(x,mu);x.lineTo(W+10,H);x.lineTo(-10,H);x.closePath();x.fillStyle='#7d241f';x.fill();for(let i=0;i<150;i++){const py=736+rnd()*70,px=rnd()*W;x.strokeStyle=`rgba(${rnd()<.5?'210,96,84':'60,12,12'},.3)`;x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(px+160,py+(rnd()-.5)*10);x.stroke()}
+ /* vessels */
+ for(const[a,b,c]of[[0,668,'#b5261f'],[0,690,'#39548f']]){x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=17;const p=()=>{x.beginPath();line(x,px=>b+9*Math.sin(px/130+a),-10,W+10);x.stroke()};p();x.strokeStyle=c;x.lineWidth=12;p();x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=3;p()}
+ for(let i=0;i<26;i++){const px=L-120+i*(R-L+240)/25;x.strokeStyle='rgba(190,40,32,.75)';x.lineWidth=3;x.beginPath();x.moveTo(px,664);x.bezierCurveTo(px+14,640,px-16,620,px+(rnd()-.5)*26,Math.max(floor(px)+16,SK+44));x.stroke()}
+ x.restore();
+ /* healthy red bed */
+ x.beginPath();line(x,floor,L+6,R-6);for(let i=R-6;i>=L+6;i-=6)x.lineTo(i,floor(i)+26*sm((i-L)/60)*sm((R-i)/60)+4);x.closePath();let q=x.createLinearGradient(0,500,0,620);q.addColorStop(0,'#e0483f');q.addColorStop(1,'#a8211f');x.fillStyle=q;x.fill();
+ for(let i=0;i<150;i++){const px=L+30+rnd()*(R-L-60),r=4+rnd()*7,py=floor(px)+4+rnd()*8;const g=x.createRadialGradient(px-2,py-3,0,px,py,r);g.addColorStop(0,'#ff9a8c');g.addColorStop(1,'rgba(190,36,32,.2)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+ /* epidermis */
+ for(const[a,b]of[[-10,L+4],[R-4,W+10]]){x.lineCap='round';x.beginPath();line(x,px=>floor(px)+9,a,b);x.strokeStyle='#a85f4c';x.lineWidth=24;x.stroke();x.beginPath();line(x,px=>floor(px)+5,a,b);x.strokeStyle='#f3c3a8';x.lineWidth=15;x.stroke();x.beginPath();line(x,px=>floor(px)-1,a,b);x.strokeStyle='rgba(255,240,226,.6)';x.lineWidth=3;x.stroke()}
+}
+/* slough over the bed */
+{const x=D;x.beginPath();for(let i=L+14;i<=R-14;i+=5)x.lineTo(i,floor(i)-thick(i));for(let i=R-14;i>=L+14;i-=5)x.lineTo(i,floor(i)+12);x.closePath();const g=x.createLinearGradient(0,480,0,600);g.addColorStop(0,'#e7dc92');g.addColorStop(.5,'#b9a552');g.addColorStop(1,'#6f6230');x.fillStyle=g;x.fill();x.save();x.clip();
+ for(let i=0;i<420;i++){const px=L+rnd()*(R-L),py=floor(px)-40+rnd()*54;x.fillStyle=`rgba(${rnd()<.45?'255,250,205':rnd()<.5?'98,112,44':'92,74,30'},${.14+rnd()*.3})`;x.beginPath();x.ellipse(px,py,3+rnd()*13,2+rnd()*5,rnd()*3,0,7);x.fill()}x.restore();
+ x.beginPath();for(let i=L+14;i<=R-14;i+=5)x.lineTo(i,floor(i)-thick(i));x.strokeStyle='rgba(255,250,210,.65)';x.lineWidth=3;x.stroke()}
+/* thin film on the skin around it */
+const PL=[250,L+10],PR=[R-10,1280];
+{const x=F;for(const[a,b]of[PL,PR])for(let i=0;i<230;i++){const px=lerp(a,b,rnd()),py=floor(px)-3-rnd()*9*Math.sin(cl((px-a)/(b-a))*3.14+.2);x.fillStyle=`rgba(${rnd()<.5?'196,206,92':'130,146,58'},${.35+rnd()*.45})`;x.beginPath();x.ellipse(px,py,4+rnd()*8,2+rnd()*3,(rnd()-.5)*.5,0,7);x.fill()}}
+const bugs=[];for(let i=0;i<74;i++){const e=i>53,z=e?(i%2?PL:PR):[L+50,R-50],px=lerp(z[0],z[1],rnd());bugs.push([px,floor(px)-(e?6:4+rnd()*thick(px)*.8),rnd()*6.3,e,rnd()])}
+const T=[0,3,6,13.4,18.6,23];
+const t4=document.querySelector('.hero .pic img'),t1=document.querySelector('.sys .pic img');
+const A0=500,A1=1034;
+/* head position over the bed pass, with small strokes */
+const sweep=t=>{const k=cl((t-T[2])/(T[3]-T[2]-.9));return lerp(A0,A1,k)+26*Math.sin((t-T[2])*5)*sm(k*9)*sm((1-k)*9)};
+const front=t=>{if(t<T[2])return L;return Math.min(R,lerp(L+30,R+60,cl((t-T[2])/(T[3]-T[2]-.9))))};
+const bits=[];for(let i=0;i<150;i++){const px=lerp(L+40,R-40,rnd());bits.push([px,T[2]+(px-L-30)/(R-L+30)*(T[3]-T[2]-.9),-60-rnd()*230,-150-rnd()*230,2.5+rnd()*6.5,rnd()])}
+const dots=[];for(let i=0;i<46;i++){const px=lerp(L+60,R-60,(i+rnd())/46);dots.push([px,floor(px)-1+rnd()*6,3+rnd()*4.5,rnd()])}
+let V={};
+const fit=()=>{const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;const d=Math.min(2,devicePixelRatio||1),w=Math.round(cw*d),h=Math.round(ch*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const z=Math.max(w/W,h/H),vw=w/z,vh=h/z,x0=Math.max(0,Math.min(W-vw,vw<1300?766-vw/2:0)),y0=Math.max(0,Math.min(H-vh,465-vh/2));V={x0,y0,x1:x0+vw,y1:y0+vh,z,d};C.setTransform(z,0,0,z,-x0*z,-y0*z)};
+const label=(t,x,y,a,al='left')=>{if(a<=0)return;C.save();C.globalAlpha=cl(a);const fs=Math.max(24,17*V.d/V.z);C.font=`700 ${fs}px Arial,sans-serif`;C.textAlign=al;C.lineWidth=7;C.strokeStyle='rgba(0,0,0,.85)';C.lineJoin='round';C.strokeText(t,x,y);C.fillStyle='#F4E6B8';C.fillText(t,x,y);C.restore()};
+const tool=(im,hx,hy,on,t,al=1)=>{const s=.7,cx=(im===t1?104:118)*s,cy=(im===t1?786:822)*s,j=on?Math.sin(t*95)*2.4:0;if(!im.complete||!im.naturalWidth)return;const w=im.naturalWidth*s,h=im.naturalHeight*s;
+ if(on){C.save();C.globalAlpha=.22*al;C.drawImage(im,hx-cx-6,hy-cy+1,w,h);C.drawImage(im,hx-cx+6,hy-cy-1,w,h);C.restore()}
+ C.save();C.globalAlpha=al;C.shadowColor='rgba(0,0,0,.5)';C.shadowBlur=24;C.shadowOffsetY=16;C.drawImage(im,hx-cx+j,hy-cy,w,h);C.restore()};
+const waves=(hx,hy,t,a)=>{if(a<=0)return;C.save();C.beginPath();line(C,floor);C.lineTo(W+10,H);C.lineTo(-10,H);C.clip();C.lineWidth=4;for(let i=0;i<5;i++){const k=(t*1.5+i/5)%1;C.globalAlpha=a*(1-k)*.8;C.strokeStyle='#FFF0BE';C.beginPath();C.ellipse(hx,hy,70+k*150,18+k*112,0,0,Math.PI);C.stroke()}C.restore()};
+const render=t=>{
+ fit();C.drawImage(clean,0,0);
+ const st=stage(t),fr=front(t),ready=ease((t-T[4])/2.4);
+ /* pale stalled bed clears */
+ if(t<T[3]+1){C.save();C.beginPath();C.rect(fr,0,W,H);C.clip();C.drawImage(bed,0,0);C.restore()}
+ /* ragged cleaning edge */
+ const pL=ease((t-14.3)/1.3),pR=ease((t-16.5)/1.3);
+ C.save();C.beginPath();C.rect(PL[0]-20+(PL[1]-PL[0]+40)*pL,0,(PL[1]-PL[0]+40)*(1-pL),H);C.rect(PR[0]-20+(PR[1]-PR[0]+40)*pR,0,(PR[1]-PR[0]+40)*(1-pR),H);C.clip();C.drawImage(film,0,0);C.restore();
+ /* bacteria */
+ bugs.forEach(b=>{const gone=b[3]?(b[0]<700?b[0]<PL[0]+(PL[1]-PL[0]+30)*pL:b[0]<PR[0]-20+(PR[1]-PR[0]+40)*pR):b[0]<fr;if(gone)return;const wob=Math.sin(t*2.4+b[2]*5);C.save();C.translate(b[0]+wob*2.4,b[1]+Math.cos(t*2+b[2])*1.6);C.rotate(b[2]+wob*.25);C.lineCap='round';C.strokeStyle='#31401a';C.lineWidth=9;C.beginPath();C.moveTo(-6,0);C.lineTo(6,0);C.stroke();C.strokeStyle='#a9d14c';C.lineWidth=5.5;C.stroke();C.restore()});
+ /* debris */
+ bits.forEach(b=>{const a=t-b[1];if(a<0||a>1.15||t>T[3]+1)return;C.save();C.globalAlpha=1-a/1.15;C.fillStyle=b[5]<.6?'#dccf80':'#93ad4a';C.translate(b[0]+b[2]*a,floor(b[0])-20+b[3]*a+330*a*a);C.rotate(a*8*b[5]);C.fillRect(-b[4],-b[4]*.6,b[4]*2,b[4]*1.2);C.restore()});
+ /* pinpoint bleeding */
+ if(t>T[2]+1){dots.forEach(d=>{const k=Math.max(st<4?.55*cl((fr-d[0]-130)/120):.55,ease((ready-d[3]*.5)*2));if(t<T[3]+.6&&d[0]>fr-120)return;if(k<=0)return;C.fillStyle='#8f0d12';C.beginPath();C.arc(d[0],d[1],d[2]*k,0,7);C.fill();C.fillStyle='rgba(255,170,160,.8)';C.beginPath();C.arc(d[0]-d[2]*.3,d[1]-d[2]*.35,d[2]*k*.28,0,7);C.fill()})}
+ if(ready>0){C.save();C.globalAlpha=ready*(.5+.3*Math.sin(t*3.4));C.beginPath();line(C,x=>floor(x)-5,L+20,R-20);C.strokeStyle='#F1DC9C';C.lineWidth=5;C.stroke();C.restore()}
+ /* tool 1: debriding head */
+ if(t>T[1]&&t<T[3]+.5){const i=ease((t-T[1])/1.5),o=ease((t-T[3]+.7)/1),hx=t<T[2]?A0:sweep(t),y=floor(hx)-thick(hx)*.35,px=hx+(1-i)*720+o*620,py=y-(1-i)*420-o*420,on=i>.98&&o<.05;if(on)waves(hx,y,t,1);tool(t4,px,py,on,t)}
+ /* tool 2: scrubbing head on the skin */
+ if(t>T[3]+.1&&t<T[4]+1){const k=t-T[3]-.1,i=ease(k/.85),o=ease((t-T[4]+.35)/1.1);let hx=lerp(PL[0]+20,PL[1]-30,pL);const hop=ease((t-15.65)/.8);hx=lerp(hx,lerp(PR[0]+40,PR[1]-20,pR),hop);const y=floor(hx)+3-Math.sin(hop*Math.PI)*150,on=i>.98&&o<.05&&(hop<.02||hop>.98);if(on)waves(hx,y,t,.8);tool(t1,hx+(1-i)*640+o*640,y-(1-i)*420-o*420,on,t)}
+ /* labels */
+ const nar=V.x1-V.x0<1300;
+ label('Skin',V.x0+24,SK+64,.9);label('Fat',V.x0+24,Math.min(684,V.y1-14),V.y1>690?.9:0);
+ if(st===0){label('Slough and biofilm',765,floor(765)-thick(765)-34,1,'center')}
+ if(st===1)label('Debriding head',nar?A0+30:A0-40,nar?V.y0+40:SK-200,cl((t-T[1]-1.3)*2),nar?'left':'right');
+ if(st===3)label('Scrubbing head',V.x0+24,V.y0+44,cl((t-T[3]-.7)*2));
+ if(st===4){label('Pinpoint bleeding',765,floor(765)-40,ready,'center');label('Illustration',V.x1-24,V.y0+44,ready,'right')}
+};
+const stage=t=>{let s=0;for(let k=0;k<5;k++)if(t>=T[k])s=k;return s};
+const names=['Stalled','Contact','Debride','Edges','Ready'],caps=['Dead tissue and biofilm cover the wound. Bacteria are living in the layer.','The head touches down, vibrating more than 300 times a second.','It lifts slough and biofilm in thin, even passes.','The scrubbing head cleans the skin around the wound, where bacteria also collect.','A clean bed with pinpoint bleeding, ready for a graft or a dressing.'];
+const sim=(()=>{let t=0,last=null,raf=0,s0=-1;const bt=[...document.querySelectorAll('.sb')];
+ const draw=()=>{render(t);$('pb').style.width=t/T[5]*100+'%';const s=stage(t);if(s!==s0){s0=s;$('hv').textContent=names[s];$('cap').textContent=caps[s];bt.forEach((b,k)=>b.classList.toggle('on',k===s))}};
+ const tick=n=>{if(last==null)last=n;t+=Math.min(.05,(n-last)/1000);last=n;if(t>=T[5]){t=T[5]-.001;draw();raf=0;return}draw();raf=requestAnimationFrame(tick)};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0};
+ bt.forEach((b,k)=>b.addEventListener('click',()=>{stop();t=T[k]+.01;draw();last=null;raf=requestAnimationFrame(tick)}));t=9.6;draw();
+ window.__sim=v=>{stop();t=v;draw()};
+ return{draw,start(keep){if(!window.SIMGO||raf)return;last=null;if(!keep)t=0;raf=requestAnimationFrame(tick)},stop,get(){return[t,T[5]]},set(v){t=Math.max(0,Math.min(T[5]-.001,v));draw()},running(){return!!raf}}})();window.SIMAPI=sim;
+{const w=$('watch'),b=$('fs'),tog=()=>{const on=w.classList.toggle('big');document.documentElement.classList.toggle('big',on);b.textContent=on?'Close':'Full screen';sim.draw()};b.addEventListener('click',tog);addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('big'))tog()})}
+
+/* heads */
+const hb=[...document.querySelectorAll('#heads button')],hi=[['#1','Waved ridges for general cleansing, gentle scrubbing and the skin around the wound.'],['#4S','A small toothed face for debriding tighter areas.'],['#4SC','The small toothed face, plus a curette loop on the back for tissue that needs one.'],['#4','The full toothed face for debriding larger areas.'],['#4C','The full toothed face, plus a curette loop on the back.']];
+const heads=(()=>{let k=0,tm=0;const show=i=>{k=i;hb.forEach((b,j)=>b.classList.toggle('on',i===j));$('hn').textContent=hi[i][0];$('hc').textContent=hi[i][1]};hb.forEach((b,i)=>b.addEventListener('click',()=>{clearInterval(tm);show(i)}));show(0);return{start(){clearInterval(tm);show(0);if(!reduce)tm=setInterval(()=>show((k+1)%5),3000)},stop(){clearInterval(tm)}}})();
+
+/* deck */
+const deck=$('deck'),pn=[...document.querySelectorAll('.panel')],acts={1:sim,4:heads};let cur=-1;
+pn.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p.dataset.name);b.addEventListener('click',()=>go(i));$('dots').appendChild(b)});
+const go=i=>{i=Math.max(0,Math.min(pn.length-1,i));deck.scrollTo({top:pn[i].offsetTop,behavior:reduce?'auto':'smooth'})};
+$('next').addEventListener('click',()=>go(cur+1>=pn.length?0:cur+1));
+addEventListener('keydown',e=>{if(document.documentElement.classList.contains('big'))return;const k=e.key,b=e.target.closest&&e.target.closest('button,a');if(k===' '&&b)return;if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}});
+const enter=i=>{if(i===cur)return;if(acts[cur])acts[cur].stop();cur=i;[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('bar').style.width=(i+1)/pn.length*100+'%';$('next').style.opacity=i===pn.length-1?.4:1;$('brand').style.opacity=i===pn.length-1?0:1;pn.forEach(p=>p.classList.remove('in'));pn[i].classList.add('in');if(acts[i])acts[i].start()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enter(pn.indexOf(e.target))}),{root:deck,threshold:.5});pn.forEach(p=>io.observe(p));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sim.draw();if(cur>=0)deck.scrollTop=pn[cur].offsetTop},120)});
+enter(0);
+}
+
+</script>
+<!-- FILM CONTROLS (12/14/2026): every animation plays from one Play button, straight through, like the TTC nail film -->
+<style id="film-ctl">
+.fbig{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
+@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.fstarted .fbig{display:none}
+.fctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(213,184,99,.28);border-top:0;background:#0b0a08;flex-wrap:wrap}
+.fctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.fctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.fctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+html.mini .fctl button{font-size:19px;padding:10px 16px}
+.an [data-an="prev"],.an [data-an="next"]{display:none!important}
+.an .an-dots{pointer-events:none}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 260px) * 1.7778))!important}
+@media (prefers-reduced-motion:reduce){.fbig{animation:none}}
+</style>
+<script>
+(function(){
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function bar(){var b=el('div','fctl'),p=el('button','g fplay','▶ Play'),r=el('button','fre','↺ Replay'),s=el('input','fscrub');
+    p.type='button';r.type='button';s.type='range';s.min=0;s.max=1000;s.value=0;s.setAttribute('aria-label','Scrub through the animation');s.addEventListener('keydown',function(e){e.stopPropagation()});
+    b.appendChild(p);b.appendChild(s);b.appendChild(r);return {bar:b,play:p,re:r,scrub:s}}
+  function big(host,attr){var b=el('button','fbig','▶');b.type='button';b.setAttribute('aria-label','Play the animation');if(attr)b.setAttribute('data-an','play');
+    if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(b);return b}
+  /* 1. moving diagrams with step buttons (FibFix, OsteoCrete, Shark Screw, Integrity) */
+  var A=window.SIMAPI,s=document.getElementById('sim');
+  if(A&&A.get&&s){
+    var sim=s.classList.contains('sim')?s:s.closest('.sim'),box=sim.parentElement,hud=box.querySelector('.hud'),c=bar(),bg=big(sim),started=false;
+    box.setAttribute('data-own-snd','1');
+    (hud||sim).insertAdjacentElement('afterend',c.bar);
+    function go(){window.SIMGO=1;started=true;sim.classList.add('fstarted')}
+    function play(){var g=A.get();if(!started||g[0]>=g[1]-.05){A.stop();A.set(0)}go();A.start(true)}
+    bg.onclick=function(e){e.stopPropagation();play()};
+    c.play.onclick=function(){A.running()?A.stop():play()};
+    c.re.onclick=function(){A.stop();A.set(0);go();A.start(true)};
+    c.scrub.oninput=function(){var g=A.get();A.stop();go();A.set(c.scrub.value/1000*g[1])};
+    sim.addEventListener('click',function(e){if(e.target.closest('button'))return;if(!started)play();else c.play.onclick()});
+    var wrap=sim.closest('.wrap');
+    if(wrap)wrap.addEventListener('click',function(e){if(e.target.closest('.sb'))go()},true);
+    setInterval(function(){var g=A.get(),on=A.running();c.play.textContent=on?'❚❚ Pause':(started&&g[0]>=g[1]-.05?'↺ Play again':'▶ Play');if(started)c.scrub.value=Math.round(g[0]/g[1]*1000)},150);
+  }
+  /* 2. OsteoCrete filler chart */
+  var C=window.CMPAPI,cmp=document.getElementById('cmp');
+  if(C&&cmp){
+    var csim=cmp.closest('.sim'),cc=bar(),cb=big(csim);cc.scrub.style.display='none';
+    csim.insertAdjacentElement('afterend',cc.bar);csim.parentElement.setAttribute('data-own-snd','1');
+    function cgo(){csim.classList.add('fstarted')}
+    cb.onclick=function(e){e.stopPropagation();cgo();C.play(true)};
+    cc.play.onclick=function(){cgo();C.on()?C.pause():C.play(false)};
+    cc.re.onclick=function(){cgo();C.play(true)};
+    csim.addEventListener('click',function(e){if(e.target.closest('button'))return;cc.play.onclick()});
+    setInterval(function(){cc.play.textContent=C.on()?'❚❚ Pause':(C.done()?'↺ Play again':'▶ Play')},150);
+  }
+  /* 3. MagnetOs step players: one button, straight through */
+  var MP=window.MGPLAYERS;
+  if(MP){Object.keys(MP).forEach(function(k){var P=MP[k],b=P.box,w=b.querySelector('.svgw')||b,c=bar(),bg=big(w,true);c.scrub.style.display='none';
+    c.play.setAttribute('data-an','play');c.re.setAttribute('data-an','replay');
+    b.insertAdjacentElement('beforeend',c.bar);
+    [bg,c.play,c.re].forEach(function(x){x.addEventListener('click',function(e){e.stopPropagation()})});
+    function st(){b.classList.add('fstarted')}
+    bg.addEventListener('click',function(){st();P.play()});
+    c.play.addEventListener('click',function(){st();P.playing?P.pause():P.play()});
+    c.re.addEventListener('click',function(){st();P.reset();P.play()});
+    var rp=b.querySelector('.rp');if(rp)rp.style.display='none';
+    setInterval(function(){c.play.textContent=P.playing?'❚❚ Pause':(b.classList.contains('done')?'↺ Play again':'▶ Play')},150)})}
+})();
+</script>
+<script src="../share.js?v=4" defer></script>
+</body>
+</html>

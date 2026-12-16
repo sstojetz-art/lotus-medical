@@ -2,7 +2,11 @@
 (function(){
   var BASE='https://sstojetz-art.github.io/lotus-medical/brochures/';
   var INFO={
-    '':            ['Lotus Medical surgeon brochures','animated digital brochures for Shark Screw (foot and ankle, scaphoid), Integrity, Mg OsteoCrete, Mg OsteoCrete Protein Matrix, Mg OsteoRod, FibFix, MiniLock and LapiLock'],
+    '':            ['Lotus Medical surgeon brochures','animated digital brochures for Shark Screw (foot and ankle, scaphoid), Integrity, Mg OsteoCrete, Mg OsteoCrete Protein Matrix, Mg OsteoRod, FibFix, MiniLock, LapiLock, TendMIN, MagnetOs, Ortho350, OsteoPearl and XSONX'],
+    'ortho350/':   ['Adaptix Ortho350','the compact 3D X-ray system for hands, feet and joints, supplied to the VA and DoD through Spartan Medical'],
+    'osteopearl/': ['OsteoPearl','the bone pearl system for vertebral compression fractures, supplied to the VA and DoD through Spartan Medical'],
+    'xsonx/':      ['XSONX','the cordless sonic wound debridement system, supplied to the VA and DoD through Spartan Medical'],
+    'tendmin/':    ['TendMIN','ultrasound-guided Achilles repair through a 1 cm incision'],
     'magnetos/':   ['MagnetOs','the Kuros Biosciences synthetic bone graft for foot and ankle fusion'],
     'shark-screw/':['Shark Screw','the Shark Screw Cage for 1st MTP fusion, plus nonunion fixation'],
     'shark-screw-scaphoid/':['Shark Screw Scaphoid','scaphoid non-union revision with the allograft bone screw'],
