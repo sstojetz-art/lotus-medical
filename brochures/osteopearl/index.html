@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OsteoPearl Sizzler | Lotus Medical and Spartan Medical</title>
+<style>
+/* Lotus black and gold, bone ivory. One knob (root size) scales every panel to the screen. */
+:root{--gold:#D5B863;--hi:#F1DC9C;--bone:#EFE8D0;--gray:#b1a998;--line:rgba(213,184,99,.32);color-scheme:dark}
+html{font-size:clamp(14px,min(1.4vw,2.28vh),25px)}
+html.mini{font-size:clamp(15px,min(1.56vw,2.36vh),22px)}
+@media (orientation:portrait){html,html.mini{font-size:clamp(14px,min(2.42vw,1.78vh),24px)}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#000;color:#fff;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{overflow:hidden}
+#deck{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.panel{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding:3.5rem 3.2rem 3.1rem;overflow:hidden}
+.wrap{width:100%;max-width:76rem;margin:auto;position:relative;z-index:2}
+h1,h2,h3{font-weight:700;line-height:1.02;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:4.5rem}h2{font-size:3.1rem}h3{font-size:1.35rem;letter-spacing:-.01em;line-height:1.15}
+p{line-height:1.42}
+.gold{color:var(--gold)}
+.lede{font-size:1.32rem;color:#ebe6d9;margin-top:1.2rem;max-width:34em}
+.small{font-size:.95rem;color:var(--gray);margin-top:1rem;line-height:1.45}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 74% 44%,rgba(213,184,99,.24),transparent 52%),radial-gradient(ellipse at 8% 100%,rgba(213,184,99,.10),transparent 46%)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:50;transition:width .5s}
+#brand{position:fixed;top:.6rem;left:1.1rem;z-index:40;height:3rem;display:flex;align-items:center;gap:.9rem;transition:opacity .4s}
+#brand img{height:3rem;width:auto;display:block}#brand img:last-child{height:1.95rem}#brand i{width:1px;height:2.2rem;background:var(--gold);opacity:.7}
+.duo{display:flex;align-items:center;justify-content:center;gap:2.6rem;margin-bottom:1.5rem}.duo>i{width:2px;align-self:stretch;background:var(--gold);margin:.6rem 0}
+.duo .sp{text-align:center}.duo .sp span{display:block;color:var(--hi);font-size:1.02rem;font-weight:700;margin-top:.9rem}
+.close .duo img{margin:0;height:min(25vh,13rem)}.close .duo .sp img{height:min(12.5vh,6.4rem);margin:0 auto}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:2rem}.ohead img{height:3.3rem;width:auto;flex:none}
+#dots{position:fixed;right:.35rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;z-index:40}
+#dots button{width:2rem;height:1.75rem;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+#dots button::before{content:"";width:.62rem;height:.62rem;border-radius:50%;border:2px solid var(--gold);transition:.3s}
+#dots button.on::before{background:var(--gold);transform:scale(1.35)}
+#next{position:fixed;bottom:.2rem;left:50%;margin-left:-1.5rem;width:3rem;height:2.6rem;z-index:40;background:none;border:0;color:var(--gold);cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+#next svg{width:1.9rem;height:1.9rem}
+@keyframes bob{50%{transform:translateY(6px)}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+/* entrances: visible at rest, replayed each time a panel arrives */
+.in .r{animation:r .85s cubic-bezier(.2,.9,.25,1.08) both;animation-delay:calc(var(--d,0)*.11s)}
+.in .p{animation:p .75s cubic-bezier(.3,1.5,.4,1) both;animation-delay:calc(var(--d,0)*.11s)}
+@keyframes r{from{opacity:0;transform:translateY(2.6rem)}}
+@keyframes p{from{opacity:0;transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero .name{font-size:1.5rem;font-weight:700;color:var(--hi);margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem}
+.chips span{border:2px solid var(--gold);padding:.6rem 1rem;font-weight:700;font-size:1.08rem;color:var(--hi)}
+.chips span:first-child{background:var(--gold);color:#000}
+.pic{position:relative;display:grid;place-items:center}
+.pic .g{position:absolute;height:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(241,220,156,.34),transparent 66%);animation:glow 5s ease-in-out infinite}
+.pic img{position:relative;height:min(78vh,38rem);max-width:100%;object-fit:contain;animation:flo 8s ease-in-out infinite;filter:drop-shadow(0 2rem 2.4rem rgba(0,0,0,.65))}
+@keyframes flo{50%{transform:translateY(-1rem) rotate(2.4deg)}}
+@keyframes glow{50%{transform:scale(1.14);opacity:.65}}
+
+/* watch */
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:.9rem}
+.sbs{display:flex;gap:.45rem;flex:1 1 34rem;max-width:44rem}
+.sb{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;padding:.75rem .3rem;font:700 1.12rem Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.sb.on{background:var(--gold);border-color:var(--gold);color:#000}
+.sim{position:relative;background:#070707;border:1px solid var(--line);overflow:hidden}
+.sim canvas{display:block;width:100%;height:calc(100dvh - 18.6rem)}
+.prog{height:5px;background:#1d1a12}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+.hud{display:flex;align-items:center;gap:1.4rem;border:1px solid var(--line);border-top:0;padding:.8rem 1.1rem;background:#0c0b09}
+.hud b{font-size:2rem;color:var(--gold);flex:0 0 8.4rem;letter-spacing:-.02em}
+.hud p{font-size:1.28rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;flex:1}
+.fs{flex:none;background:none;border:2px solid var(--gold);color:var(--hi);font:700 1rem Arial,sans-serif;padding:.7rem .9rem;cursor:pointer}
+html.big #brand,html.big #dots,html.big #next,html.big #bar{display:none}
+html.big #deck{overflow:hidden}
+.wrap.big{position:fixed;inset:0;max-width:none;z-index:60;background:#000;padding:.7rem;display:flex;flex-direction:column;justify-content:center}
+.wrap.big h2{display:none}.wrap.big .whead{margin-bottom:.5rem}.wrap.big .sbs{max-width:none}
+.wrap.big .sim canvas{height:calc(100dvh - 11rem)}
+
+/* why it matters */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.dots100{display:grid;grid-template-columns:repeat(10,1fr);gap:.5rem;max-width:30rem;margin:0 auto;width:100%}
+.dots100 svg{width:100%;display:block;color:#3b372e}
+.dots100 svg.hit{color:var(--gold)}
+.in .dots100 svg.hit{animation:hit .5s both;animation-delay:calc(.7s + var(--i)*.085s)}
+@keyframes hit{from{color:#3b372e;transform:scale(.6)}60%{transform:scale(1.4)}}
+.huge{font-size:7rem;font-weight:700;line-height:.9;color:var(--gold);letter-spacing:-.05em}
+.stat{border-top:2px solid var(--gold);padding-top:1rem;margin-top:1.6rem;font-size:1.28rem;line-height:1.4}
+.stat b{color:var(--hi)}
+
+/* implant */
+.imp{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.6rem;align-items:center}
+.imp .pic img{height:min(66vh,32rem)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.6rem}
+.f{background:#14120d;border:1px solid var(--line);padding:1.15rem 1.2rem;position:relative;overflow:hidden}
+.f b{display:block;font-size:2.15rem;color:var(--gold);letter-spacing:-.03em;line-height:1;margin-bottom:.5rem}
+.f p{font-size:1.12rem;color:#e4dfd2}
+.f::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.2),transparent);transform:skewX(-18deg)}
+.in .f::after{animation:sh 1.4s both;animation-delay:calc(.9s + var(--d,0)*.12s)}
+@keyframes sh{to{left:130%}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:8.6rem 1fr 1fr;margin-top:1.5rem}
+.cmp>div{padding:.85rem 1.1rem;font-size:1.2rem;line-height:1.3;border-bottom:1px solid #2b2820;display:flex;align-items:center}
+.cmp .k{color:var(--gray);font-size:1.08rem;padding-left:0}
+.cmp .o{background:#1b170c;border-left:3px solid var(--gold);color:#fff;font-weight:700}
+.cmp .h{padding:0;border:0;display:block;position:relative}
+.cmp .h canvas{width:100%;display:block;height:min(24vh,12rem);object-fit:contain;background:#0d0c0a}
+.cmp .h strong{display:block;padding:.7rem 1.1rem;font-size:1.5rem}
+.cmp .h.o strong{color:var(--gold)}
+
+/* technique */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:1.8rem}
+.flow figure{text-align:center}
+.cir{aspect-ratio:1;border-radius:50%;overflow:hidden;border:.28rem solid #3a3527;transition:border-color .5s,transform .5s,box-shadow .5s;background:#222}
+.cir img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);display:block;transition:transform 2.6s}
+.flow figure.on .cir{border-color:var(--gold);transform:scale(1.045);box-shadow:0 0 2.2rem rgba(213,184,99,.4)}
+.flow figure.on .cir img{transform:scale(1.22)}
+.flow h3{margin:1rem 0 .4rem;font-size:1.5rem}.flow figure.on h3{color:var(--gold)}
+.flow p{font-size:1.1rem;color:#ddd6c6}
+
+/* evidence */
+.ev{display:grid;grid-template-columns:1.12fr .88fr;gap:2.6rem;margin-top:1.4rem;align-items:start}
+.bars{display:grid;gap:.85rem}
+.bars label{font-size:1.15rem;font-weight:700;display:block;margin-bottom:.3rem}
+.tr{height:3.1rem;background:#1a1813;position:relative}
+.tr i{position:absolute;inset:0 auto 0 0;background:var(--gold);transform-origin:left}
+.tr i.a{background:#b4534a}
+.in .tr i{animation:fx 1.5s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(.3s + var(--d)*.28s)}
+@keyframes fx{from{transform:scaleX(0)}}
+.tr b{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1.8rem;color:#000;letter-spacing:-.03em}
+.tr i.a+b{color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.3rem}
+.trio b{display:block;font-size:3.1rem;color:var(--gold);letter-spacing:-.04em;line-height:1}
+.trio span{font-size:1.06rem;line-height:1.3;display:block;margin-top:.3rem}
+.full{background:#14120d;border:1px solid var(--line);padding:1.3rem 1.4rem}
+.full h3{color:var(--hi);margin-bottom:.8rem}
+.full li{list-style:none;font-size:1.08rem;line-height:1.38;padding:.55rem 0;border-top:1px solid #2f2b20;color:#e4dfd2}
+
+/* healing */
+.heal{display:grid;grid-template-columns:1fr 1fr .72fr;gap:1.3rem;margin-top:1.2rem;align-items:center}
+.heal .big{font-size:5.4rem;font-weight:700;color:var(--gold);letter-spacing:-.05em;line-height:.9}.heal .big small{display:block;font-size:1.7rem;letter-spacing:-.01em;margin-top:.4rem}.heal .lede{margin-top:1.2rem;min-height:5.8em}
+.slot{position:relative;aspect-ratio:1;max-height:calc(100dvh - 18.5rem);width:100%;background:#111;overflow:hidden;border:1px solid var(--line)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.slot img.on{opacity:1}
+.slot span{position:absolute;left:0;bottom:0;background:#000;padding:.5rem .8rem;font-size:1.05rem;font-weight:700;z-index:2}
+.wk{display:flex;gap:.6rem;margin-top:1.2rem}
+.wk button{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;font:700 1.35rem Arial,sans-serif;padding:.8rem;cursor:pointer;position:relative;overflow:hidden}
+.wk button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.6rem}
+.kit div{background:#14120d;border:1px solid var(--line);padding:1.1rem;text-align:center}
+.kit svg{width:100%;height:min(20vh,9.5rem);display:block;margin-bottom:.8rem}
+.kit h3{font-size:1.25rem}.kit p{font-size:1.06rem;color:#ddd6c6;margin-top:.4rem}
+.ord{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.9rem}
+.ord div{background:var(--gold);color:#000;padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ord b{font-size:2rem;letter-spacing:-.03em}.ord span{font-size:1.06rem;line-height:1.3;text-align:right}
+
+/* orders */
+table{width:100%;border-collapse:collapse;margin-top:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.46rem .8rem;border-bottom:1px solid #2b2820;font-size:1.13rem}
+th{color:var(--gold);font-size:1.05rem}
+td:nth-child(n+2){font-weight:700;white-space:nowrap}
+tr.main td{background:var(--gold);color:#000;font-weight:700}
+.cons{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1rem;margin-top:1.3rem}
+.cons span{display:block;font-size:1rem;color:var(--gray)}.cons b{font-size:1.18rem;white-space:nowrap}
+
+/* close */
+.close{text-align:center}
+.close img{height:min(28vh,15rem);width:auto;margin-bottom:1.1rem}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:50rem;margin:1.2rem auto 0}
+.cts div{border:2px solid var(--gold);padding:.9rem 1.2rem;text-align:left;background:#14120d}
+.cts b{font-size:1.6rem;display:block}.cts i{font-style:normal;color:var(--gold);font-size:1.05rem;display:block;margin:.2rem 0 .6rem}
+.cts a{display:block;color:#fff;text-decoration:none;font-size:1.18rem;padding:.2rem 0}
+.tag{color:var(--gold);font-weight:700;font-size:1.25rem;margin-top:1rem}
+.fine{font-size:.86rem;color:#aaa290;line-height:1.42;max-width:74em;margin:.8rem auto 0}
+
+@media (orientation:portrait){.duo{gap:1.8rem}.close .duo img{height:10.5rem}.close .duo .sp img{height:5rem}.ohead img{height:2.9rem}
+ .panel{padding:4.2rem 2.4rem 3.6rem 1.7rem}
+ h1{font-size:4.3rem}h2{font-size:3.1rem}
+ .hero,.two,.imp,.ev{grid-template-columns:1fr;gap:1.8rem}
+ .pic img{height:36vh}.imp .pic img{height:25vh}
+ .dots100{max-width:24rem}
+ .whead{margin-bottom:1.2rem}.sbs{flex-basis:100%;max-width:none}
+ .hud{flex-wrap:wrap}.hud b{flex:1}.hud p{flex:1 0 100%;order:3}
+ .flow{grid-template-columns:1fr 1fr;gap:1.8rem 1.4rem}.flow .cir{max-width:14.2rem;margin:auto}.flow h3{margin:.7rem 0 .2rem}.flow{margin-top:1.2rem}
+ .full{padding:1rem 1.2rem}.full li{padding:.42rem 0}.tr{height:2.6rem}.bars{gap:.6rem}.ev{gap:1.2rem}.trio{margin-top:.7rem}[data-name="Published results"] h2{font-size:2.7rem}[data-name="Published results"] .small{margin-top:.6rem}.flow p{font-size:1.06rem}
+ .kit svg{height:8.5rem}
+ .cmp{grid-template-columns:6.4rem 1fr 1fr}
+ .cons{grid-template-columns:1fr 1fr}
+ .slot{max-height:none}.heal{grid-template-columns:1fr 1fr}.heal>div:last-child{grid-column:1/-1;display:flex;gap:2rem;align-items:center}.heal .lede{margin:0;min-height:3em}
+ .sim canvas{height:54vh}
+ .wrap.big .sim canvas{height:calc(100dvh - 15rem)}
+}
+@media (max-width:600px){html,html.mini{font-size:13.5px}.panel{padding:4rem 2.2rem 3.6rem 1.1rem}h1{font-size:3.1rem}h2{font-size:2.3rem}.facts,.cts,.ord{grid-template-columns:1fr}.sb{font-size:.95rem}.trio b{font-size:2.3rem}.cmp>div{padding:.8rem .6rem;font-size:1.08rem}.cmp .h strong{padding:.6rem;font-size:1.2rem}.cmp{grid-template-columns:4.8rem 1fr 1fr}th,td{padding:.5rem .35rem;font-size:1rem}}
+
+/* app standard: Brochures and Share at top right, one Play button per film */
+#home{position:fixed;top:.75rem;right:clamp(14px,2.4vw,30px);z-index:60;font:700 14px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D5B863;text-decoration:none;border:1px solid rgba(213,184,99,.5);padding:9px 12px;background:rgba(0,0,0,.75)}
+#lshare{letter-spacing:.1em!important;font-family:Arial,sans-serif!important}
+html.big #home,html.big #lshare{display:none!important}
+.sim{position:relative}
+#sim canvas{height:calc(100dvh - 22.6rem)}.wrap.big #sim canvas{height:calc(100dvh - 15rem)}
+.fctl{padding:.55rem .9rem!important;flex-wrap:nowrap!important}.fctl button{font:700 1.05rem Arial,sans-serif!important;letter-spacing:.03em!important;text-transform:none!important;padding:.6rem 1rem!important;white-space:nowrap}.fctl button.g{min-width:8.4rem!important}.fctl input[type=range]{min-width:5rem!important;height:2rem}
+.fbig{font-family:Arial,sans-serif;padding-left:.12em!important}
+@media (orientation:portrait){#sim canvas{height:49vh}.wrap.big #sim canvas{height:calc(100dvh - 19.5rem)}}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}.docs a{display:flex;gap:1.1rem;align-items:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:#14120d;padding:1.2rem 1.3rem}.docs a:hover,.docs a:focus-visible{border-color:var(--gold)}.docs i{font:700 1.05rem Arial;background:var(--gold);color:#000;padding:.55rem .6rem}.docs b{display:block;font-size:1.36rem;line-height:1.2}.docs span{display:block;font-size:1.12rem;line-height:1.35;color:#d6cfbe;margin-top:.25rem}
+@media (max-width:640px){.docs{grid-template-columns:1fr}}
+@media (orientation:portrait) and (min-width:641px){html:not(.mini){font-size:clamp(15px,min(2.3vw,1.62vh),23px)!important}}
+@media (max-width:640px){#sim canvas{height:41vh}.duo{gap:1rem!important}.close .duo img{height:6.4rem!important}.close .duo .sp img{height:2.7rem!important}.duo .sp span{font-size:.8rem!important}.ohead{flex-wrap:wrap;gap:.6rem}#brand img{height:2.2rem!important}#brand img:last-child{height:1.4rem!important}#brand{gap:.5rem!important}.sbs{gap:.3rem!important}.panel{overflow-x:hidden}table{font-size:.86em}.fctl .fre{display:none}}
+</style>
+<script>(function(){try{var u=navigator.userAgent,i=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if((i&&Math.min(screen.width,screen.height)<800)||/[?&#]mini/.test(location.href))document.documentElement.classList.add('mini')}catch(e){}})();</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Lotus"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png">
+</head>
+<body>
+<a id="home" href="../index.html">&#8249; Brochures</a>
+<div id="bar"></div>
+<div id="brand"><img src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer."><i></i><img src="img/spartan.webp" alt="Spartan Medical"></div>
+<nav id="dots" aria-label="Sections"></nav>
+<button id="next" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 9l7 7 7-7"/></svg></button>
+<main id="deck">
+
+<section class="panel" data-name="Home"><div class="bg"></div>
+ <div class="wrap hero">
+  <div>
+   <div class="name r">OsteoPearl&reg; Biological Allograft Chain</div>
+   <h1 class="r" style="--d:1">Fill the fracture with bone.</h1>
+   <p class="lede r" style="--d:2">A chain of cortical bone pearls for painful vertebral compression fractures. It goes in through a needle, packs the broken vertebra, and gives new bone a place to grow. No cement.</p>
+   <div class="chips"><span class="p" style="--d:4">100% cortical bone</span><span class="p" style="--d:5">Cement-free</span><span class="p" style="--d:6">Over 500 procedures</span></div>
+   <p class="small r" style="--d:7">Made by Lenoss Medical. Presented by Lotus Medical and Spartan Medical.</p>
+  </div>
+  <div class="pic p" style="--d:2"><div class="g"></div><img src="img/chain.webp" alt="OsteoPearl implant: a flexible chain of cortical bone pearls"></div>
+ </div>
+</section>
+
+<section class="panel" data-name="Watch it work">
+ <div class="wrap" id="watch">
+  <div class="whead"><h2 class="r">Watch it work.</h2>
+   <div class="sbs r" style="--d:1" role="group" aria-label="Animation stage"><button class="sb on">Fracture</button><button class="sb">Access</button><button class="sb">Space</button><button class="sb">Fill</button><button class="sb">Scaffold</button></div></div>
+  <div class="r" style="--d:2">
+   <div class="sim" id="sim"><canvas id="cv" width="1600" height="800" role="img" aria-label="Side view of the spine. A cannula enters a fractured vertebra, a space is opened, and a chain of bone pearls fills it."></canvas><div class="prog"><i id="pb"></i></div></div>
+   <div class="hud"><b id="hv">Fracture</b><p id="cap"></p><button class="fs" id="fs">Full screen</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="panel" data-name="Why it matters"><div class="bg"></div>
+ <div class="wrap two">
+  <div>
+   <h2 class="r">The first fracture is a warning.</h2>
+   <div class="huge p" style="--d:2;margin-top:1.6rem">1 in 5</div>
+   <p class="lede r" style="--d:3;margin-top:.8rem">women who broke a vertebra broke another within a year.</p>
+   <p class="stat r" style="--d:4">The United States sees an estimated <b>1.5 million</b> vertebral compression fractures a year. Many are never diagnosed.</p>
+   <p class="small r" style="--d:5">19.2% within one year, postmenopausal women with a new vertebral fracture: Lindsay et al., JAMA 2001;285:320. US estimate: Lenoss Medical.</p>
+  </div>
+  <div class="dots100 r" style="--d:2" id="d100" role="img" aria-label="19 of 100 vertebrae lit in gold"></div>
+ </div>
+</section>
+
+<section class="panel" data-name="The implant">
+ <div class="wrap imp">
+  <div class="pic p"><div class="g"></div><img src="img/chain.webp" alt=""></div>
+  <div>
+   <h2 class="r">Ten pearls. One flexible chain.</h2>
+   <div class="facts">
+    <div class="f r" style="--d:2"><b>100%</b><p>Cortical bone, from donated human tissue. The dense, load-bearing kind.</p></div>
+    <div class="f r" style="--d:3"><b>3&ndash;4 mm</b><p>Pearl diameter. Small enough to pass through an 8-gauge cannula.</p></div>
+    <div class="f r" style="--d:4"><b>Flexible</b><p>Bone links let the chain fold and pack into the shape of the defect.</p></div>
+    <div class="f r" style="--d:5"><b>Demineralized</b><p>The surface is prepared to support new bone: osteoconductive and osteoinductive.</p></div>
+   </div>
+   <p class="small r" style="--d:6">Supplied in 1cc and 2cc chains. Sources: Spartan Medical VA-DoD brochure, Rev E; Viola et al., NASSJ 2026.</p>
+  </div>
+ </div>
+</section>
+
+<section class="panel" data-name="Cement or bone">
+ <div class="wrap">
+  <h2 class="r">Cement or bone.</h2>
+  <div class="cmp r" style="--d:1">
+   <div class="k"></div>
+   <div class="h"><canvas id="c1" width="640" height="260"></canvas><strong>Bone cement</strong></div>
+   <div class="h o"><canvas id="c2" width="640" height="260"></canvas><strong>OsteoPearl</strong></div>
+   <div class="k">Material</div><div>Acrylic (PMMA)</div><div class="o">Cortical bone</div>
+   <div class="k">Goes in as</div><div>A liquid that hardens in the body</div><div class="o">Solid pearls, placed under fluoroscopy</div>
+   <div class="k">Fumes</div><div>Acrylic vapor while mixing</div><div class="o">None</div>
+   <div class="k">Over time</div><div>Stays acrylic</div><div class="o">Scaffold for new bone, on and into the pearls</div>
+  </div>
+  <p class="small r" style="--d:3">Material comparison, not a head-to-head clinical trial. Sources: Lenoss Medical; Viola et al., NASSJ 2026.</p>
+ </div>
+</section>
+
+<section class="panel" data-name="Technique">
+ <div class="wrap">
+  <h2 class="r">From fracture to scaffold.</h2>
+  <div class="flow" id="flow">
+   <figure class="r on" style="--d:1"><div class="cir"><img src="img/f1.webp" alt="Cracked vertebra"></div><h3>Find it</h3><p>Painful compression fracture, confirmed on imaging.</p></figure>
+   <figure class="r" style="--d:2"><div class="cir"><img src="img/f2.webp" alt="Chain entering the vertebra through a cannula"></div><h3>Reach it</h3><p>An 8-gauge cannula goes in. Elevoss makes the space. The chain follows.</p></figure>
+   <figure class="r" style="--d:3"><div class="cir"><img src="img/f3.webp" alt="Vertebra packed with pearls"></div><h3>Pack it</h3><p>Pearls fill the space from front to back, endplate to endplate.</p></figure>
+   <figure class="r" style="--d:4"><div class="cir"><img src="img/f4.webp" alt="New bone within the vertebra"></div><h3>Let bone work</h3><p>The pearls act as a scaffold for the patient&rsquo;s own new bone.</p></figure>
+  </div>
+  <p class="small r" style="--d:6">Illustrations courtesy of Lenoss Medical. Steps from the OsteoPearl technique guide. The fourth shows the intended result, not a measured outcome. In the published series, pearls were hydrated in saline for 30 seconds before use. Follow the instructions for use.</p>
+ </div>
+</section>
+
+<section class="panel" data-name="Published results">
+ <div class="wrap">
+  <h2 class="r">Pain fell by more than half.</h2>
+  <div class="ev">
+   <div class="r" style="--d:1">
+    <div class="bars">
+     <div><label>Before the procedure</label><div class="tr"><i class="a" style="--d:0;width:80.8%"></i><b>8.1</b></div></div>
+     <div><label>1 to 3 months after</label><div class="tr"><i style="--d:1;width:32.3%"></i><b>3.2</b></div></div>
+     <div><label>4 to 6 months after</label><div class="tr"><i style="--d:2;width:34.8%"></i><b>3.5</b></div></div>
+    </div>
+    <p class="small" style="margin-top:.6rem">Average pain score, 0 to 10. Both drops were statistically significant.</p>
+    <div class="trio"><div><b data-n="55">55</b><span>patients</span></div><div><b data-n="80">80</b><span>vertebrae</span></div><div><b>0</b><span>leaks into a vein</span></div></div>
+   </div>
+   <div class="full r" style="--d:2"><h3>The full picture</h3><ul>
+    <li>Graft was seen outside the vertebra in 22 of 80 (27.5%), mostly in the disc. No symptoms, no reoperations.</li>
+    <li>Height held or improved in 41 of 80 at one year. The average change was not significant.</li>
+    <li>A neighboring vertebra fractured within a year in 8 of 55 patients.</li>
+    <li>One surgeon, looking back, with no cement group. The senior author consults for Lenoss.</li></ul></div>
+  </div>
+  <p class="small r" style="--d:4">Viola DCM, et al. North American Spine Society Journal 2026;27:100931. Hospital for Special Surgery and Weill Cornell.</p>
+ </div>
+</section>
+
+<section class="panel" data-name="Bone response">
+ <div class="wrap">
+  <h2 class="r">Bone moves in. <span class="gold">Sheep study.</span></h2>
+  <div class="wk r" style="--d:1" id="wk"><button class="on">3 weeks</button><button>6 weeks</button><button>12 weeks</button></div>
+  <div class="heal r" style="--d:2">
+   <div class="slot" data-s><img class="on" src="img/ct3.webp" alt="Micro CT, 3 weeks"><img src="img/ct6.webp" alt="Micro CT, 6 weeks"><img src="img/ct12.webp" alt="Micro CT, 12 weeks"><span>Micro CT</span></div>
+   <div class="slot" data-s><img class="on" src="img/h3.webp" alt="Histology, 3 weeks"><img src="img/h6.webp" alt="Histology, 6 weeks"><img src="img/h12.webp" alt="Histology, 12 weeks"><span>Histology</span></div>
+   <div><div class="big"><span id="wkn">3</span><small>weeks</small></div><p class="lede" id="wkc"></p></div>
+  </div>
+  <p class="small r" style="--d:4;margin-top:.5rem">Ovine animal study images courtesy of Lenoss Medical. Animal results may not predict results in people.</p>
+ </div>
+</section>
+
+<section class="panel" data-name="The kit">
+ <div class="wrap">
+  <h2 class="r">The VA and DoD kit.</h2>
+  <div class="kit">
+   <div class="r" style="--d:1"><svg viewBox="0 0 200 120"><g id="kc"></g></svg><h3>Allograft chain</h3><p>1cc and 2cc sizes, up to 4cc per kit</p></div>
+   <div class="r" style="--d:2"><svg viewBox="0 0 200 120"><g transform="rotate(-18 100 60)"><rect x="46" y="55" width="122" height="10" fill="#9aa3ab"/><rect x="46" y="55" width="122" height="4" fill="#dfe5ea"/><path d="M168 55l20 5-20 5z" fill="#dfe5ea"/><rect x="18" y="34" width="28" height="52" rx="8" fill="#D5B863"/></g></svg><h3>Access cannula</h3><p>8-gauge, with diamond or beveled tip trocar</p></div>
+   <div class="r" style="--d:4"><svg viewBox="0 0 200 120"><g transform="rotate(-18 100 60)"><rect x="40" y="54" width="140" height="12" fill="#9aa3ab"/><rect x="40" y="54" width="140" height="5" fill="#dfe5ea"/><rect x="14" y="46" width="28" height="28" rx="14" fill="#D5B863"/></g></svg><h3>Bone filler</h3><p>8-gauge, to push the chain home</p></div>
+  </div>
+  <div class="ord"><div class="r" style="--d:5"><b>CLIN0744</b><span>Order number<br>for the VA</span></div><div class="r" style="--d:6"><b>DLIN3497</b><span>Order number<br>for the DoD</span></div></div>
+  <p class="small r" style="--d:7">Main items shown. Listed as the Advanced Intramedullary Stabilization Kit. For the full contents, see the Spartan Medical OsteoPearl brochure, VA-DoD, Rev E, December 2026.</p>
+ </div>
+</section>
+
+<section class="panel" data-name="VA and DoD ordering">
+ <div class="wrap">
+  <div class="ohead"><h2 class="r">On contract for the VA and DoD.</h2><img class="r" src="img/spartan.webp" alt="Spartan Medical"></div>
+  <table class="r" style="--d:1"><thead><tr><th>Item</th><th>VA</th><th>DoD</th></tr></thead><tbody>
+   <tr class="main"><td>Complete kit</td><td>CLIN0744</td><td>DLIN3497</td></tr>
+   <tr><td>Allograft chain, 1cc</td><td>CLIN01279</td><td>DLIN4044</td></tr>
+   <tr><td>Allograft chain, 2cc</td><td>CLIN01280</td><td>DLIN4045</td></tr>
+   <tr><td>Access cannula, diamond tip trocar, 8G</td><td>CLIN01341</td><td>DLIN4080</td></tr>
+   <tr><td>Access cannula, beveled tip trocar</td><td>CLIN01342</td><td>DLIN4081</td></tr>
+   <tr><td>OsteoPearl drill, 8G</td><td>CLIN01343</td><td>DLIN4082</td></tr>
+   <tr><td>Bone filler, 8G</td><td>CLIN01344</td><td>DLIN4083</td></tr>
+</tbody></table>
+  <div class="cons r" style="--d:3"><div><span>VA contract</span><b>36C10G23D0066</b></div><div><span>DoD DAPA</span><b>SP0200-19-H-0051</b></div><div><span>Cardinal Health PVON</span><b>118845</b></div><div><span>Owens &amp; Minor PVON</span><b>5967</b></div></div>
+  <p class="small r" style="--d:4">Supplied by Spartan Medical Inc., Gaithersburg, Maryland. (888) 240-8091, cs@spartanmedical.com. Government purchase cards accepted. Main items shown; numbers from Rev E, December 2026.</p>
+ </div>
+</section>
+
+<section class="panel" data-name="Lotus Medical"><div class="bg" style="transform:scaleX(-1)"></div>
+ <div class="wrap close">
+  <div class="duo p"><img src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer."><i></i><div class="sp"><img src="img/spartan.webp" alt="Spartan Medical"><span>Service-Disabled Veteran-Owned<br>Small Business</span></div></div>
+  <h2 class="r" style="--d:1">Bone for the next compression fracture.</h2>
+  <div class="cts"><div class="r" style="--d:2"><b>Scott Stojetz</b><i>Owner, Lotus Medical<br>Principal, Spartan Medical</i><a href="tel:+15133176971">513-317-6971</a><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a></div><div class="r" style="--d:3"><b>John Callahan</b><i>VP Sales, Lotus Medical<br>Sales Specialist, Spartan Medical</i><a href="tel:+13308586718">330-858-6718</a><a href="mailto:john@lotusmedcompany.com">john@lotusmedcompany.com</a></div></div>
+  <p class="tag r" style="--d:4">We Serve Before We Sell.</p>
+  <p class="fine r" style="--d:5">OsteoPearl is a registered trademark of Lenoss Medical, Inc., Providence, Rhode Island. The implant is donated human tissue, regulated by the FDA as a human cell and tissue product (HCT/P). Refer to the instructions for use for indications, contraindications, warnings and precautions. For healthcare professionals. Implant images and illustrations courtesy of Lenoss Medical and Spartan Medical. The cutaway animation is an illustration.</p>
+ </div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* 100 vertebrae, 19 lit */
+{const hits=new Set();while(hits.size<19)hits.add(Math.floor(rnd()*100));let k=0,h='';
+for(let i=0;i<100;i++){const on=hits.has(i);h+=`<svg viewBox="0 0 24 20"${on?` class="hit" style="--i:${k++}"`:''}><path fill="currentColor" d="M2 3Q12 6 22 3Q20 10 22 17Q12 14 2 17Q4 10 2 3z"/></svg>`}$('d100').innerHTML=h}
+
+/* pearl sprites: short bone cylinders, pre-drawn once */
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+const sprites=[0,1,2,3].map(v=>{const[c,x]=mk(112,92),W=76,H=62,X=18,Y=15,e=[9,13,6,16][v];
+ const body=()=>{x.beginPath();x.moveTo(X+e,Y);x.lineTo(X+W-e,Y);x.ellipse(X+W-e,Y+H/2,e,H/2,0,-Math.PI/2,Math.PI/2);x.lineTo(X+e,Y+H);x.ellipse(X+e,Y+H/2,e,H/2,0,Math.PI/2,-Math.PI/2);x.closePath()};
+ let g=x.createLinearGradient(0,Y,0,Y+H);g.addColorStop(0,'#fffbe4');g.addColorStop(.35,'#efe9c6');g.addColorStop(.75,'#bdb58e');g.addColorStop(1,'#7d7658');
+ x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=7;x.shadowOffsetY=3;body();x.fillStyle=g;x.fill();x.shadowColor='transparent';x.save();body();x.clip();
+ for(let i=0;i<90;i++){x.fillStyle=`rgba(${rnd()<.5?'120,112,80':'255,252,232'},${.1+rnd()*.2})`;x.beginPath();x.ellipse(X+rnd()*W,Y+rnd()*H,1+rnd()*3,1+rnd()*1.6,rnd()*3,0,7);x.fill()}x.restore();
+ x.beginPath();x.ellipse(X+W-e,Y+H/2,e,H/2,0,0,7);g=x.createLinearGradient(0,Y,0,Y+H);g.addColorStop(0,'#dcd5af');g.addColorStop(1,'#8f8764');x.fillStyle=g;x.fill();x.strokeStyle='rgba(80,72,48,.5)';x.lineWidth=1.4;x.stroke();return c});
+const pearl=(x,px,py,a,v,s)=>{x.save();x.translate(px,py);x.rotate(a);x.scale(s,s);x.drawImage(sprites[v],-56,-46);x.restore()};
+const link=(x,a,b,w)=>{x.strokeStyle='#5f5942';x.lineWidth=w+3;x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.strokeStyle='#cdc59d';x.lineWidth=w;x.stroke()};
+
+/* ---------- spine cutaway ---------- */
+const cv=$('cv'),C=cv.getContext('2d'),W=1600,H=800;
+/* trabecular bone texture */
+const trab=(w,h,base,n,lo,hi)=>{const[c,x]=mk(w,h);x.fillStyle=base;x.fillRect(0,0,w,h);const pts=[];let tries=0;
+ while(pts.length<n&&tries++<n*14){const r=lo+rnd()*(hi-lo),px=rnd()*w,py=rnd()*h;if(pts.every(p=>(p[0]-px)**2+(p[1]-py)**2>((p[2]+r)*.93)**2))pts.push([px,py,r])}
+ pts.forEach(([px,py,r])=>{const a=rnd()*3;x.fillStyle='rgba(255,236,190,.55)';x.beginPath();x.ellipse(px,py+1.5,r,r*.8,a,0,7);x.fill();x.fillStyle=`rgb(${92+rnd()*24},${52+rnd()*16},${36+rnd()*12})`;x.beginPath();x.ellipse(px,py,r*.86,r*.68,a,0,7);x.fill()});return c};
+const tex=trab(620,420,'#d9b98c',1500,3,8.5),tex2=trab(620,420,'#ecdcae',1700,2.6,6);
+const vb=(x,t,b,l,r,dip)=>{x.beginPath();x.moveTo(l,t+dip);x.bezierCurveTo(l+150,t+dip+16,r-170,t+14,r,t);x.bezierCurveTo(r-16,t+(b-t)*.4,r-16,t+(b-t)*.6,r,b);x.bezierCurveTo(r-150,b-14,l+150,b-14,l,b);x.bezierCurveTo(l+26,b-(b-t)*.3,l+26,t+dip+(b-t)*.25,l,t+dip);x.closePath()};
+const L=440,R=930,TOP=250,BOT=580,DIP=52;
+const[bgc,B]=mk(W,H);
+const build=x=>{
+ let g=x.createRadialGradient(700,400,80,700,400,1000);g.addColorStop(0,'#2a1c16');g.addColorStop(1,'#060505');x.fillStyle=g;x.fillRect(0,0,W,H);
+ /* muscle fibres behind */
+ for(let i=0;i<120;i++){x.strokeStyle=`rgba(${120+rnd()*50},${42+rnd()*20},${34+rnd()*16},${.07+rnd()*.12})`;x.lineWidth=3+rnd()*9;const sx=1080+rnd()*520;x.beginPath();x.moveTo(sx,-10);x.bezierCurveTo(sx+30,260,sx-30,520,sx+24,810);x.stroke()}
+ /* canal, cord */
+ x.fillStyle='#17120f';x.fillRect(940,0,130,H);g=x.createLinearGradient(962,0,1048,0);g.addColorStop(0,'#8f7a3c');g.addColorStop(.45,'#f0dc96');g.addColorStop(1,'#84703a');x.fillStyle=g;x.fillRect(966,0,78,H);
+ for(let i=0;i<9;i++){x.strokeStyle='rgba(110,88,36,.35)';x.lineWidth=2;x.beginPath();x.moveTo(972+i*8.4,0);x.lineTo(972+i*8.4,H);x.stroke()}
+ /* posterior elements */
+ const post=y=>{const p=()=>{x.beginPath();x.moveTo(1058,y-72);x.bezierCurveTo(1120,y-104,1180,y-52,1230,y-30);x.bezierCurveTo(1330,y+16,1440,y+74,1476,y+118);x.bezierCurveTo(1480,y+160,1420,y+168,1370,y+142);x.bezierCurveTo(1280,y+112,1190,y+104,1130,y+92);x.bezierCurveTo(1080,y+84,1056,y+44,1058,y-72);x.closePath()};p();const g=x.createLinearGradient(0,y-90,0,y+160);g.addColorStop(0,'#e9d3a4');g.addColorStop(1,'#8c6f46');x.fillStyle=g;x.fill();x.save();p();x.clip();for(let i=0;i<150;i++){x.fillStyle=`rgba(80,54,28,${.08+rnd()*.16})`;x.beginPath();x.arc(1050+rnd()*430,y-100+rnd()*270,1+rnd()*3.4,0,7);x.fill()}x.restore();x.strokeStyle='rgba(60,40,20,.7)';x.lineWidth=3;p();x.stroke()};
+ [-50,350,750].forEach(post);
+ /* discs */
+ const disc=(t,b,lt,lb)=>{x.beginPath();x.moveTo(L-4,t);x.bezierCurveTo(L-34,(t+lb)/2,L-30,lb,L-2,lb);x.bezierCurveTo(L+150,lb+18,R-170,b+12,R+4,b);x.bezierCurveTo(R+26,(t+b)/2,R+20,t,R+2,t);x.closePath();const g=x.createLinearGradient(L,0,R,0);g.addColorStop(0,'#7f7468');g.addColorStop(.5,'#cfc5b6');g.addColorStop(1,'#82776a');x.fillStyle=g;x.fill();x.save();x.clip();for(let i=0;i<40;i++){x.strokeStyle=`rgba(90,78,66,${.12+rnd()*.14})`;x.lineWidth=2;const yy=t-10+rnd()*(lb-t+30);x.beginPath();x.moveTo(L-30,yy);x.bezierCurveTo(L+140,yy+12,R-140,yy+12,R+30,yy);x.stroke()}x.restore()};
+ const bone=(t,b,dip)=>{vb(x,t,b,L,R,dip);x.save();x.clip();x.drawImage(tex,L-20,t-14,R-L+40,b-t+30);const g=x.createLinearGradient(L,0,R,0);g.addColorStop(0,'rgba(30,14,6,.42)');g.addColorStop(.35,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(30,14,6,.3)');x.fillStyle=g;x.fillRect(L-20,t-20,R-L+40,b-t+40);x.restore();vb(x,t,b,L,R,dip);x.lineJoin='round';x.strokeStyle='#8f713f';x.lineWidth=17;x.stroke();x.strokeStyle='#ead9ad';x.lineWidth=11;x.stroke()};
+ disc(176,TOP,0,TOP+DIP);disc(BOT,664,0,664);bone(-170,176,0);bone(664,1000,0);bone(TOP,BOT,DIP);
+ /* pedicle bridge with channel */
+ const ped=()=>{x.beginPath();x.moveTo(918,292);x.bezierCurveTo(980,282,1040,270,1092,262);x.lineTo(1104,388);x.bezierCurveTo(1040,392,980,402,918,414);x.closePath()};ped();x.save();x.clip();x.drawImage(tex,880,240,250,190);x.restore();x.strokeStyle='#8f713f';x.lineWidth=15;x.beginPath();x.moveTo(930,291);x.bezierCurveTo(980,282,1040,270,1092,262);x.moveTo(930,413);x.bezierCurveTo(980,402,1040,392,1104,388);x.stroke();x.strokeStyle='#ead9ad';x.lineWidth=9;x.stroke();
+};
+build(B);
+const cracks=[[[446,330],[486,352],[508,392],[556,402],[590,446],[640,462]],[[508,392],[500,440],[528,486],[520,532]],[[560,322],[572,360],[610,380],[628,420]],[[590,446],[582,498],[606,540]]];
+const drawCracks=(p,al)=>{if(al<=0)return;C.save();C.globalAlpha=al;C.lineJoin='round';for(const[w,c]of[[13,'rgba(150,20,10,.45)'],[6,'#140604']]){C.strokeStyle=c;C.lineWidth=w;cracks.forEach(k=>{const n=p*(k.length-1);C.beginPath();C.moveTo(...k[0]);for(let i=1;i<k.length;i++){if(n>=i)C.lineTo(...k[i]);else{const f=cl(n-i+1);C.lineTo(lerp(k[i-1][0],k[i][0],f),lerp(k[i-1][1],k[i][1],f));break}}C.stroke()})}C.restore()};
+/* cannula line through the pedicle */
+const A=[1640,150],Z=[806,428],ang=Math.atan2(Z[1]-A[1],Z[0]-A[0]),len=Math.hypot(Z[0]-A[0],Z[1]-A[1]);
+const cav={x:640,y:440,rx:176,ry:104,a:.05};
+/* packed pearls, front to back, linked as chains */
+const pk=[];{let t=0;while(t++<9000&&pk.length<64){const a=rnd()*6.283,r=Math.sqrt(rnd()),q=[cav.x+Math.cos(a)*r*(cav.rx-18),cav.y+Math.sin(a)*r*(cav.ry-17)];if(pk.every(k=>(k[0]-q[0])**2+(k[1]-q[1])**2>30*30))pk.push([q[0],q[1],(rnd()-.5)*2.6,Math.floor(rnd()*4)])}}
+const ord=[];{const rest=pk.slice();let c=[cav.x-cav.rx,cav.y+40];while(rest.length){let b=0,bd=1e9;rest.forEach((q,i)=>{const d=Math.hypot(q[0]-c[0],q[1]-c[1])+q[0]*.42;if(d<bd){bd=d;b=i}});c=rest[b];ord.push(rest.splice(b,1)[0])}}
+const N=ord.length,T=[0,3.4,6.4,9.4,17,22.5];
+const label=(t,x,y,a,al='left')=>{C.save();C.globalAlpha=a;const fs=Math.max(24,17*V.d/V.z);C.font=`700 ${fs}px Arial,sans-serif`;C.textAlign=al;C.lineWidth=7;C.strokeStyle='rgba(0,0,0,.85)';C.lineJoin='round';C.strokeText(t,x,y);C.fillStyle='#F4E6B8';C.fillText(t,x,y);C.restore()};
+const vessels=[];for(let i=0;i<11;i++){const a=i/11*6.283;let p=[cav.x+Math.cos(a)*(cav.rx+14),cav.y+Math.sin(a)*(cav.ry+12)];const v=[p];for(let k=0;k<5;k++){p=[lerp(p[0],cav.x,.24)+(rnd()-.5)*44,lerp(p[1],cav.y,.24)+(rnd()-.5)*34];v.push(p)}vessels.push(v)}
+const ell=(k=1)=>{C.beginPath();C.ellipse(cav.x,cav.y,cav.rx*k,cav.ry*k,cav.a,0,7)};
+let V={x0:0,y0:0,x1:W,y1:H,z:1};
+const fit=()=>{const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;const d=Math.min(2,devicePixelRatio||1),w=Math.round(cw*d),h=Math.round(ch*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const z=Math.max(w/W,h/H),vw=w/z,vh=h/z,x0=Math.max(0,Math.min(W-vw,vw<1300?345:0)),y0=Math.max(0,Math.min(H-vh,418-vh/2));V={x0,y0,x1:x0+vw,y1:y0+vh,z,d};C.setTransform(z,0,0,z,-x0*z,-y0*z)};
+const render=t=>{
+ fit();C.drawImage(bgc,0,0);
+ const pulse=.5+.5*Math.sin(t*4);
+ if(t<T[1]+.6){C.save();C.globalAlpha=(t<T[1]?1:1-(t-T[1])/.6)*(.16+.2*pulse);const g=C.createRadialGradient(540,420,20,540,420,230);g.addColorStop(0,'#ff4a2e');g.addColorStop(1,'rgba(255,60,30,0)');C.fillStyle=g;C.fillRect(300,180,480,470);C.restore()}
+ const open=ease((t-T[2])/2.1),heal=ease((t-T[4]-.5)/3.6);
+ drawCracks(t<T[1]?ease(t/1.6):1,1-heal*.72);
+ /* cavity */
+ if(open>0){C.save();ell(open);const g=C.createRadialGradient(cav.x-20,cav.y-20,10,cav.x,cav.y,cav.rx);g.addColorStop(0,'#1a0c07');g.addColorStop(.8,'#341a0f');g.addColorStop(1,'#5d351f');C.fillStyle=g;C.fill();C.restore()}
+ /* Elevoss cavity creator: steel blades bow open and are steered */
+ const defl=ease((t-T[3]+.9)/.8);if(t>T[2]&&t<T[3]){const ext=ease((t-T[2])/.7)*(1-defl),k=open*(1-defl),ex=lerp(Z[0],cav.x-cav.rx*.9,ext),ey=lerp(Z[1],cav.y-6,ext),bx=Z[0]-12,by=Z[1]+4,ph=Math.sin((t-T[2])*2.3)*1.5,dx=ex-bx,dy=ey-by,ln=Math.hypot(dx,dy)||1,nx=-dy/ln,ny=dx/ln;
+  const steel=(h,z)=>{const p=()=>{C.beginPath();C.moveTo(bx,by);C.bezierCurveTo(bx+dx*.22+nx*h,by+dy*.22+ny*h,bx+dx*.78+nx*h,by+dy*.78+ny*h,ex,ey);C.stroke()};C.lineCap='round';C.strokeStyle='rgba(0,0,0,.55)';C.lineWidth=17+z*4;p();const m=z>0;C.strokeStyle=m?'#8fa0ab':'#56626b';C.lineWidth=13+z*4;p();C.strokeStyle=m?'#f7fbfd':'#8b98a1';C.lineWidth=4+z*1.5;p()};
+  const bl=[0,1,2,3].map(q=>{const a=ph+q*Math.PI/2;return[Math.cos(a)*cav.ry*1.27*k,Math.sin(a)]}).sort((a,b)=>a[1]-b[1]);
+  bl.forEach(q=>steel(q[0],q[1]));
+  C.fillStyle='#dfe8ed';C.strokeStyle='#39434a';C.lineWidth=3;C.beginPath();C.arc(ex,ey,11,0,7);C.fill();C.stroke()}
+ /* pearls */
+ const fill=cl((t-T[3])/(T[4]-T[3]-.5)),start=i=>i/(N-1)*.62,travel=.38,tip=[Z[0]-18,Z[1]+6],pos=[];
+ for(let i=0;i<N;i++){const f=(fill-start(i))/travel;if(f<=0){pos.push(null);continue}const q=ord[i];
+  if(f>=1)pos.push(q);else if(f<.62){const s=f/.62;pos.push([lerp(A[0],tip[0],s),lerp(A[1],tip[1],s),ang+Math.PI,q[3],1])}else{const s=ease((f-.62)/.38);pos.push([lerp(tip[0],q[0],s),lerp(tip[1],q[1],s)+Math.sin(s*Math.PI)*-12,lerp(ang+Math.PI,q[2]+Math.PI,s)-Math.PI*s,q[3]])}}
+ const inCan=q=>q&&q[4],S=.46;
+ for(let i=1;i<N;i++){const a=pos[i-1],b=pos[i];if(a&&b&&i%10&&!inCan(a)&&!inCan(b)&&Math.hypot(a[0]-b[0],a[1]-b[1])<92)link(C,a,b,8)}
+ pos.forEach(q=>{if(q&&!inCan(q))pearl(C,q[0],q[1],q[2],q[3],S)});
+ /* scaffold: vessels then bone */
+ if(heal>0){C.save();C.globalAlpha=.9*cl(heal*2.2)*(1-heal*.45);C.lineCap='round';C.lineJoin='round';vessels.forEach(v=>{const n=cl(heal*1.9)*(v.length-1);for(const[w,c]of[[7,'#5a0f0c'],[4,'#e0483a']]){C.strokeStyle=c;C.lineWidth=w;C.beginPath();C.moveTo(...v[0]);for(let i=1;i<v.length;i++){if(n>=i)C.lineTo(...v[i]);else{const f=cl(n-i+1);C.lineTo(lerp(v[i-1][0],v[i][0],f),lerp(v[i-1][1],v[i][1],f));break}}C.stroke()}});C.restore();
+  C.save();C.globalAlpha=.6*ease((heal-.3)/.7);ell(1.03);C.clip();C.drawImage(tex2,cav.x-200,cav.y-135,400,270);C.restore();
+  C.save();C.globalAlpha=heal*(.35+.35*pulse);ell(1.05);C.strokeStyle='#F1DC9C';C.lineWidth=5;C.stroke();C.restore()}
+ /* cannula */
+ const ins=ease((t-T[1])/2.1)*(1-ease((t-T[4]+.1)/1.1));
+ if(ins>0){const d=lerp(-40,len,ins);C.save();C.translate(...A);C.rotate(ang);let g=C.createLinearGradient(0,-25,0,25);g.addColorStop(0,'#5a636b');g.addColorStop(.3,'#eef3f6');g.addColorStop(.6,'#9aa5ad');g.addColorStop(1,'#3a4148');C.fillStyle=g;C.fillRect(-60,-25,d+60,50);
+  const op=cl((t-T[3]+.2)/.3)*cl((T[4]+.1-t)/.3);if(op>0){C.globalAlpha=op;C.fillStyle='rgba(18,14,10,.92)';C.fillRect(60,-19,d-74,38);C.globalAlpha=1}
+  if(t<T[2]+.1){C.fillStyle='#dfe6ea';C.beginPath();C.moveTo(d,-18);C.lineTo(d+34,0);C.lineTo(d,18);C.fill()}C.restore();
+  for(let i=1;i<N;i++)if(inCan(pos[i])&&inCan(pos[i-1])&&i%10)link(C,pos[i-1],pos[i],7);
+  pos.forEach(q=>{if(inCan(q))pearl(C,q[0],q[1],q[2],q[3],S)})}
+ /* labels */
+ const st=stage(t);const lx=V.x0+30;label('Disc',L+170,226,.85);label('Spinal cord',1005,V.y1-22,.85,'center');if(V.x0<100)label('Front of the body',lx,V.y1-22,.8);
+ if(st===0)V.x0<100?label('Fractured vertebra',lx,420,1):label('Fracture',660,430,1);if(st===1)label('8-gauge cannula',V.x1-24,V.x1>1500?330:205,cl((t-T[1]-.8)*2),'right');if(st===1)label('Pedicle',1010,470,cl((t-T[1]-.8)*2),'center');if(st===2)label('Elevoss cavity creator',cav.x,cav.y+cav.ry+64,open*(1-defl),'center');
+ if(st===3)label('OsteoPearl chain',V.x1-24,V.x1>1500?330:205,cl((t-T[3]-.4)*2),'right');if(st===4)label('Illustration of the intended result',V.x1-24,V.y0+46,cl((t-T[4])*2),'right');
+};
+const stage=t=>{let s=0;for(let k=0;k<5;k++)if(t>=T[k])s=k;return s};
+const names=['Fracture','Access','Space','Fill','Scaffold'],caps=['Weakened bone gives way and the front of the vertebra collapses.','Through a 1 cm incision, an 8-gauge cannula passes into the bone under live imaging.','Elevoss, the patented Lenoss cavity creator, expands to open a space, then comes out.','The chain feeds through the cannula. Pearls pack the front first, then back.','The cannula comes out. The bone stays, as a scaffold for new bone.'];
+const sim=(()=>{let t=0,last=null,raf=0,s0=-1;const bt=[...document.querySelectorAll('.sb')];
+ const draw=()=>{render(t);$('pb').style.width=t/T[5]*100+'%';const s=stage(t);if(s!==s0){s0=s;$('hv').textContent=names[s];$('cap').textContent=caps[s];bt.forEach((b,k)=>b.classList.toggle('on',k===s))}};
+ const tick=n=>{if(last==null)last=n;t+=Math.min(.05,(n-last)/1000);last=n;if(t>=T[5]){t=T[5]-.001;draw();raf=0;return}draw();raf=requestAnimationFrame(tick)};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0};
+ bt.forEach((b,k)=>b.addEventListener('click',()=>{stop();t=T[k]+.01;draw();last=null;raf=requestAnimationFrame(tick)}));t=15.6;draw();
+ window.__sim=v=>{stop();t=v;draw()};
+ return{draw,start(keep){if(!window.SIMGO||raf)return;last=null;if(!keep)t=0;raf=requestAnimationFrame(tick)},stop,get(){return[t,T[5]]},set(v){t=Math.max(0,Math.min(T[5]-.001,v));draw()},running(){return!!raf}}})();window.SIMAPI=sim;
+{const w=$('watch'),b=$('fs'),tog=()=>{const on=w.classList.toggle('big');document.documentElement.classList.toggle('big',on);b.textContent=on?'Close':'Full screen';sim.draw()};b.addEventListener('click',tog);addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('big'))tog()});w._tog=tog}
+
+/* cement and bone loops */
+const cmp=(()=>{const x1=$('c1').getContext('2d'),x2=$('c2').getContext('2d');let raf=0,t=0,last=null;
+ const drops=[];for(let i=0;i<26;i++)drops.push([rnd()*6.28,rnd(),rnd()]);
+ const ps=[];{let k=0;while(k++<5000&&ps.length<15){const q=[110+rnd()*420,120+rnd()*96,(rnd()-.5)*1.6,Math.floor(rnd()*4)];if(ps.every(p=>Math.hypot(p[0]-q[0],p[1]-q[1])>68))ps.push(q)}ps.sort((a,b)=>b[1]-a[1])}
+ const box=(x,tn)=>{x.clearRect(0,0,640,260);x.fillStyle='#0d0c0a';x.fillRect(0,0,640,260);x.save();x.beginPath();x.moveTo(60,62);x.quadraticCurveTo(320,86,580,62);x.quadraticCurveTo(556,156,580,250);x.quadraticCurveTo(320,228,60,250);x.quadraticCurveTo(84,156,60,62);x.closePath();x.fillStyle=tn;x.fill();x.strokeStyle='#ead9ad';x.lineWidth=9;x.stroke();x.clip()};
+ const draw=()=>{const c=t%6,f=ease(c/3.6);box(x1,'#2b1a11');x1.fillStyle='#8d979d';x1.beginPath();for(let a=0;a<=6.3;a+=.1){const r=f*(1+.13*Math.sin(a*5+1)+.1*Math.sin(a*3));const px=320+Math.cos(a)*200*r,py=160+Math.sin(a)*66*r;a?x1.lineTo(px,py):x1.moveTo(px,py)}x1.fill();x1.fillStyle='rgba(255,255,255,.28)';x1.beginPath();x1.ellipse(270,138,90*f,14*f,-.1,0,7);x1.fill();x1.restore();x1.strokeStyle='#8d979d';x1.lineWidth=20;x1.lineCap='butt';if(c<3.8){x1.beginPath();x1.moveTo(320,0);x1.lineTo(320,130);x1.stroke()}
+  box(x2,'#2b1a11');const P=ps.map((p,i)=>{const s=ease((c-i*.22)/.7);return s>0?[p[0],lerp(-40,p[1],s),p[2],p[3]]:null});for(let i=1;i<P.length;i++)if(P[i]&&P[i-1]&&Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])<104)link(x2,P[i-1],P[i],9);P.forEach(p=>p&&pearl(x2,p[0],p[1],p[2],p[3],.82));x2.restore()};
+ t=4.8;draw();const tick=n=>{if(last==null)last=n;t+=Math.min(.05,(n-last)/1000);last=n;draw();raf=requestAnimationFrame(tick)};
+ return{start(){if(!reduce&&!raf){t=0;last=null;raf=requestAnimationFrame(tick)}},stop(){cancelAnimationFrame(raf);raf=0}}})();
+
+/* kit chain */
+{let h='';const p=[[22,80],[50,94],[80,92],[104,74],[122,50],[148,36],[176,40]];h+=`<polyline points="${p.map(q=>q.join()).join(' ')}" fill="none" stroke="#8f8764" stroke-width="7"/>`;p.forEach((q,i)=>{const n=p[i+1]||p[i],m=p[i-1]||p[i],a=Math.atan2(n[1]-m[1],n[0]-m[0])*57.3;h+=`<g transform="translate(${q}) rotate(${a})"><rect x="-12" y="-12" width="24" height="24" rx="5" fill="#efe9c6"/><rect x="-12" y="4" width="24" height="8" rx="4" fill="#b5ad86"/></g>`});$('kc').innerHTML=h}
+
+/* step players */
+const player=(set,n,ms)=>{let k=0,tm=0;const show=i=>{k=i;set(i)};return{show,hold(i){clearInterval(tm);show(i)},start(){clearInterval(tm);show(0);if(!reduce)tm=setInterval(()=>show((k+1)%n),ms)},stop(){clearInterval(tm)}}};
+const ff=[...document.querySelectorAll('#flow figure')],flow=player(i=>ff.forEach((f,j)=>f.classList.toggle('on',i===j)),4,2600);ff.forEach((f,i)=>f.addEventListener('click',()=>flow.hold(i)));
+const wb=[...document.querySelectorAll('#wk button')],wc=['Round pearls are easy to pick out, packed side by side.','Fine new bone fills the spaces. Fewer pearls stand out.','A denser network of bone. Pearl outlines are hard to find.'],heal=player(i=>{wb.forEach((b,j)=>b.classList.toggle('on',i===j));document.querySelectorAll('[data-s]').forEach(s=>[...s.querySelectorAll('img')].forEach((m,j)=>m.classList.toggle('on',i===j)));$('wkc').textContent=wc[i];$('wkn').textContent=[3,6,12][i]},3,3000);wb.forEach((b,i)=>b.addEventListener('click',()=>heal.hold(i)));heal.show(0);
+const count=()=>{if(reduce)return;document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();const f=t=>{const k=cl((t-t0)/1300);e.textContent=Math.round(n*ease(k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+
+/* deck */
+const deck=$('deck'),pn=[...document.querySelectorAll('.panel')],acts={1:sim,4:cmp,5:flow,6:{start:count,stop(){}},7:heal};let cur=-1;
+pn.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p.dataset.name);b.addEventListener('click',()=>go(i));$('dots').appendChild(b)});
+const go=i=>{i=Math.max(0,Math.min(pn.length-1,i));deck.scrollTo({top:pn[i].offsetTop,behavior:reduce?'auto':'smooth'})};
+$('next').addEventListener('click',()=>go(cur+1>=pn.length?0:cur+1));
+addEventListener('keydown',e=>{if(document.documentElement.classList.contains('big'))return;const k=e.key,b=e.target.closest&&e.target.closest('button,a');if(k===' '&&b)return;if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}});
+const enter=i=>{if(i===cur)return;if(acts[cur])acts[cur].stop();cur=i;[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('bar').style.width=(i+1)/pn.length*100+'%';$('next').style.opacity=i===pn.length-1?.4:1;$('brand').style.opacity=i===pn.length-1?0:1;pn.forEach(p=>p.classList.remove('in'));pn[i].classList.add('in');if(acts[i])acts[i].start()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enter(pn.indexOf(e.target))}),{root:deck,threshold:.5});pn.forEach(p=>io.observe(p));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sim.draw();if(cur>=0)deck.scrollTop=pn[cur].offsetTop},120)});
+enter(0);
+}
+</script>
+<!-- FILM CONTROLS (12/14/2026): every animation plays from one Play button, straight through, like the TTC nail film -->
+<style id="film-ctl">
+.fbig{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
+@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.fstarted .fbig{display:none}
+.fctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(213,184,99,.28);border-top:0;background:#0b0a08;flex-wrap:wrap}
+.fctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.fctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.fctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+html.mini .fctl button{font-size:19px;padding:10px 16px}
+.an [data-an="prev"],.an [data-an="next"]{display:none!important}
+.an .an-dots{pointer-events:none}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 260px) * 1.7778))!important}
+@media (prefers-reduced-motion:reduce){.fbig{animation:none}}
+</style>
+<script>
+(function(){
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function bar(){var b=el('div','fctl'),p=el('button','g fplay','▶ Play'),r=el('button','fre','↺ Replay'),s=el('input','fscrub');
+    p.type='button';r.type='button';s.type='range';s.min=0;s.max=1000;s.value=0;s.setAttribute('aria-label','Scrub through the animation');s.addEventListener('keydown',function(e){e.stopPropagation()});
+    b.appendChild(p);b.appendChild(s);b.appendChild(r);return {bar:b,play:p,re:r,scrub:s}}
+  function big(host,attr){var b=el('button','fbig','▶');b.type='button';b.setAttribute('aria-label','Play the animation');if(attr)b.setAttribute('data-an','play');
+    if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(b);return b}
+  /* 1. moving diagrams with step buttons (FibFix, OsteoCrete, Shark Screw, Integrity) */
+  var A=window.SIMAPI,s=document.getElementById('sim');
+  if(A&&A.get&&s){
+    var sim=s.classList.contains('sim')?s:s.closest('.sim'),box=sim.parentElement,hud=box.querySelector('.hud'),c=bar(),bg=big(sim),started=false;
+    box.setAttribute('data-own-snd','1');
+    (hud||sim).insertAdjacentElement('afterend',c.bar);
+    function go(){window.SIMGO=1;started=true;sim.classList.add('fstarted')}
+    function play(){var g=A.get();if(!started||g[0]>=g[1]-.05){A.stop();A.set(0)}go();A.start(true)}
+    bg.onclick=function(e){e.stopPropagation();play()};
+    c.play.onclick=function(){A.running()?A.stop():play()};
+    c.re.onclick=function(){A.stop();A.set(0);go();A.start(true)};
+    c.scrub.oninput=function(){var g=A.get();A.stop();go();A.set(c.scrub.value/1000*g[1])};
+    sim.addEventListener('click',function(e){if(e.target.closest('button'))return;if(!started)play();else c.play.onclick()});
+    var wrap=sim.closest('.wrap');
+    if(wrap)wrap.addEventListener('click',function(e){if(e.target.closest('.sb'))go()},true);
+    setInterval(function(){var g=A.get(),on=A.running();c.play.textContent=on?'❚❚ Pause':(started&&g[0]>=g[1]-.05?'↺ Play again':'▶ Play');if(started)c.scrub.value=Math.round(g[0]/g[1]*1000)},150);
+  }
+  /* 2. OsteoCrete filler chart */
+  var C=window.CMPAPI,cmp=document.getElementById('cmp');
+  if(C&&cmp){
+    var csim=cmp.closest('.sim'),cc=bar(),cb=big(csim);cc.scrub.style.display='none';
+    csim.insertAdjacentElement('afterend',cc.bar);csim.parentElement.setAttribute('data-own-snd','1');
+    function cgo(){csim.classList.add('fstarted')}
+    cb.onclick=function(e){e.stopPropagation();cgo();C.play(true)};
+    cc.play.onclick=function(){cgo();C.on()?C.pause():C.play(false)};
+    cc.re.onclick=function(){cgo();C.play(true)};
+    csim.addEventListener('click',function(e){if(e.target.closest('button'))return;cc.play.onclick()});
+    setInterval(function(){cc.play.textContent=C.on()?'❚❚ Pause':(C.done()?'↺ Play again':'▶ Play')},150);
+  }
+  /* 3. MagnetOs step players: one button, straight through */
+  var MP=window.MGPLAYERS;
+  if(MP){Object.keys(MP).forEach(function(k){var P=MP[k],b=P.box,w=b.querySelector('.svgw')||b,c=bar(),bg=big(w,true);c.scrub.style.display='none';
+    c.play.setAttribute('data-an','play');c.re.setAttribute('data-an','replay');
+    b.insertAdjacentElement('beforeend',c.bar);
+    [bg,c.play,c.re].forEach(function(x){x.addEventListener('click',function(e){e.stopPropagation()})});
+    function st(){b.classList.add('fstarted')}
+    bg.addEventListener('click',function(){st();P.play()});
+    c.play.addEventListener('click',function(){st();P.playing?P.pause():P.play()});
+    c.re.addEventListener('click',function(){st();P.reset();P.play()});
+    var rp=b.querySelector('.rp');if(rp)rp.style.display='none';
+    setInterval(function(){c.play.textContent=P.playing?'❚❚ Pause':(b.classList.contains('done')?'↺ Play again':'▶ Play')},150)})}
+})();
+</script>
+<script src="../share.js?v=4" defer></script>
+</body>
+</html>
