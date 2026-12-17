@@ -11,6 +11,7 @@
     'shark-screw/':['Shark Screw','the Shark Screw Cage for 1st MTP fusion, plus nonunion fixation'],
     'shark-screw-scaphoid/':['Shark Screw Scaphoid','scaphoid non-union revision with the allograft bone screw'],
     'integrity/':  ['Integrity','HA scaffold augmentation for Achilles, peroneal and posterior tibialis repair'],
+    'osteocrete-study/':['Mg OsteoCrete Study','the University Hospitals Cleveland study of the magnesium bone void filler in 42 patients, with X-rays to one year (contains off-label information)'],
     'osteocrete/': ['Mg OsteoCrete','the magnesium bone void filler for the foot and ankle that sets like a cement and remodels to bone'],
     'osteorod.html':['Mg OsteoRod','the spacer mold for the intramedullary canal'],
     'osteocrete-opm/':['Mg OsteoCrete Protein Matrix','magnesium and allograft proteins in one graft that sets in place and remodels to bone'],
