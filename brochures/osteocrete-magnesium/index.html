@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OsteoCrete Magnesium Release Sizzler | Lotus Medical</title>
+<style>
+/* Lotus black and gold, bone ivory. One knob (root size) scales every panel to the screen. */
+:root{--gold:#D5B863;--hi:#F1DC9C;--bone:#EFE8D0;--gray:#b1a998;--line:rgba(213,184,99,.32);color-scheme:dark}
+html{font-size:clamp(14px,min(1.4vw,2.28vh),25px)}
+html.mini{font-size:clamp(15px,min(1.56vw,2.36vh),22px)}
+@media (orientation:portrait){html,html.mini{font-size:clamp(14px,min(2.42vw,1.78vh),24px)}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#000;color:#fff;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{overflow:hidden}
+#deck{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.panel{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding:3.5rem 3.2rem 3.1rem;overflow:hidden}
+.wrap{width:100%;max-width:76rem;margin:auto;position:relative;z-index:2}
+h1,h2,h3{font-weight:700;line-height:1.02;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:4.5rem}h2{font-size:3.1rem}h3{font-size:1.35rem;letter-spacing:-.01em;line-height:1.15}
+p{line-height:1.42}
+.gold{color:var(--gold)}
+.lede{font-size:1.32rem;color:#ebe6d9;margin-top:1.2rem;max-width:34em}
+.small{font-size:.95rem;color:var(--gray);margin-top:1rem;line-height:1.45}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 74% 44%,rgba(213,184,99,.24),transparent 52%),radial-gradient(ellipse at 8% 100%,rgba(213,184,99,.10),transparent 46%)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:50;transition:width .5s}
+#brand{position:fixed;top:.6rem;left:1.1rem;z-index:40;height:3rem;width:auto;transition:opacity .4s}
+#dots{position:fixed;right:.35rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;z-index:40}
+#dots button{width:2rem;height:1.75rem;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+#dots button::before{content:"";width:.62rem;height:.62rem;border-radius:50%;border:2px solid var(--gold);transition:.3s}
+#dots button.on::before{background:var(--gold);transform:scale(1.35)}
+#next{position:fixed;bottom:.2rem;left:50%;margin-left:-1.5rem;width:3rem;height:2.6rem;z-index:40;background:none;border:0;color:var(--gold);cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+#next svg{width:1.9rem;height:1.9rem}
+@keyframes bob{50%{transform:translateY(6px)}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+/* entrances: visible at rest, replayed each time a panel arrives */
+.in .r{animation:r .85s cubic-bezier(.2,.9,.25,1.08) both;animation-delay:calc(var(--d,0)*.11s)}
+.in .p{animation:p .75s cubic-bezier(.3,1.5,.4,1) both;animation-delay:calc(var(--d,0)*.11s)}
+@keyframes r{from{opacity:0;transform:translateY(2.6rem)}}
+@keyframes p{from{opacity:0;transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero .name{font-size:1.5rem;font-weight:700;color:var(--hi);margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem}
+.chips span{border:2px solid var(--gold);padding:.6rem 1rem;font-weight:700;font-size:1.08rem;color:var(--hi)}
+.chips span:first-child{background:var(--gold);color:#000}
+.pic{position:relative;display:grid;place-items:center}
+.pic .g{position:absolute;height:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(241,220,156,.34),transparent 66%);animation:glow 5s ease-in-out infinite}
+.pic img{position:relative;height:min(78vh,38rem);max-width:100%;object-fit:contain;animation:flo 8s ease-in-out infinite;filter:drop-shadow(0 2rem 2.4rem rgba(0,0,0,.65))}
+@keyframes flo{50%{transform:translateY(-1rem) rotate(2.4deg)}}
+@keyframes glow{50%{transform:scale(1.14);opacity:.65}}
+
+/* watch */
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:.9rem}
+.sbs{display:flex;gap:.45rem;flex:1 1 34rem;max-width:44rem}
+.sb{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;padding:.75rem .3rem;font:700 1.12rem Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.sb.on{background:var(--gold);border-color:var(--gold);color:#000}
+.sim{position:relative;background:#070707;border:1px solid var(--line);overflow:hidden}
+.sim canvas{display:block;width:100%;height:calc(100dvh - 18.6rem)}
+.prog{height:5px;background:#1d1a12}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+.hud{display:flex;align-items:center;gap:1.4rem;border:1px solid var(--line);border-top:0;padding:.8rem 1.1rem;background:#0c0b09}
+.hud b{font-size:2rem;color:var(--gold);flex:0 0 8.4rem;letter-spacing:-.02em}
+.hud p{font-size:1.28rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;flex:1}
+.fs{flex:none;background:none;border:2px solid var(--gold);color:var(--hi);font:700 1rem Arial,sans-serif;padding:.7rem .9rem;cursor:pointer}
+html.big #brand,html.big #dots,html.big #next,html.big #bar{display:none}
+html.big #deck{overflow:hidden}
+.wrap.big{position:fixed;inset:0;max-width:none;z-index:60;background:#000;padding:.7rem;display:flex;flex-direction:column;justify-content:center}
+.wrap.big h2{display:none}.wrap.big .whead{margin-bottom:.5rem}.wrap.big .sbs{max-width:none}
+.wrap.big .sim canvas{height:calc(100dvh - 11rem)}
+
+/* why it matters */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.dots100{display:grid;grid-template-columns:repeat(10,1fr);gap:.5rem;max-width:30rem;margin:0 auto;width:100%}
+.dots100 svg{width:100%;display:block;color:#3b372e}
+.dots100 svg.hit{color:var(--gold)}
+.in .dots100 svg.hit{animation:hit .5s both;animation-delay:calc(.7s + var(--i)*.085s)}
+@keyframes hit{from{color:#3b372e;transform:scale(.6)}60%{transform:scale(1.4)}}
+.huge{font-size:7rem;font-weight:700;line-height:.9;color:var(--gold);letter-spacing:-.05em}
+.stat{border-top:2px solid var(--gold);padding-top:1rem;margin-top:1.6rem;font-size:1.28rem;line-height:1.4}
+.stat b{color:var(--hi)}
+
+/* implant */
+.imp{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.6rem;align-items:center}
+.imp .pic img{height:min(66vh,32rem)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.6rem}
+.f{background:#14120d;border:1px solid var(--line);padding:1.15rem 1.2rem;position:relative;overflow:hidden}
+.f b{display:block;font-size:2.15rem;color:var(--gold);letter-spacing:-.03em;line-height:1;margin-bottom:.5rem}
+.f p{font-size:1.12rem;color:#e4dfd2}
+.f::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.2),transparent);transform:skewX(-18deg)}
+.in .f::after{animation:sh 1.4s both;animation-delay:calc(.9s + var(--d,0)*.12s)}
+@keyframes sh{to{left:130%}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:8.6rem 1fr 1fr;margin-top:1.5rem}
+.cmp>div{padding:.85rem 1.1rem;font-size:1.2rem;line-height:1.3;border-bottom:1px solid #2b2820;display:flex;align-items:center}
+.cmp .k{color:var(--gray);font-size:1.08rem;padding-left:0}
+.cmp .o{background:#1b170c;border-left:3px solid var(--gold);color:#fff;font-weight:700}
+.cmp .h{padding:0;border:0;display:block;position:relative}
+.cmp .h canvas{width:100%;display:block;height:min(24vh,12rem);object-fit:contain;background:#0d0c0a}
+.cmp .h strong{display:block;padding:.7rem 1.1rem;font-size:1.5rem}
+.cmp .h.o strong{color:var(--gold)}
+
+/* technique */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:1.8rem}
+.flow figure{text-align:center}
+.cir{aspect-ratio:1;border-radius:50%;overflow:hidden;border:.28rem solid #3a3527;transition:border-color .5s,transform .5s,box-shadow .5s;background:#222}
+.cir img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);display:block;transition:transform 2.6s}
+.flow figure.on .cir{border-color:var(--gold);transform:scale(1.045);box-shadow:0 0 2.2rem rgba(213,184,99,.4)}
+.flow figure.on .cir img{transform:scale(1.22)}
+.flow h3{margin:1rem 0 .4rem;font-size:1.5rem}.flow figure.on h3{color:var(--gold)}
+.flow p{font-size:1.1rem;color:#ddd6c6}
+
+/* evidence */
+.ev{display:grid;grid-template-columns:1.12fr .88fr;gap:2.6rem;margin-top:1.4rem;align-items:start}
+.bars{display:grid;gap:.85rem}
+.bars label{font-size:1.15rem;font-weight:700;display:block;margin-bottom:.3rem}
+.tr{height:3.1rem;background:#1a1813;position:relative}
+.tr i{position:absolute;inset:0 auto 0 0;background:var(--gold);transform-origin:left}
+.tr i.a{background:#b4534a}
+.in .tr i{animation:fx 1.5s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(.3s + var(--d)*.28s)}
+@keyframes fx{from{transform:scaleX(0)}}
+.tr b{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1.8rem;color:#000;letter-spacing:-.03em}
+.tr i.a+b{color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.3rem}
+.trio b{display:block;font-size:3.1rem;color:var(--gold);letter-spacing:-.04em;line-height:1}
+.trio span{font-size:1.06rem;line-height:1.3;display:block;margin-top:.3rem}
+.full{background:#14120d;border:1px solid var(--line);padding:1.3rem 1.4rem}
+.full h3{color:var(--hi);margin-bottom:.8rem}
+.full li{list-style:none;font-size:1.08rem;line-height:1.38;padding:.55rem 0;border-top:1px solid #2f2b20;color:#e4dfd2}
+
+/* healing */
+.heal{display:grid;grid-template-columns:1fr 1fr .72fr;gap:1.3rem;margin-top:1.2rem;align-items:center}
+.heal .big{font-size:5.4rem;font-weight:700;color:var(--gold);letter-spacing:-.05em;line-height:.9}.heal .big small{display:block;font-size:1.7rem;letter-spacing:-.01em;margin-top:.4rem}.heal .lede{margin-top:1.2rem;min-height:5.8em}
+.slot{position:relative;aspect-ratio:1;max-height:calc(100dvh - 18.5rem);width:100%;background:#111;overflow:hidden;border:1px solid var(--line)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.slot img.on{opacity:1}
+.slot span{position:absolute;left:0;bottom:0;background:#000;padding:.5rem .8rem;font-size:1.05rem;font-weight:700;z-index:2}
+.wk{display:flex;gap:.6rem;margin-top:1.2rem}
+.wk button{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;font:700 1.35rem Arial,sans-serif;padding:.8rem;cursor:pointer;position:relative;overflow:hidden}
+.wk button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1.6rem}
+.kit div{background:#14120d;border:1px solid var(--line);padding:1.1rem;text-align:center}
+.kit svg{width:100%;height:min(20vh,9.5rem);display:block;margin-bottom:.8rem}
+.kit h3{font-size:1.25rem}.kit p{font-size:1.06rem;color:#ddd6c6;margin-top:.4rem}
+.ord{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.9rem}
+.ord div{background:var(--gold);color:#000;padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ord b{font-size:2rem;letter-spacing:-.03em}.ord span{font-size:1.06rem;line-height:1.3;text-align:right}
+
+/* orders */
+table{width:100%;border-collapse:collapse;margin-top:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.46rem .8rem;border-bottom:1px solid #2b2820;font-size:1.13rem}
+th{color:var(--gold);font-size:1.05rem}
+td:nth-child(n+2){font-weight:700;white-space:nowrap}
+tr.main td{background:var(--gold);color:#000;font-weight:700}
+.cons{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1rem;margin-top:1.3rem}
+.cons span{display:block;font-size:1rem;color:var(--gray)}.cons b{font-size:1.18rem;white-space:nowrap}
+
+/* close */
+.close{text-align:center}
+.close img{height:min(28vh,15rem);width:auto;margin-bottom:1.1rem}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:50rem;margin:1.2rem auto 0}
+.cts div{border:2px solid var(--gold);padding:.9rem 1.2rem;text-align:left;background:#14120d}
+.cts b{font-size:1.6rem;display:block}.cts i{font-style:normal;color:var(--gold);font-size:1.05rem;display:block;margin:.2rem 0 .6rem}
+.cts a{display:block;color:#fff;text-decoration:none;font-size:1.18rem;padding:.2rem 0}
+.tag{color:var(--gold);font-weight:700;font-size:1.25rem;margin-top:1rem}
+.fine{font-size:.86rem;color:#aaa290;line-height:1.42;max-width:74em;margin:.8rem auto 0}
+
+@media (orientation:portrait){
+ .panel{padding:4.2rem 2.4rem 3.6rem 1.7rem}
+ h1{font-size:4.3rem}h2{font-size:3.1rem}
+ .hero,.two,.imp,.ev{grid-template-columns:1fr;gap:1.8rem}
+ .pic img{height:36vh}.imp .pic img{height:25vh}
+ .dots100{max-width:24rem}
+ .whead{margin-bottom:1.2rem}.sbs{flex-basis:100%;max-width:none}
+ .hud{flex-wrap:wrap}.hud b{flex:1}.hud p{flex:1 0 100%;order:3}
+ .flow{grid-template-columns:1fr 1fr;gap:1.8rem 1.4rem}.flow .cir{max-width:14.2rem;margin:auto}.flow h3{margin:.7rem 0 .2rem}.flow{margin-top:1.2rem}
+ .full{padding:1rem 1.2rem}.full li{padding:.42rem 0}.tr{height:2.6rem}.bars{gap:.6rem}.ev{gap:1.2rem}.trio{margin-top:.7rem}[data-name="Published results"] h2{font-size:2.7rem}[data-name="Published results"] .small{margin-top:.6rem}.flow p{font-size:1.06rem}
+ .kit{grid-template-columns:1fr 1fr}.kit svg{height:8.5rem}
+ .cmp{grid-template-columns:6.4rem 1fr 1fr}
+ .cons{grid-template-columns:1fr 1fr}
+ .slot{max-height:none}.heal{grid-template-columns:1fr 1fr}.heal>div:last-child{grid-column:1/-1;display:flex;gap:2rem;align-items:center}.heal .lede{margin:0;min-height:3em}
+ .sim canvas{height:54vh}
+ .wrap.big .sim canvas{height:calc(100dvh - 15rem)}
+}
+@media (max-width:600px){html,html.mini{font-size:13.5px}.panel{padding:4rem 2.2rem 3.6rem 1.1rem}h1{font-size:3.1rem}h2{font-size:2.3rem}.facts,.cts,.ord{grid-template-columns:1fr}.sb{font-size:.95rem}.trio b{font-size:2.3rem}.cmp>div{padding:.8rem .6rem;font-size:1.08rem}.cmp .h strong{padding:.6rem;font-size:1.2rem}.cmp{grid-template-columns:4.8rem 1fr 1fr}th,td{padding:.5rem .35rem;font-size:1rem}}
+
+#xs{display:none}.hud b{flex:0 0 10.4rem;white-space:nowrap}
+.offb{display:inline-block;border:2px solid #ef8d82;color:#ffc9c2;font-weight:700;font-size:1.02rem;line-height:1.35;padding:.6rem .9rem;margin-top:1.3rem}
+.lens{position:relative;width:min(66vh,31rem);aspect-ratio:1;border-radius:50%;overflow:hidden;border:.35rem solid var(--gold);box-shadow:0 0 5rem rgba(213,184,99,.35)}
+.lens img{position:absolute;inset:0;width:100%;height:100%!important;max-width:none;object-fit:cover;object-position:30% 50%;animation:none!important;filter:none!important}
+.lens img.b{animation:lf 8s ease-in-out infinite!important}.lens span{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-weight:700;font-size:1.35rem;text-shadow:0 0 .5rem #000,0 0 .5rem #000}.lens span.b{animation:lf 8s ease-in-out infinite}.lens span.a{animation:lg 8s ease-in-out infinite}
+@keyframes lf{0%,32%{opacity:0}50%,86%{opacity:1}100%{opacity:0}}@keyframes lg{0%,32%{opacity:1}44%,92%{opacity:0}100%{opacity:1}}
+.tl{margin-top:1.8rem}.tl .ax{display:grid;grid-template-columns:13rem 1fr;gap:1.2rem;color:#cfc7b4;font-weight:700;font-size:1.05rem}.tl .ax div{display:grid;grid-template-columns:repeat(4,1fr)}.tl .ax div span:last-child{text-align:right}
+.tl .rw{display:grid;grid-template-columns:13rem 1fr;gap:1.2rem;align-items:center;margin-top:.9rem}.tl .rw>b{font-size:1.25rem;line-height:1.15}.tl .tk{position:relative;height:3.9rem;background:#14120d;border:1px solid #2f2b20}
+.tl .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,#6d6656,#8b8270);transform-origin:left}.tl .tk span{position:absolute;inset:0;display:flex;align-items:center;padding:0 1rem;font-size:1.14rem;font-weight:700;line-height:1.2;text-shadow:0 0 .4rem #000,0 0 .3rem #000}
+.tl .me .tk{border:2px solid var(--gold)}.tl .me>b{color:var(--gold)}.tl .me .tk i{background:linear-gradient(90deg,#f1dc9c,#d5b863 30%,rgba(213,184,99,.28))}
+.in .tl .tk i{animation:gx 1.3s cubic-bezier(.3,.9,.3,1) both;animation-delay:var(--dl)}@keyframes gx{from{transform:scaleX(0)}}
+.mgx{display:grid;grid-template-columns:.86fr 1.14fr;gap:2.8rem;align-items:center}.mgx canvas{display:block;width:100%;max-width:calc(100dvh - 11rem);margin:0 auto;border-radius:50%;border:.3rem solid var(--gold)}
+.ser{list-style:none;margin-top:1.2rem}.ser li{font-size:1.24rem;line-height:1.38;padding:.8rem 0;border-top:1px solid #3a3527}.ser b{color:var(--gold)}
+.st{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.8rem;align-items:center;margin-top:1.4rem}.huge{font-size:8.4rem;font-weight:700;color:var(--gold);letter-spacing:-.06em;line-height:.9}.st p.l{font-size:1.3rem;margin-top:.6rem}
+.st .sub{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem}.st .sub b{display:block;font-size:2.1rem;color:var(--hi);letter-spacing:-.03em}.st .sub span{font-size:1.08rem;line-height:1.3;display:block}
+.hb{display:grid;grid-template-columns:15.5rem 1fr;gap:1rem;align-items:center;margin-top:.75rem}.hb span{font-size:1.16rem;line-height:1.2;font-weight:700}.hb div{height:2.7rem;background:#14120d}.hb i{display:flex;align-items:center;justify-content:flex-end;padding-right:.6rem;font-style:normal;font-weight:700;font-size:1.2rem;height:100%;width:var(--w);background:linear-gradient(90deg,#8d7433,#d5b863);color:#000;transform-origin:left}.in .hb i{animation:gx 1s cubic-bezier(.3,.9,.3,1) both;animation-delay:var(--dl)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}.gal figure{border:1px solid var(--line);background:#14120d;overflow:hidden}.gal img{display:block;width:100%;height:min(47vh,23rem);object-fit:cover;object-position:50% var(--y)}.gal figcaption{padding:.9rem 1rem 1rem}.gal b{display:block;color:var(--gold);font-size:1.3rem}.gal span{display:block;font-size:1.08rem;line-height:1.32;margin-top:.2rem}
+.dt{display:grid;grid-template-columns:repeat(14,1fr);gap:.42rem;margin-top:1rem}.dt i{aspect-ratio:1;border-radius:50%;background:var(--gold)}.dt i.x{background:none;border:.22rem solid #ef8d82}.in .dt i{animation:p .5s both;animation-delay:calc(var(--i)*.03s + .3s)}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;margin-top:1.3rem}
+.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.5rem}.hand>div{border:1px solid var(--line);background:#000;padding:1.2rem 1.3rem}.hand img{display:block;mix-blend-mode:screen;height:min(30vh,14.5rem);width:100%;object-fit:contain}.hand h3{color:var(--gold);font-size:1.5rem;margin-top:.8rem}.hand p{font-size:1.14rem;margin-top:.3rem}
+.lim{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}.lim .f b{font-size:2.1rem}
+.stop{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.3rem}.stop>div{border:2px solid var(--gold);background:#14120d;padding:1.3rem 1.5rem}.stop>div.no{border-color:#c4564b}.stop h3{font-size:1.5rem;margin-bottom:.6rem;color:var(--gold)}.stop .no h3{color:#ef8d82}.stop li{list-style:none;font-size:1.16rem;line-height:1.36;padding:.58rem 0;border-top:1px solid #2f2b20}
+@media (orientation:portrait){.lens{width:26vh}.mgx,.st,.sf{grid-template-columns:1fr;gap:1.4rem}.mgx canvas{max-width:30vh}.gal{grid-template-columns:1fr 1fr}.gal img{height:20.5vh}.lim{grid-template-columns:1fr 1fr}.huge{font-size:6rem}.stop{gap:1rem}.tl .ax,.tl .rw{grid-template-columns:10rem 1fr}.hand img{height:11rem}.st .sub{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.stop,.hand,.lim{grid-template-columns:1fr}.hb{grid-template-columns:9rem 1fr}.tl .ax,.tl .rw{grid-template-columns:6.6rem 1fr}.st .sub{grid-template-columns:1fr 1fr}.lens{width:34vh}}
+
+.pap{display:grid;grid-template-columns:1.35fr .65fr;gap:3rem;align-items:center;margin-top:1.8rem}.pap .sheet{background:#fff;padding:1.1rem;box-shadow:0 1.6rem 4rem rgba(213,184,99,.28);transform:rotate(-1.6deg);border:.25rem solid var(--gold)}.pap .sheet img{display:block;width:100%}
+.qr{display:block;text-align:center;text-decoration:none;color:#fff}.qr img{display:block;width:min(100%,15.5rem);margin:0 auto;border:.35rem solid var(--gold);image-rendering:pixelated}.qr b{display:block;font-size:1.35rem;margin-top:.9rem;color:var(--hi)}.qr span{display:inline-block;background:var(--gold);color:#000;font-weight:700;font-size:1.15rem;padding:.75rem 1.3rem;margin-top:.8rem}
+@media (orientation:portrait){.pap{grid-template-columns:1fr;gap:2rem}.qr img{width:13rem}}
+
+#xs{display:none}.hud b{flex:0 0 8.4rem}
+#appr{position:fixed;top:.75rem;right:1.2rem;z-index:45;background:#b23a2e;color:#fff;font-weight:700;font-size:1rem;padding:.55rem .9rem}
+html.big #appr{display:none}
+.hc{width:min(74vh,36rem);max-width:100%;height:auto;display:block;position:relative}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:1.4rem}.two2 figure{border:1px solid var(--line);background:#14120d}.two2 img{display:block;width:100%;height:min(48vh,24rem);object-fit:contain;background:#0b1430}.two2 figcaption{padding:.9rem 1.1rem 1rem}.two2 b{display:block;color:var(--gold);font-size:1.4rem}.two2 span{display:block;font-size:1.12rem;line-height:1.34;margin-top:.2rem}
+.ab{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center;margin-top:.8rem}.ab canvas{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}.ph2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem}.ph2 img{display:block;width:100%;border:1px solid var(--line)}.ab .huge{font-size:4.6rem}.ab p.l{font-size:1.16rem;margin-top:.4rem}
+.cell{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;margin-top:1rem}.cell img{display:block;width:100%;background:#fff;padding:.6rem}
+@media (orientation:portrait){.hc{width:30vh}.two2 img{height:30vh}.ab,.cell{grid-template-columns:1fr;gap:1.1rem}.ab canvas{max-height:27vh}.ab .huge{font-size:3.6rem}.ab{gap:.6rem}.ph2{max-width:21rem}.cell img{max-width:29rem;margin:0 auto}}
+@media (max-width:640px){#appr{top:auto;bottom:.5rem;right:.5rem;font-size:.85rem}.two2{grid-template-columns:1fr}}
+
+/* app standard: Brochures and Share at top right, one Play button per film */
+#home{position:fixed;top:.75rem;right:clamp(14px,2.4vw,30px);z-index:60;font:700 14px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D5B863;text-decoration:none;border:1px solid rgba(213,184,99,.5);padding:9px 12px;background:rgba(0,0,0,.75)}
+#lshare{letter-spacing:.1em!important;font-family:Arial,sans-serif!important}
+html.big #home,html.big #lshare{display:none!important}
+.sim{position:relative}
+#sim canvas{height:calc(100dvh - 25.6rem)}.wrap.big #sim canvas{height:calc(100dvh - 15rem)}
+.fctl{padding:.55rem .9rem!important;flex-wrap:nowrap!important}.fctl button{font:700 1.05rem Arial,sans-serif!important;letter-spacing:.03em!important;text-transform:none!important;padding:.6rem 1rem!important;white-space:nowrap}.fctl button.g{min-width:8.4rem!important}.fctl input[type=range]{min-width:5rem!important;height:2rem}
+.fbig{font-family:Arial,sans-serif;padding-left:.12em!important}
+@media (orientation:portrait){#sim canvas{height:41vh}.wrap.big #sim canvas{height:calc(100dvh - 19.5rem)}}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}.docs a{display:flex;gap:1.1rem;align-items:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:#14120d;padding:1.2rem 1.3rem}.docs a:hover,.docs a:focus-visible{border-color:var(--gold)}.docs i{font:700 1.05rem Arial;background:var(--gold);color:#000;padding:.55rem .6rem}.docs b{display:block;font-size:1.36rem;line-height:1.2}.docs span{display:block;font-size:1.12rem;line-height:1.35;color:#d6cfbe;margin-top:.25rem}
+@media (max-width:640px){.docs{grid-template-columns:1fr}}
+@media (orientation:portrait) and (min-width:641px){html:not(.mini){font-size:clamp(15px,min(2.3vw,1.62vh),23px)!important}}
+@media (max-width:640px){#sim canvas{height:41vh}.duo{gap:1rem!important}.close .duo img{height:6.4rem!important}.close .duo .sp img{height:2.7rem!important}.duo .sp span{font-size:.8rem!important}.ohead{flex-wrap:wrap;gap:.6rem}#brand img{height:2.2rem!important}#brand img:last-child{height:1.4rem!important}#brand{gap:.5rem!important}.sbs{gap:.3rem!important}.panel{overflow-x:hidden}table{font-size:.86em}.fctl .fre{display:none}}
+.wrap.big #srcn{display:none}</style>
+<script>(function(){try{var u=navigator.userAgent,i=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if((i&&Math.min(screen.width,screen.height)<800)||/[?&#]mini/.test(location.href))document.documentElement.classList.add('mini')}catch(e){}})();</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Lotus"><meta name="theme-color" content="#000000"><link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><style>#appr{top:auto!important;right:auto;left:.7rem;bottom:.7rem;font-size:.85rem;padding:.45rem .75rem}</style></head>
+<body><a id="home" href="../index.html">&#8249; Brochures</a>
+<div id="appr">For approval only</div>
+<div id="bar"></div>
+<img id="brand" src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer.">
+<nav id="dots" aria-label="Sections"></nav>
+<button id="next" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 9l7 7 7-7"/></svg></button>
+<main id="deck">
+<section class="panel" data-name="Home"><div class=bg></div>
+<div class="wrap hero"><div>
+ <div class="name r">Mg OsteoCrete&reg; laboratory study</div>
+ <h1 class="r" style="--d:1">Magnesium that keeps coming.</h1>
+ <p class="lede r" style="--d:2">Researchers placed OsteoCrete in serum for 17 weeks and measured the magnesium it released along the way.</p>
+ <div class="chips"><span class="p" style="--d:4">Laboratory study</span><span class="p" style="--d:5">17 weeks</span><span class="p" style="--d:6">J Clin Orthop Trauma, 2020</span></div>
+ <p class="small r" style="--d:8">Laboratory results only, with no patients. For surgeons and other healthcare professionals. Presented by Lotus Medical.</p></div>
+ <div class="pic p" style="--d:2"><canvas class="hc" id="hc" role="img" aria-label="Illustration of an OsteoCrete bead releasing magnesium"></canvas></div></div>
+</section>
+<section class="panel" data-name="Watch it release">
+<div class="wrap" id="watch"><div class="whead"><h2 class="r">Watch it release.</h2>
+ <div class="sbs r" style="--d:1" role="group" aria-label="Time in serum"><button class="sb on">Start</button><button class="sb">2 weeks</button><button class="sb">4 weeks</button><button class="sb">17 weeks</button><button class="sb">After</button></div></div>
+ <div class="r" style="--d:2"><div class="sim" id="sim"><canvas id="cv" width="1500" height="560" role="img" aria-label="OsteoCrete samples in a tube of serum release magnesium. Averages per gram: 29 thousand at 2 weeks, 6 thousand at 4 weeks and 240 thousand at 17 weeks."></canvas><div class="prog"><i id="pb"></i></div></div>
+ <div class="hud"><b id="hv">Start</b><p id="cap"></p><button class="fs" id="fs">Full screen</button></div></div>
+ <p class="small" id="srcn">Averages reported in the text, after subtracting the magnesium already in serum; study units, nm per 20 ml per gram. White lines show standard deviation, which was wide. Five tubes. Tube drawing is an illustration. Roller et al., 2020.</p><div id="xs"><img id="ps" src="img/s17.webp" alt=""></div></div>
+</section>
+<section class="panel" data-name="Why magnesium"><div class=bg></div>
+<div class="wrap mgx"><div class="p"><canvas id="mg" role="img" aria-label="Illustration: the filler resorbs from its edge, magnesium is released, and new bone fills in."></canvas></div>
+ <div><h2 class="r">Why release matters.</h2><ul class="ser"><li class="r" style="--d:1"><b>Bone cells respond to it.</b> In earlier lab studies, magnesium helped bone-forming cells attach, grow and lay down mineral.</li><li class="r" style="--d:2"><b>The level is in range.</b> The authors report release at levels shown in those studies to affect bone remodeling.</li><li class="r" style="--d:3"><b>It lasts.</b> The highest reading came at 17 weeks, the last one taken. Slow-healing bone may still be at work then.</li></ul>
+ <p class="small r" style="--d:5">Illustration of the intended process, not a patient image. Whether this release improves healing in patients was not tested. Roller et al., J Clin Orthop Trauma 2020;11:S729&ndash;S734.</p></div></div>
+</section>
+<section class="panel" data-name="The samples">
+<div class="wrap"><h2 class="r">Still solid at 17 weeks.</h2><div class="two2"><figure class="p" style="--d:1"><img src="img/s0.webp" alt="OsteoCrete sample at the start"><figcaption><b>Day 0</b><span>A smooth molded cylinder.</span></figcaption></figure><figure class="p" style="--d:2"><img src="img/s17.webp" alt="Paired OsteoCrete samples after 17 weeks"><figcaption><b>17 weeks</b><span>Two samples joined and larger, with a rough surface. They still felt hard to the touch.</span></figcaption></figure></div>
+ <p class="small r" style="--d:4">Weight did not change significantly, so this study does not show resorption. Hardness was judged by hand, and strength was not tested. Photos are not to the same scale. From Figure 3, Roller et al., 2020.</p></div>
+</section>
+<section class="panel" data-name="Read the study">
+<div class="wrap"><h2 class="r">Read the study.</h2><div class="pap"><div class="p" style="--d:1"><div class="sheet"><img src="img/paper.webp" alt="Title page: Elution properties of a resorbable magnesium phosphate cement"></div></div><a class="qr p" style="--d:3" href="https://doi.org/10.1016/j.jcot.2020.06.011" target="_blank" rel="noopener"><img src="img/qr.webp" alt="QR code that opens the full paper"><b>Scan to see the full paper</b><span>Or tap here</span></a></div>
+ <p class="small r" style="--d:5">Roller BL, Stoker AM, Cook JL. J Clin Orthop Trauma 2020;11:S729&ndash;S734. doi.org/10.1016/j.jcot.2020.06.011. Opens on the journal&rsquo;s website, where full text may need a subscription.</p></div>
+</section>
+<section class="panel" data-name="The full picture"><div class=bg></div>
+<div class="wrap"><h2 class="r">What it does not prove.</h2><div class="lim"><div class="f r" style="--d:1"><b>Lab only</b><p>No animals and no patients. Release in the body may differ.</p></div><div class="f r" style="--d:2"><b>Small</b><p>Ten samples in five tubes of serum.</p></div><div class="f r" style="--d:3"><b>Wide spread</b><p>Magnesium readings varied widely from tube to tube.</p></div><div class="f r" style="--d:4"><b>Strength</b><p>Hardness was judged by hand. Mechanical strength was not measured.</p></div><div class="f r" style="--d:5"><b>No comparison</b><p>It did not measure magnesium from any other bone filler.</p></div><div class="f r" style="--d:6"><b>Disclosure</b><p>Bone Solutions helped fund it, and the lead author is a paid consultant for the company.</p></div></div><p class="small r" style="--d:8">The authors call for further study, including in the body, to confirm these findings. Roller BL, Stoker AM, Cook JL. J Clin Orthop Trauma 2020;11:S729&ndash;S734. This brochure covers the magnesium findings only.</p></div>
+</section>
+<section class="panel" data-name="Cleared use">
+<div class="wrap"><h2 class="r">Know the cleared use.</h2><div class="stop"><div class="r" style="--d:1"><h3>FDA 510(k) cleared</h3><ul><li>Bone voids or defects of the arms, legs and pelvis that the bone does not depend on for stability</li><li>Voids from injury, from surgery, or from benign cysts and tumors, in adults and children over 6</li><li>Resorbed and replaced with bone during healing</li></ul></div>
+ <div class="no r" style="--d:2"><h3>Not cleared for</h3><ul><li>Structural support while the bone heals. The hardware must carry the load</li><li>Voids the bone depends on for stability</li><li>Large defects the surgeon expects would not heal on their own</li></ul></div></div>
+ <p class="small r" style="--d:4">Summary of FDA 510(k) K251522, October 2025. OsteoCrete also has cleared spine uses with added requirements, not covered here. Read the full instructions for use before treating a patient.</p></div>
+</section>
+<section class="panel" data-name="Lotus Medical"><div class="bg" style="transform:scaleX(-1)"></div>
+ <div class="wrap close">
+  <img class="p" src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer.">
+  <h2 class="r" style="--d:1">The science of magnesium, plainly told.</h2>
+  <div class="cts"><div class="r" style="--d:2"><b>Scott Stojetz</b><i>Owner / Principal</i><a href="tel:+15133176971">513-317-6971</a><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a></div><div class="r" style="--d:3"><b>John Callahan</b><i>Vice President, Sales</i><a href="tel:+13308586718">330-858-6718</a><a href="mailto:john@lotusmedcompany.com">john@lotusmedcompany.com</a></div></div>
+  <p class="tag r" style="--d:4">Integrity First. Patient First. Always.</p>
+  <p class="fine r" style="--d:5">Draft for manufacturer approval. OsteoCrete is a trademark of Bone Solutions, Inc., and is an FDA-cleared bone void filler. For healthcare professionals. Refer to the instructions for use for indications, contraindications, warnings and precautions. Study images: Roller BL, Stoker AM, Cook JL. Elution properties of a resorbable magnesium phosphate cement. J Clin Orthop Trauma 2020;11:S729&ndash;S734. &copy; 2020 Delhi Orthopedic Association. The study authors did not prepare or endorse this brochure.</p>
+ </div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+const pw=$('ps');pw.addEventListener('load',()=>sim.draw());
+const names=['Start','2 weeks','4 weeks','17 weeks','After'],D=[0,[28.7,22.9],[6.1,20.7],[240,92.3]];
+const cv=$('cv'),C=cv.getContext('2d');let W=1500,H=560,por=false,Z=1;
+const T=[0,3,6.4,9.8,15,19.5];
+const fit=()=>{const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;const d=Math.min(2,devicePixelRatio||1),w=Math.round(cw*d),h=Math.round(ch*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}por=w/h<1.15;if(por){W=700;H=W*h/w}else{H=w/h<2.1?760:560;W=H*w/h}Z=w/W;C.setTransform(Z,0,0,Z,0,0)};
+const tx=(t,x,y,s=24,al='left',c='#fff',a=1)=>{if(a<=0)return;C.save();C.globalAlpha=cl(a);C.font=`700 ${s}px Arial,sans-serif`;C.textAlign=al;C.lineWidth=s*.22;C.lineJoin='round';C.strokeStyle='rgba(0,0,0,.8)';C.strokeText(t,x,y);C.fillStyle=c;C.fillText(t,x,y);C.restore()};
+const stage=t=>{let s=0;for(let k=0;k<5;k++)if(t>=T[k])s=k;return s};
+const IO=[...Array(90)].map(()=>[rnd(),rnd(),.5+rnd(),rnd()*6.28]);
+const ion=(x,y,r,a)=>{C.globalAlpha=a;C.fillStyle='#17130a';C.beginPath();C.arc(x,y,r,0,7);C.fill();C.strokeStyle='#F1DC9C';C.lineWidth=2;C.stroke();C.fillStyle='#F1DC9C';C.font=`700 ${r*.95}px Arial`;C.textAlign='center';C.fillText('Mg',x,y+r*.34);C.globalAlpha=1};
+const render=t=>{fit();const s=stage(t),f=ease((t-T[s])/1.2);C.fillStyle='#080807';C.fillRect(0,0,W,H);
+ const ph=por?H*.5:H,iw=por?W:W*.4;C.save();C.beginPath();C.rect(0,0,iw,ph);C.clip();
+ const g=C.createRadialGradient(iw/2,ph*.5,20,iw/2,ph*.5,iw*.7);g.addColorStop(0,'#2a2214');g.addColorStop(1,'#0a0906');C.fillStyle=g;C.fillRect(0,0,iw,ph);
+ if(s<4){/* tube of serum */
+  const u=Math.min(iw/560,ph/560),cx=iw/2;C.save();C.translate(cx,ph*.5+14*u);C.scale(u,u);
+  const tube=()=>{C.beginPath();C.moveTo(-150,-205);C.lineTo(-150,120);C.bezierCurveTo(-150,215,-70,238,0,238);C.bezierCurveTo(70,238,150,215,150,120);C.lineTo(150,-205);C.closePath()};
+  tube();C.fillStyle='rgba(255,255,255,.05)';C.fill();C.save();tube();C.clip();const sg=C.createLinearGradient(0,-130,0,240);sg.addColorStop(0,'rgba(226,160,70,.50)');sg.addColorStop(1,'rgba(176,104,30,.72)');C.fillStyle=sg;C.fillRect(-160,-130+3*Math.sin(t*2),320,400);
+  const cyl=(x,y,r)=>{C.save();C.translate(x,y);C.rotate(r);const q=C.createLinearGradient(-34,0,34,0);q.addColorStop(0,'#b9b4a6');q.addColorStop(.4,'#fbf8ef');q.addColorStop(1,'#a59f90');C.fillStyle=q;C.beginPath();C.moveTo(-34,-58);C.lineTo(-34,58);C.ellipse(0,58,34,11,0,Math.PI,0,true);C.lineTo(34,-58);C.closePath();C.fill();C.fillStyle='#fffdf6';C.beginPath();C.ellipse(0,-58,34,11,0,0,7);C.fill();C.restore()};
+  cyl(-38,150,-.5);cyl(44,146,.42);
+  const val=s===0?0:lerp(s>1?D[s-1][0]:0,D[s][0],f),n=s===0?0:Math.round(3+val/240*78);
+  IO.slice(0,n).forEach(([a,b,v,p])=>{const q=(b+t*.06*v)%1;ion(lerp(-128,128,a)+Math.sin(t*1.3+p)*9,lerp(195,-108,q),15,Math.min(1,Math.sin(q*3.14)*2.2)*.95)});C.restore();
+  tube();C.strokeStyle='rgba(255,255,255,.55)';C.lineWidth=4;C.stroke();C.fillStyle='rgba(255,255,255,.13)';C.fillRect(-126,-195,17,330);C.restore();
+  tx('OsteoCrete samples in serum, 37°C',18,ph-18,por?21:20,'left','#e8e2d2')}
+ else if(pw.complete&&pw.naturalWidth){const r=pw.naturalWidth/pw.naturalHeight;let dw=iw,dh=iw/r;if(dh<ph){dh=ph;dw=ph*r}C.globalAlpha=f;C.drawImage(pw,(iw-dw)/2,(ph-dh)/2,dw,dh);C.globalAlpha=1;tx('Study photo: paired samples at 17 weeks',18,ph-18,por?21:20,'left','#fff',f)}
+ C.fillStyle='rgba(0,0,0,.72)';C.fillRect(0,0,iw,50);tx(s===0?'Day 0':s===4?'After 17 weeks':names[s]+' in serum',18,34,26,'left','#F4E6B8');C.restore();
+ C.fillStyle='#D5B863';por?C.fillRect(0,ph,W,3):C.fillRect(iw,0,3,H);
+ const gx=por?84:iw+104,gw=W-gx-(por?24:44),gt=(por?ph:0)+(por?78:100),gb=H-(por?50:58),y=v=>lerp(gb,gt,v/350);
+ tx('Magnesium released per gram, thousands',gx-(por?60:68),(por?ph:0)+(por?36:46),por?24:26);
+ [0,100,200,300].forEach(v=>{C.strokeStyle=v?'rgba(213,184,99,.25)':'#8d8468';C.lineWidth=v?1.5:2;C.beginPath();C.moveTo(gx,y(v));C.lineTo(gx+gw,y(v));C.stroke();tx(String(v),gx-14,y(v)+8,22,'right','#cfc7b4')});
+ const sl=gw/3,bw=Math.min(sl*.5,140);
+ for(let i=1;i<4;i++){const q=i<s?1:i===s?f:0,x=gx+sl*(i-.5),v=D[i][0]*q,cur=i===s;tx(names[i],x,gb+33,23,'center',cur?'#F4E6B8':'#b9b19f');if(q<=0)continue;
+  const gr=C.createLinearGradient(0,y(v),0,gb);gr.addColorStop(0,cur||s===4?'#F6E2A0':'#c3a652');gr.addColorStop(1,'#8d7433');C.fillStyle=gr;C.fillRect(x-bw/2,y(v),bw,gb-y(v));
+  if(q>=1){const a=y(D[i][0]+D[i][1]),b=y(Math.max(0,D[i][0]-D[i][1]));C.strokeStyle='rgba(255,255,255,.8)';C.lineWidth=2.5;C.beginPath();C.moveTo(x+bw*.34,a);C.lineTo(x+bw*.34,b);C.moveTo(x+bw*.24,a);C.lineTo(x+bw*.44,a);C.stroke()}
+  tx(Math.round(v)+'',x-bw*.1,y(v)-14,por?30:34,'center','#F4E6B8')}
+ if(s===0)tx('Serum only. Nothing released yet',gx+gw/2,(gt+gb)/2,por?24:27,'center','#F4E6B8',cl((t-.6)*2));
+ if(s>=3)tx('About 8 times the 2-week average',gx+gw*.36,gt+(por?14:20),por?22:25,'center','#fff',s>3?1:cl((t-T[3]-1.3)*2));
+};
+const caps=['Ten samples went into five tubes of serum, two to a tube, at body temperature.','Magnesium is already coming out. The average is about 29.','Release stays low. Weeks 2 and 4 were not statistically different.','Then it climbs. The 17-week average is about 240 (p<0.001).','The samples changed shape and still felt hard. Their weight had not significantly changed.'];
+const sim=(()=>{let t=0,last=null,raf=0,s0=-1;const bt=[...document.querySelectorAll('.sb')];
+ const draw=()=>{render(t);$('pb').style.width=t/T[5]*100+'%';const s=stage(t);if(s!==s0){s0=s;$('hv').textContent=names[s];$('cap').textContent=caps[s];bt.forEach((b,k)=>b.classList.toggle('on',k===s))}};
+ const tick=n=>{if(last==null)last=n;t+=Math.min(.05,(n-last)/1000);last=n;if(t>=T[5]){t=T[5]-.001;draw();raf=0;return}draw();raf=requestAnimationFrame(tick)};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0};
+ bt.forEach((b,k)=>b.addEventListener('click',()=>{stop();t=T[k]+.01;draw();last=null;raf=requestAnimationFrame(tick)}));t=14;setTimeout(()=>draw(),0);
+ window.__sim=v=>{stop();t=v;draw()};
+ return{draw,start(keep){if(!window.SIMGO||raf)return;last=null;if(!keep)t=0;raf=requestAnimationFrame(tick)},stop,get(){return[t,T[5]]},set(v){t=Math.max(0,Math.min(T[5]-.001,v));draw()},running(){return!!raf}}})();window.SIMAPI=sim;
+{const w=$('watch'),b=$('fs'),tog=()=>{const on=w.classList.toggle('big');document.documentElement.classList.toggle('big',on);b.textContent=on?'Close':'Full screen';sim.draw()};b.addEventListener('click',tog);addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('big'))tog()})}
+
+/* magnesium: filler shrinks from the edge, bone follows it in */
+const mag=(()=>{const c=$('mg'),x=c.getContext('2d'),S=620;c.width=c.height=S;let raf=0,t0=null;
+ const wob=a=>1+.07*Math.sin(a*3+.6)+.05*Math.sin(a*5+2)+.03*Math.sin(a*8);
+ const tr=(host,sd)=>{seed=sd;const[k,y]=(()=>{const k=document.createElement('canvas');k.width=k.height=S;return[k,k.getContext('2d')]})();y.fillStyle=host?'#e8d3a0':'#f6e7bd';y.fillRect(0,0,S,S);const n=host?420:560,o=[];let q=0;while(o.length<n&&q++<30000){const r=(host?8:6)+rnd()*(host?15:11),a=rnd()*S,b=rnd()*S;if(o.every(p=>Math.hypot(p[0]-a,p[1]-b)>p[2]+r+(host?5:5.5)))o.push([a,b,r])}
+  o.forEach(([a,b,r])=>{y.beginPath();const u=rnd()*6;for(let g=0;g<=6.3;g+=.5){const m=r*(1+.2*Math.sin(g*2+u));y.lineTo(a+Math.cos(g)*m,b+Math.sin(g)*m*.9)}y.closePath();y.fillStyle=host?'#5d2d1d':'#7a3d28';y.fill();y.strokeStyle='rgba(120,80,30,.55)';y.lineWidth=2;y.stroke()});return k};
+ const host=tr(1,5),neu=tr(0,9);const[fl,fy]=(()=>{const k=document.createElement('canvas');k.width=k.height=S;return[k,k.getContext('2d')]})();fy.fillStyle='#dfe3e4';fy.fillRect(0,0,S,S);seed=3;for(let i=0;i<9000;i++){fy.fillStyle=rnd()<.5?'rgba(255,255,255,.5)':'rgba(120,130,136,.22)';fy.fillRect(rnd()*S,rnd()*S,1+rnd()*2.4,1+rnd()*2.4)}
+ const ions=[...Array(34)].map(()=>[rnd()*6.28,rnd(),.6+rnd()*.7]);
+ const blob=(R)=>{x.beginPath();for(let a=0;a<6.29;a+=.08)x.lineTo(S/2+Math.cos(a)*R*wob(a),S/2+Math.sin(a)*R*.92*wob(a));x.closePath()};
+ const draw=k=>{/* k 0..1 */const R=212,r=R*(1-.86*ease(k));x.drawImage(host,0,0);x.save();blob(R);x.clip();x.drawImage(neu,0,0);x.fillStyle=`rgba(213,184,99,${.28*(1-k)+.05})`;x.fillRect(0,0,S,S);x.restore();
+  if(r>6){x.save();x.shadowColor='rgba(40,16,6,.8)';x.shadowBlur=16;blob(r);x.fillStyle='#dfe3e4';x.fill();x.restore();x.save();blob(r);x.clip();x.drawImage(fl,0,0);x.restore()}
+  if(k>.02&&k<.98)ions.forEach(([a,p,v])=>{const u=(p+k*5*v)%1,d=lerp(r*.96,R*1.16,u);x.globalAlpha=Math.sin(u*3.14)*.95;x.fillStyle='#17130a';x.beginPath();x.arc(S/2+Math.cos(a)*d,S/2+Math.sin(a)*d*.92,17,0,7);x.fill();x.strokeStyle='#F1DC9C';x.lineWidth=2;x.stroke();x.fillStyle='#F1DC9C';x.font='700 15px Arial';x.textAlign='center';x.fillText('Mg',S/2+Math.cos(a)*d,S/2+Math.sin(a)*d*.92+5);x.globalAlpha=1})};
+ const tick=n=>{if(t0==null)t0=n;const k=((n-t0)/1000)%12;draw(cl((k-1.2)/8.2));raf=requestAnimationFrame(tick)};draw(.45);window.__mg=v=>{cancelAnimationFrame(raf);raf=0;draw(v)};
+ return{start(){if(reduce){draw(.45);return}if(!raf){t0=null;raf=requestAnimationFrame(tick)}},stop(){cancelAnimationFrame(raf);raf=0}}})();
+
+
+/* cover bead */
+const hero=(()=>{const c=$('hc'),x=c.getContext('2d'),S=760;c.width=c.height=S;let raf=0;seed=5;const P=[...Array(46)].map(()=>[rnd()*6.28,rnd(),.5+rnd()*.8]),G=[...Array(900)].map(()=>{const a=rnd()*6.28,r=Math.sqrt(rnd())*150;return[Math.cos(a)*r,Math.sin(a)*r,1+rnd()*3,rnd()]});
+ const draw=t=>{x.clearRect(0,0,S,S);const g0=x.createRadialGradient(S/2,S/2,120,S/2,S/2,S/2);g0.addColorStop(0,'rgba(241,220,156,.42)');g0.addColorStop(1,'rgba(241,220,156,0)');x.fillStyle=g0;x.fillRect(0,0,S,S);x.save();x.translate(S/2,S/2);const g=x.createRadialGradient(-55,-65,10,0,0,160);g.addColorStop(0,'#fff');g.addColorStop(.6,'#e2ddcf');g.addColorStop(1,'#8f8a7c');x.fillStyle=g;x.beginPath();x.arc(0,0,156,0,7);x.fill();G.forEach(([a,b,r,q])=>{x.fillStyle=q<.5?'rgba(255,255,255,.5)':'rgba(110,104,90,.26)';x.beginPath();x.arc(a,b,r,0,7);x.fill()});
+  P.forEach(([a,p,v])=>{const u=(p+t*.085*v)%1,d=lerp(150,365,u),al=Math.sin(u*3.14);x.globalAlpha=al;x.fillStyle='#17130a';x.beginPath();const X=Math.cos(a+u*.35)*d,Y=Math.sin(a+u*.35)*d;x.arc(X,Y,21,0,7);x.fill();x.strokeStyle='#F1DC9C';x.lineWidth=2.4;x.stroke();x.fillStyle='#F1DC9C';x.font='700 19px Arial';x.textAlign='center';x.fillText('Mg',X,Y+7);x.globalAlpha=1});x.restore()};
+ const tick=n=>{draw(n/1000);raf=requestAnimationFrame(tick)};draw(4);return{start(){if(!reduce&&!raf)raf=requestAnimationFrame(tick)},stop(){cancelAnimationFrame(raf);raf=0}}})();
+
+/* deck */
+const deck=$('deck'),pn=[...document.querySelectorAll('.panel')],by=n=>pn.findIndex(p=>p.dataset.name===n),acts={[by('Watch it release')]:sim,[by('Why magnesium')]:mag,[by('Home')]:hero};let cur=-1;
+pn.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p.dataset.name);b.addEventListener('click',()=>go(i));$('dots').appendChild(b)});
+const go=i=>{i=Math.max(0,Math.min(pn.length-1,i));deck.scrollTo({top:pn[i].offsetTop,behavior:reduce?'auto':'smooth'})};
+$('next').addEventListener('click',()=>go(cur+1>=pn.length?0:cur+1));
+addEventListener('keydown',e=>{if(document.documentElement.classList.contains('big'))return;const k=e.key,b=e.target.closest&&e.target.closest('button,a');if(k===' '&&b)return;if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}});
+const enter=i=>{if(i===cur)return;if(acts[cur])acts[cur].stop();cur=i;[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('bar').style.width=(i+1)/pn.length*100+'%';$('next').style.opacity=i===pn.length-1?.4:1;$('brand').style.opacity=i===pn.length-1?0:1;pn.forEach(p=>p.classList.remove('in'));pn[i].classList.add('in');if(acts[i])acts[i].start()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enter(pn.indexOf(e.target))}),{root:deck,threshold:.5});pn.forEach(p=>io.observe(p));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sim.draw();if(cur>=0)deck.scrollTop=pn[cur].offsetTop},120)});
+enter(0);
+}
+
+</script>
+<!-- FILM CONTROLS (12/14/2026): every animation plays from one Play button, straight through, like the TTC nail film -->
+<style id="film-ctl">
+.fbig{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
+@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.fstarted .fbig{display:none}
+.fctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(213,184,99,.28);border-top:0;background:#0b0a08;flex-wrap:wrap}
+.fctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.fctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.fctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+html.mini .fctl button{font-size:19px;padding:10px 16px}
+.an [data-an="prev"],.an [data-an="next"]{display:none!important}
+.an .an-dots{pointer-events:none}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 260px) * 1.7778))!important}
+@media (prefers-reduced-motion:reduce){.fbig{animation:none}}
+</style>
+<script>
+(function(){
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function bar(){var b=el('div','fctl'),p=el('button','g fplay','▶ Play'),r=el('button','fre','↺ Replay'),s=el('input','fscrub');
+    p.type='button';r.type='button';s.type='range';s.min=0;s.max=1000;s.value=0;s.setAttribute('aria-label','Scrub through the animation');s.addEventListener('keydown',function(e){e.stopPropagation()});
+    b.appendChild(p);b.appendChild(s);b.appendChild(r);return {bar:b,play:p,re:r,scrub:s}}
+  function big(host,attr){var b=el('button','fbig','▶');b.type='button';b.setAttribute('aria-label','Play the animation');if(attr)b.setAttribute('data-an','play');
+    if(getComputedStyle(host).position==='static')host.style.position='relative';host.appendChild(b);return b}
+  /* 1. moving diagrams with step buttons (FibFix, OsteoCrete, Shark Screw, Integrity) */
+  var A=window.SIMAPI,s=document.getElementById('sim');
+  if(A&&A.get&&s){
+    var sim=s.classList.contains('sim')?s:s.closest('.sim'),box=sim.parentElement,hud=box.querySelector('.hud'),c=bar(),bg=big(sim),started=false;
+    box.setAttribute('data-own-snd','1');
+    (hud||sim).insertAdjacentElement('afterend',c.bar);
+    function go(){window.SIMGO=1;started=true;sim.classList.add('fstarted')}
+    function play(){var g=A.get();if(!started||g[0]>=g[1]-.05){A.stop();A.set(0)}go();A.start(true)}
+    bg.onclick=function(e){e.stopPropagation();play()};
+    c.play.onclick=function(){A.running()?A.stop():play()};
+    c.re.onclick=function(){A.stop();A.set(0);go();A.start(true)};
+    c.scrub.oninput=function(){var g=A.get();A.stop();go();A.set(c.scrub.value/1000*g[1])};
+    sim.addEventListener('click',function(e){if(e.target.closest('button'))return;if(!started)play();else c.play.onclick()});
+    var wrap=sim.closest('.wrap');
+    if(wrap)wrap.addEventListener('click',function(e){if(e.target.closest('.sb'))go()},true);
+    setInterval(function(){var g=A.get(),on=A.running();c.play.textContent=on?'❚❚ Pause':(started&&g[0]>=g[1]-.05?'↺ Play again':'▶ Play');if(started)c.scrub.value=Math.round(g[0]/g[1]*1000)},150);
+  }
+  /* 2. OsteoCrete filler chart */
+  var C=window.CMPAPI,cmp=document.getElementById('cmp');
+  if(C&&cmp){
+    var csim=cmp.closest('.sim'),cc=bar(),cb=big(csim);cc.scrub.style.display='none';
+    csim.insertAdjacentElement('afterend',cc.bar);csim.parentElement.setAttribute('data-own-snd','1');
+    function cgo(){csim.classList.add('fstarted')}
+    cb.onclick=function(e){e.stopPropagation();cgo();C.play(true)};
+    cc.play.onclick=function(){cgo();C.on()?C.pause():C.play(false)};
+    cc.re.onclick=function(){cgo();C.play(true)};
+    csim.addEventListener('click',function(e){if(e.target.closest('button'))return;cc.play.onclick()});
+    setInterval(function(){cc.play.textContent=C.on()?'❚❚ Pause':(C.done()?'↺ Play again':'▶ Play')},150);
+  }
+  /* 3. MagnetOs step players: one button, straight through */
+  var MP=window.MGPLAYERS;
+  if(MP){Object.keys(MP).forEach(function(k){var P=MP[k],b=P.box,w=b.querySelector('.svgw')||b,c=bar(),bg=big(w,true);c.scrub.style.display='none';
+    c.play.setAttribute('data-an','play');c.re.setAttribute('data-an','replay');
+    b.insertAdjacentElement('beforeend',c.bar);
+    [bg,c.play,c.re].forEach(function(x){x.addEventListener('click',function(e){e.stopPropagation()})});
+    function st(){b.classList.add('fstarted')}
+    bg.addEventListener('click',function(){st();P.play()});
+    c.play.addEventListener('click',function(){st();P.playing?P.pause():P.play()});
+    c.re.addEventListener('click',function(){st();P.reset();P.play()});
+    var rp=b.querySelector('.rp');if(rp)rp.style.display='none';
+    setInterval(function(){c.play.textContent=P.playing?'❚❚ Pause':(b.classList.contains('done')?'↺ Play again':'▶ Play')},150)})}
+})();
+</script>
+<script src="../share.js?v=6" defer></script></body>
+</html>
