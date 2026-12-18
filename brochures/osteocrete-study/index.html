@@ -224,6 +224,10 @@ tr.main td{background:var(--gold);color:#000;font-weight:700}
 @media (orientation:portrait){.gal.g5{grid-template-columns:repeat(6,1fr)}.gal.g5 figure{grid-column:span 2}.gal.g5 figure:nth-child(n+4){grid-column:span 3}.gal.g5 img{height:20vh}.two{grid-template-columns:1fr;gap:1.2rem}.two .gal img{height:14.5vh}}
 @media (max-width:640px){.gal.g5 img{height:15vh}.two .g4{grid-template-columns:1fr 1fr}.two .gal img{height:12vh}.two .g3 span{font-size:.9rem}}
 .film canvas{display:block;width:100%;height:calc(100dvh - 22.2rem);touch-action:manipulation;cursor:pointer}.film .whead{margin-bottom:.6rem}.film h2{margin:0}.film .sbs{max-width:56rem;flex-basis:40rem}.film .sb{padding:.75rem .5rem;font-size:1.08rem;white-space:nowrap}.film .hud{padding:.55rem 1.1rem}.film .hud p{min-height:1.3em}.film .hud b{flex-basis:12.5rem;font-size:1.7rem}.film .small{margin-top:.55rem}.film.big canvas{height:calc(100dvh - 14.6rem)}.film.big .small{display:none}
+#f4 svg{display:block;width:100%;height:calc(100dvh - 19.4rem);background:#000;cursor:pointer}#f4 svg text{font-family:Arial,Helvetica,sans-serif}#f4 #o-fine{display:none}#f4 .sbs{max-width:none;flex:1 1 36rem}#f4 .sb{font-size:1rem;padding:.75rem .2rem}#f4.big svg{height:calc(100dvh - 14.6rem)}
+@media (orientation:landscape) and (max-width:1300px){html.mini #f4:not(.big) svg{height:calc(100dvh - 22.2rem)}}
+@media (orientation:landscape){#f4:not(.big) .hud{position:absolute;right:0;top:0;padding:.6rem;background:none;border:0;width:auto}#f4:not(.big) .hud b,#f4:not(.big) .hud p{display:none}#f4>.r:nth-of-type(2),#f4 .sim+.hud{z-index:4}}
+@media (orientation:portrait){#f4 svg{height:auto;aspect-ratio:16/9.6}#f4.big svg{height:auto}#f4 #o-capg{display:none}#f4 .sbs{flex-wrap:wrap}#f4 .sb{flex:1 1 22%}}
 @media (orientation:portrait){.film canvas{height:45vh}.film .hud{gap:.2rem 1rem}.film .hud p{min-height:2.6em}.film.big canvas{height:calc(100dvh - 19rem)}.film .sb{white-space:normal;padding:.6rem .3rem}.film .hud b{flex:1}}
 @media (max-width:640px){.film canvas{height:42vh}.film .sb{font-size:.86rem}}
 
@@ -298,6 +302,159 @@ html.big #home,html.big #lshare{display:none!important}
  <div class="hud"><b></b><p></p><button class="fs">Full screen</button></div>
  <div class="fctl"><button type="button" class="g fplay">&#9654; Play</button><input type="range" class="fscrub" min="0" max="1000" value="0" aria-label="Scrub through the animation"><button type="button" class="fre">&#8634; Replay</button></div></div>
  <p class="small">Illustration, not a patient and not a case from the study. Steps follow the Bone Solutions T-HAN technique. Resorption shows the intended process. OsteoCrete is not structural support. Follow the instructions for use.</p></div>
+</section>
+<section class="panel" data-name="Tibial nail to bone">
+<div class="wrap film" id="f4"><div class="whead"><h2 class="r">Tibial nail to bone.</h2><div class="sbs r" style="--d:1" role="group" aria-label="Steps"><button class="sb">Hardware</button><button class="sb">Screws</button><button class="sb">Extract</button><button class="sb">Debride</button><button class="sb">Mold</button><button class="sb">Seat</button><button class="sb">Resorb</button><button class="sb">Healed</button></div></div>
+ <div class="r" style="--d:2"><div class="sim"><svg id="orfilm" class="opsvg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated illustration. A tibial nail is removed, the canal is prepared, and a molded Mg OsteoRod is seated and replaced with bone.">
+<defs>
+  <radialGradient id="o-bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#16130f"/><stop offset=".6" stop-color="#070706"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <radialGradient id="o-vig" cx="50%" cy="50%" r="72%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+  <linearGradient id="o-boneV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a68c5e"/><stop offset=".35" stop-color="#e9dcbd"/><stop offset=".65" stop-color="#f4ead2"/><stop offset="1" stop-color="#9c8256"/></linearGradient>
+  <linearGradient id="o-metalV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a626b"/><stop offset=".4" stop-color="#f5f7f9"/><stop offset=".7" stop-color="#aab2bb"/><stop offset="1" stop-color="#4d555d"/></linearGradient>
+  <linearGradient id="o-metalH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f7f9"/><stop offset=".45" stop-color="#aab2bb"/><stop offset="1" stop-color="#5a626b"/></linearGradient>
+  <linearGradient id="o-rodV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9b4aa"/><stop offset=".4" stop-color="#f3f1ec"/><stop offset=".7" stop-color="#dcd8cf"/><stop offset="1" stop-color="#a39e94"/></linearGradient>
+  <linearGradient id="o-goldG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8973f"/><stop offset=".5" stop-color="#D5B863"/><stop offset="1" stop-color="#f0dc9a"/></linearGradient>
+  <pattern id="o-trab" width="7" height="6" patternUnits="userSpaceOnUse"><ellipse cx="2" cy="1.6" rx="1.4" ry=".8" fill="#8a7046" opacity=".22"/><circle cx="5.4" cy="4.4" r=".5" fill="#fff" opacity=".25"/></pattern>
+  <pattern id="o-speck" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".6" fill="#8d877b" opacity=".35"/><circle cx="4.5" cy="4" r=".4" fill="#8d877b" opacity=".3"/></pattern>
+  <filter id="o-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="o-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0.84 0 0 0 0 0.72 0 0 0 0 0.39 0 0 0 1 0" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="o-white" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <path id="o-fem" d="M 420 -600 L 580 -600 L 592 110 C 650 160, 660 250, 616 284 C 576 300, 540 290, 500 286 C 460 290, 424 300, 384 284 C 340 250, 350 160, 408 110 Z"/>
+  <path id="o-tib" d="M 378 322 C 378 300, 420 292, 500 294 C 580 292, 622 300, 624 322 C 626 362, 602 402, 562 442 C 550 520, 550 700, 552 900 C 554 1150, 558 1350, 570 1480 C 592 1520, 597 1560, 587 1582 L 418 1582 C 408 1560, 413 1520, 438 1480 C 450 1350, 450 1150, 448 900 C 446 700, 446 520, 438 442 C 398 402, 376 362, 378 322 Z"/>
+  <path id="o-fib" d="M 628 340 C 640 322, 672 324, 680 344 C 684 362, 672 378, 662 386 L 656 1520 C 676 1540, 680 1600, 660 1640 C 646 1662, 624 1650, 620 1620 C 616 1590, 622 1550, 636 1520 L 640 386 C 630 378, 622 360, 628 340 Z"/>
+  <path id="o-tal" d="M 418 1590 C 430 1578, 572 1578, 588 1590 C 604 1626, 594 1664, 562 1676 L 440 1676 C 410 1664, 402 1626, 418 1590 Z"/>
+  <clipPath id="o-tibClip"><use href="#o-tib"/></clipPath>
+</defs>
+<rect width="1920" height="1080" fill="url(#o-bg)"/>
+
+<g id="o-world" opacity="0"><g id="o-cam">
+  <g id="o-skin" filter="url(#o-soft)" opacity=".5">
+    <path d="M 300 -700 L 700 -700 C 720 -200, 720 100, 700 300 C 760 500, 760 800, 690 1150 C 660 1350, 650 1500, 650 1640 L 360 1640 C 360 1500, 350 1350, 320 1150 C 250 800, 250 500, 300 300 C 280 100, 280 -200, 300 -700 Z" fill="#4a3a2b"/>
+    <ellipse cx="510" cy="1760" rx="200" ry="90" fill="#4a3a2b"/>
+  </g>
+  <g id="o-others">
+    <use href="#o-fem" fill="url(#o-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#o-fem" fill="url(#o-trab)"/>
+    <use href="#o-fib" fill="url(#o-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#o-fib" fill="url(#o-trab)"/>
+    <use href="#o-tal" fill="url(#o-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#o-tal" fill="url(#o-trab)"/>
+    <ellipse cx="505" cy="1730" rx="80" ry="38" fill="url(#o-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g id="o-tibia">
+    <use href="#o-tib" fill="url(#o-boneV)" stroke="#f7eedb" stroke-width="1.5" vector-effect="non-scaling-stroke"/><use href="#o-tib" fill="url(#o-trab)"/>
+    <g clip-path="url(#o-tibClip)">
+      <rect id="o-canal" x="480" y="318" width="40" height="1150" rx="20" fill="#2a1712"/>
+      <rect id="o-memL" x="480" y="330" width="4" height="1130" fill="#a3925a"/>
+      <rect id="o-memR" x="516" y="330" width="4" height="1130" fill="#a3925a"/>
+      <g id="o-debris"></g>
+      <g id="o-water"></g>
+      <g id="o-newbone" opacity="0"><rect x="474" y="318" width="52" height="1152" rx="24" fill="url(#o-boneV)"/><rect x="474" y="318" width="52" height="1152" rx="24" fill="url(#o-trab)"/></g>
+    </g>
+  </g>
+  <!-- nail + extractor -->
+  <g id="o-nail">
+    <rect x="490" y="-2600" width="20" height="2900" fill="url(#o-metalV)" id="o-extr" opacity="0"/>
+    <g id="o-hammer" opacity="0"><rect x="458" y="-900" width="84" height="160" rx="10" fill="url(#o-metalV)"/><rect x="458" y="-820" width="84" height="10" fill="#3a3f45"/></g>
+    <rect x="485" y="306" width="30" height="1146" rx="12" fill="url(#o-metalV)"/>
+    <rect x="497" y="306" width="6" height="1146" fill="#3a3f45" opacity=".55"/>
+  </g>
+  <!-- locking screws + driver -->
+  <g id="o-screws"></g>
+  <!-- reamer -->
+  <g id="o-reamer" opacity="0">
+    <rect x="495" y="-2600" width="10" height="2600" fill="url(#o-metalV)"/>
+    <g id="o-rhead"><circle cx="500" cy="0" r="25" fill="url(#o-metalV)"/><g id="o-rflutes" stroke="#3f464d" stroke-width="3"></g></g>
+  </g>
+  <!-- OsteoRod + inserter -->
+  <g id="o-rod" opacity="0">
+    <rect x="496" y="-2600" width="8" height="2600" fill="#7d858e"/>
+    <rect x="475" y="0" width="50" height="1130" rx="24" fill="url(#o-rodV)"/>
+    <rect x="475" y="0" width="50" height="1130" rx="24" fill="url(#o-speck)"/>
+  </g>
+  <g id="o-sparks"></g>
+  <ellipse id="o-ring" cx="500" cy="880" rx="150" ry="640" fill="none" stroke="#D5B863" stroke-width="3" vector-effect="non-scaling-stroke" opacity="0"/>
+</g></g>
+
+<!-- fluoroscopy look -->
+<g id="o-fluo" opacity="0">
+  <rect width="1920" height="1080" fill="#0b1016"/>
+  <g id="o-fcam">
+    <use href="#o-tib" fill="#55606b"/><use href="#o-fib" fill="#4a545e"/><use href="#o-fem" fill="#4a545e"/><use href="#o-tal" fill="#4a545e"/>
+    <rect x="482" y="330" width="36" height="1130" rx="18" fill="#2b333b"/>
+    <rect id="o-frod" x="475" y="330" width="50" height="1130" rx="24" fill="#f4f8fb" filter="url(#o-white)"/>
+  </g>
+  <circle cx="960" cy="560" r="520" fill="none" stroke="#000" stroke-width="320" opacity=".85"/>
+  <text x="1500" y="210" fill="#9fd3ff" font-size="28" font-weight="700" letter-spacing="4">FLUORO · AP</text>
+</g>
+
+<rect width="1920" height="1080" fill="url(#o-vig)" pointer-events="none"/>
+
+<!-- back table card -->
+<g id="o-table" opacity="0">
+  <rect x="300" y="250" width="1320" height="660" rx="18" fill="#0b0a08" stroke="#D5B863" stroke-width="2"/>
+  <text x="340" y="300" fill="#D5B863" font-size="24" font-weight="700" letter-spacing="6">BACK TABLE</text>
+  <!-- mixing -->
+  <g id="o-mix">
+    <circle id="o-cntR" cx="430" cy="400" r="54" fill="none" stroke="#2b2b2b" stroke-width="8"/>
+    <circle id="o-cntA" cx="430" cy="400" r="54" fill="none" stroke="#D5B863" stroke-width="8" stroke-dasharray="340" stroke-dashoffset="340" transform="rotate(-90 430 400)"/>
+    <text id="o-cntT" x="430" y="412" text-anchor="middle" fill="#fff" font-size="36" font-weight="800">0</text>
+    <text x="430" y="482" text-anchor="middle" fill="#bbb" font-size="18" letter-spacing="3">SECONDS</text>
+    <path d="M 500 620 C 520 760, 820 760, 840 620 Z" fill="#2c3238" stroke="#7d858e" stroke-width="3"/>
+    <ellipse cx="670" cy="620" rx="170" ry="40" fill="#1b1f23" stroke="#9aa1a8" stroke-width="3"/>
+    <g id="o-powder"></g>
+    <ellipse id="o-putty" cx="670" cy="628" rx="0" ry="0" fill="#ece7dc" stroke="#bdb6a8" stroke-width="2"/>
+    <g id="o-drops"></g>
+    <g id="o-spat"><rect x="-8" y="-230" width="16" height="200" rx="4" fill="url(#o-metalV)"/><path d="M -22 -40 L 22 -40 L 16 10 L -16 10 Z" fill="#c9ced4"/></g>
+    <text x="670" y="820" text-anchor="middle" fill="#D5B863" font-size="26" font-weight="700" letter-spacing="3">Mg OSTEOCRETE PUTTY</text>
+  </g>
+  <!-- mold -->
+  <g id="o-mold">
+    <rect x="980" y="600" width="560" height="90" rx="14" fill="url(#o-metalH)" stroke="#e7ecf0" stroke-width="1.5"/>
+    <rect x="1010" y="632" width="500" height="26" rx="13" fill="#20252a"/>
+    <rect id="o-mPutty" x="1010" y="632" width="0" height="26" rx="13" fill="#ece7dc"/>
+    <g id="o-mTop"><rect x="980" y="520" width="560" height="70" rx="14" fill="url(#o-metalH)" stroke="#e7ecf0" stroke-width="1.5"/>
+      <g id="o-nuts" fill="#8f979f" stroke="#e7ecf0" stroke-width="1.5"><polygon class="nut" points="1020,512 1036,512 1044,526 1036,540 1020,540 1012,526"/><polygon class="nut" points="1160,512 1176,512 1184,526 1176,540 1160,540 1152,526"/><polygon class="nut" points="1340,512 1356,512 1364,526 1356,540 1340,540 1332,526"/><polygon class="nut" points="1480,512 1496,512 1504,526 1496,540 1480,540 1472,526"/></g></g>
+    <circle id="o-tmR" cx="1500" cy="356" r="54" fill="none" stroke="#2b2b2b" stroke-width="8"/>
+    <circle id="o-tmA" cx="1500" cy="356" r="54" fill="none" stroke="#D5B863" stroke-width="8" stroke-dasharray="340" stroke-dashoffset="340" transform="rotate(-90 1500 356)"/>
+    <text id="o-tmT" x="1500" y="368" text-anchor="middle" fill="#fff" font-size="36" font-weight="800">0</text>
+    <text x="1500" y="434" text-anchor="middle" fill="#bbb" font-size="18" letter-spacing="3">MINUTES</text>
+    <g id="o-mRod" opacity="0" filter="url(#o-glow)"><rect x="1010" y="632" width="500" height="26" rx="13" fill="url(#o-rodV)"/></g>
+    <text x="1260" y="820" text-anchor="middle" fill="#D5B863" font-size="26" font-weight="700" letter-spacing="3">Mg OSTEOROD · 13 MM ROD</text>
+  </g>
+</g>
+
+<!-- overlays -->
+<g id="o-lbls" fill="#D5B863" font-size="28" font-weight="600"></g>
+<g id="o-prog" opacity="0">
+  <text x="960" y="938" text-anchor="middle" fill="#bdbdbd" font-size="24" letter-spacing="4">CREEPING SUBSTITUTION · MAGNESIUM REPLACED WITH BONE</text>
+  <rect x="660" y="962" width="600" height="10" rx="5" fill="#2b2b2b"/><rect id="o-progBar" x="660" y="962" width="0" height="10" rx="5" fill="url(#o-goldG)"/>
+</g>
+<text id="o-fine" x="960" y="1058" text-anchor="middle" fill="#6f6f6f" font-size="17" opacity="0">Illustration. Mg OsteoCrete is a bone void filler, not structural support; the healed or fixed bone carries the load. Resorption timing varies.</text>
+<g id="o-capg" opacity="0">
+  <text id="o-capK" x="960" y="96" text-anchor="middle" fill="#D5B863" font-size="26" font-weight="700" letter-spacing="8"></text>
+  <text id="o-capH" x="960" y="160" text-anchor="middle" fill="#fff" font-size="54" font-weight="700"></text>
+  <text id="o-capS" x="960" y="210" text-anchor="middle" fill="#b9b9b9" font-size="30"></text>
+</g>
+<g id="o-title" opacity="0">
+  <text x="960" y="430" text-anchor="middle" fill="#fff" font-size="64" font-weight="300" letter-spacing="10"><tspan font-weight="800" fill="#000" style="paint-order:stroke" stroke="#fff" stroke-width="0"></tspan></text>
+  <rect x="640" y="356" width="120" height="96" fill="#fff"/><text x="700" y="430" text-anchor="middle" fill="#000" font-size="70" font-weight="800">Mg</text>
+  <text x="780" y="432" fill="#fff" font-size="80" font-weight="300" letter-spacing="6">OSTEO<tspan font-weight="800">ROD</tspan>™</text>
+  <rect id="o-titleRule" x="960" y="500" width="0" height="4" fill="#D5B863"/>
+  <text x="960" y="590" text-anchor="middle" fill="#fff" font-size="50" font-weight="300" letter-spacing="3">From nail to bone</text>
+  <text x="960" y="650" text-anchor="middle" fill="#9a9a9a" font-size="30" letter-spacing="2">Magnesium spacer for the intramedullary canal</text>
+</g>
+<g id="o-end" opacity="0">
+  <rect x="640" y="250" width="120" height="96" fill="#fff"/><text x="700" y="324" text-anchor="middle" fill="#000" font-size="70" font-weight="800">Mg</text>
+  <text x="780" y="326" fill="#fff" font-size="80" font-weight="300" letter-spacing="6">OSTEO<tspan font-weight="800">ROD</tspan>™</text>
+  <text x="960" y="440" text-anchor="middle" fill="#fff" font-size="48" font-weight="600">Your spacer. Your length. Molded on the back table.</text>
+  <text x="960" y="500" text-anchor="middle" fill="#b9b9b9" font-size="32">13 mm · 110, 160, 220 mm · one reusable mold</text>
+  <rect x="860" y="590" width="200" height="3" fill="#D5B863"/>
+  <text x="960" y="670" text-anchor="middle" fill="#D5B863" font-size="40" font-weight="700" letter-spacing="14">LOTUS MEDICAL</text>
+  <text x="960" y="720" text-anchor="middle" fill="#fff" font-size="28" font-style="italic" font-weight="300">Healing Sooner. Wellness Longer.</text>
+  <text x="960" y="1010" text-anchor="middle" fill="#6f6f6f" font-size="18">Mg OSTEOROD and Mg OSTEOCRETE are manufactured by Bone Solutions, Inc. Steps from the Mg OSTEOROD Spacer Mold Surgical Technique, 10263 Rev A. Refer to the IFU.</text>
+</g>
+</svg><button class="fbig" type="button" aria-label="Play the animation">&#9654;</button><div class="prog"><i></i></div></div>
+ <div class="hud"><b></b><p></p><button class="fs">Full screen</button></div>
+ <div class="fctl"><button type="button" class="g fplay">&#9654; Play</button><input type="range" class="fscrub" min="0" max="1000" value="0" aria-label="Scrub through the animation"><button type="button" class="fre">&#8634; Replay</button></div></div>
+ <p class="small">Mg OsteoRod, molded from OsteoCrete. Illustration, not a case from the study. Not structural support; the healed or fixed bone carries the load. Steps from the Mg OsteoRod Surgical Technique, 10263 Rev A. Follow the instructions for use.</p></div>
 </section>
 <section class="panel" data-name="Time in the void"><div class=bg></div>
 <div class="wrap"><h2 class="r">Too fast, too slow, or forever.</h2><p class="lede r" style="--d:1">A filler should hold the space while bone heals, then leave. Most materials miss on one side.</p><div class="tl"><div class="ax r" style="--d:1"><span></span><div><span>Surgery</span><span>3&ndash;6 months</span><span>1 year</span><span>Years</span></div></div><div class="rw r " style="--d:2"><b>Calcium sulfate</b><div class="tk"><i style="--w:21%;--dl:0.2s"></i><span>Gone in 1 to 3 months. Faster than new bone forms</span></div></div><div class="rw r me" style="--d:3"><b>Mg OsteoCrete</b><div class="tk"><i style="--w:66%;--dl:0.5s"></i><span>Average grade 3.6 at 1 year</span></div></div><div class="rw r " style="--d:4"><b>Calcium phosphate</b><div class="tk"><i style="--w:100%;--dl:0.8s"></i><span>Can remain for several years</span></div></div><div class="rw r " style="--d:5"><b>PMMA cement</b><div class="tk"><i style="--w:100%;--dl:1.1s"></i><span>Permanent</span></div></div></div><p class="small r" style="--d:7">Simplified picture, not to scale. Calcium and PMMA behavior is as described by the study authors from earlier papers. This study had no comparison group, so it does not show that one filler outperforms another.</p></div>
@@ -531,6 +688,163 @@ window.FILMS={
 addEventListener('resize',()=>setTimeout(()=>films.forEach(f=>f.vis&&f.draw()),140));
 })();
 
+</script>
+<script>
+var OrFilm=(function(){
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const P=(t,a,b)=>ease(cl((t-a)/(b-a)));
+const W=(t,a,b,f=.6)=>Math.min(cl((t-a)/f),cl((b-t)/f));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
+const DUR=62;
+let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* locking screws: [y, xHead(medial), xTip(lateral)] */
+const SC=[[372,392,612,12.6],[412,398,604,13.85],[1398,436,566,15.1],[1434,436,566,16.35]];
+const screws=SC.map(s=>{const g=mk("g",{},$("o-screws"));
+  const L=s[2]-s[1];
+  const body=mk("g",{},g);
+  mk("rect",{x:0,y:-7,width:L,height:14,rx:3,fill:"url(#o-metalH)"},body);
+  for(let x=14;x<L-6;x+=9)mk("line",{x1:x,y1:-7,x2:x+5,y2:7,stroke:"#3f464d","stroke-width":2},body);
+  mk("rect",{x:-10,y:-12,width:14,height:24,rx:3,fill:"#c9ced4",stroke:"#5a626b","stroke-width":1.5},body);
+  const drv=mk("g",{opacity:0},g);
+  mk("rect",{x:-1400,y:-5,width:1392,height:10,fill:"url(#o-metalH)"},drv);
+  mk("rect",{x:-700,y:-14,width:300,height:28,rx:8,fill:"#D5B863"},drv);
+  return {g,body,drv,y:s[0],x:s[1],t0:s[3]};});
+
+/* reamer flutes */
+for(let i=-3;i<=3;i++)mk("line",{x1:476,y1:i*7,x2:524,y2:i*7+4},$("o-rflutes"));
+const debris=[];for(let i=0;i<70;i++)debris.push({b:23.4+rnd()*3.2,y0:0,vx:(rnd()*2-1)*20,vy:-(150+rnd()*450),r:2+rnd()*4,c:mk("circle",{fill:rnd()>.4?"#7a3020":"#a3925a"},$("o-debris"))});
+const water=[];for(let i=0;i<60;i++)water.push({ph:rnd(),x:482+rnd()*36,r:2+rnd()*4,c:mk("circle",{fill:"#7fc3ff",opacity:0},$("o-water"))});
+const sparks=[];for(let i=0;i<40;i++)sparks.push({x:478+rnd()*44,y:340+rnd()*1110,ph:rnd()*6.28,c:mk("circle",{r:3+rnd()*4,fill:"#f3dd92",opacity:0},$("o-sparks"))});
+const powder=[];for(let i=0;i<50;i++)powder.push({x:600+rnd()*140,d:rnd(),c:mk("circle",{r:2+rnd()*3,fill:"#f2efe8",opacity:0},$("o-powder"))});
+const drops=[];for(let i=0;i<8;i++)drops.push({x:640+rnd()*60,d:i/8,c:mk("ellipse",{rx:5,ry:8,fill:"#8fd0ff",opacity:0},$("o-drops"))});
+
+/* camera */
+const CH={cx:500,cy:790,k:.44,r:-8,sx:960,sy:620}, CZ={cx:500,cy:886,k:1.36,r:-90,sx:960,sy:600};
+function camT(p,t){const k=CH.k*Math.pow(CZ.k/CH.k,p)*(1+.01*Math.sin(t*.3));
+  return `translate(${lerp(CH.sx,CZ.sx,p)},${lerp(CH.sy,CZ.sy,p)}) rotate(${lerp(CH.r,CZ.r,p)}) scale(${k}) translate(${-lerp(CH.cx,CZ.cx,p)},${-lerp(CH.cy,CZ.cy,p)})`;}
+const zs=(x,y)=>[CZ.sx+CZ.k*(y-CZ.cy), CZ.sy-CZ.k*(x-CZ.cx)];
+
+/* labels at full zoom */
+const LB=[];function lbl(wx,wy,tx,ty,txt,a,b,anchor){const g=mk("g",{opacity:0},$("o-lbls"));const[x,y]=zs(wx,wy);
+  mk("line",{x1:x,y1:y,x2:tx,y2:ty,stroke:"#D5B863","stroke-width":2},g);mk("circle",{cx:x,cy:y,r:7},g);
+  const tt=mk("text",{x:anchor==="end"?tx-12:tx+12,y:ty+10,"text-anchor":anchor||"start"},g);tt.textContent=txt;LB.push({g,a,b});}
+lbl(520,330,300,340,"IM nail",12.4,16.2,"end");
+lbl(400,392,260,830,"Proximal locking screws",12.6,16.2);
+lbl(440,1416,1660,840,"Distal locking screws",12.8,16.2,"end");
+lbl(500,880,1000,330,"Empty canal · dead space",21.2,23.6);
+lbl(475,1100,1340,830,"13 mm or greater",26.6,28.4);
+lbl(500,1000,1040,330,"Radiopaque",40.8,42.6);
+lbl(500,700,760,330,"New bone fills the canal",47.6,50.6);
+
+const CAPS=[
+ [[4.4,8.8],"TIBIAL IM NAIL","The hardware is coming out.","An intramedullary nail runs the length of the tibia, locked proximally and distally."],
+ [[12.4,17.6],"STEP 1","Locking screws out.","Proximal and distal, through the accepted incisions for hardware removal."],
+ [[17.6,22.6],"STEP 2","Extract the nail.","Through its proximal start point. What it leaves behind is an empty canal."],
+ [[22.6,28.2],"STEP 3","Open, debride, irrigate.","Canal opened to 13 mm or greater, debrided per accepted practice, irrigated."],
+ [[28.2,36],"STEP 4 · BACK TABLE","Mix. Mold. Cure.","Powder to putty in 30 seconds. Closed mold, 30 minutes, a 13 mm rod."],
+ [[36,42.4],"STEP 5","Seat it under fluoroscopy.","Through the proximal start point to the preferred or maximum depth."],
+ [[42.4,50],"THE BIOLOGY","Magnesium becomes bone.","Resorbed and replaced with bone by creeping substitution. Timing varies."],
+ [[50,55.2],"FROM NAIL TO BONE","The patient's own bone.",""]];
+
+function render(t){
+  $("o-title").setAttribute("opacity",W(t,.2,4.2,.8));
+  const tr=P(t,.6,2);$("o-titleRule").setAttribute("width",520*tr);$("o-titleRule").setAttribute("x",960-260*tr);
+  $("o-world").setAttribute("opacity",W(t,3.8,55.4,1.2));
+  const zp=P(t,8.8,12.4)-P(t,50,54.4);
+  $("o-cam").setAttribute("transform",camT(zp,t));$("o-fcam").setAttribute("transform",camT(1,t));
+  $("o-others").setAttribute("opacity",1-.55*zp);$("o-skin").setAttribute("opacity",.5*(1-.85*zp));
+  $("o-ring").setAttribute("opacity",Math.max(W(t,5,8.8,.5),W(t,53.4,55.4,.5))*(.55+.45*Math.sin(t*4)));
+  $("o-fine").setAttribute("opacity",W(t,4.4,55,.6));
+
+  /* screws */
+  screws.forEach(s=>{const a=P(t,s.t0,s.t0+.35),out=P(t,s.t0+.35,s.t0+1.15);
+    const drvIn=1400*(1-a);
+    s.drv.setAttribute("opacity",t>s.t0-.05&&t<s.t0+1.2?1:0);
+    s.drv.setAttribute("transform",`translate(${-drvIn},0)`);
+    s.g.setAttribute("transform",`translate(${s.x-320*out},${s.y})`);
+    s.g.setAttribute("opacity",t<s.t0+1.2?1:0);
+    s.body.querySelectorAll("line").forEach((l,i)=>{});});
+
+  /* nail extraction with 3 slap-hammer jolts */
+  const ex=$("o-extr"),hm=$("o-hammer");
+  const exOn=t>17.6&&t<22.6;ex.setAttribute("opacity",exOn?1:0);hm.setAttribute("opacity",exOn?1:0);
+  let pull=0;[18.4,19.4,20.4].forEach((tt,i)=>{pull+=380*P(t,tt,tt+.22)});pull+=1400*P(t,21.0,22.2);
+  const hmY=(()=>{let ph=0;[18.0,19.0,20.0].forEach(tt=>{if(t>tt&&t<tt+.62)ph=t<tt+.4?-260*(1-(t-tt)/.4):0});return ph})();
+  hm.setAttribute("transform",`translate(0,${hmY})`);
+  $("o-nail").setAttribute("transform",`translate(0,${-pull})`);
+  $("o-nail").setAttribute("opacity",t<22.4?1:0);
+
+  /* canal: membrane then reamed and red */
+  const rm=P(t,23.2,26.4),cw=lerp(40,52,rm);
+  $("o-canal").setAttribute("x",500-cw/2);$("o-canal").setAttribute("width",cw);
+  const rc=`rgb(${Math.round(lerp(42,92,rm))},${Math.round(lerp(23,22,rm))},${Math.round(lerp(18,18,rm))})`;$("o-canal").setAttribute("fill",rc);
+  const memC=rm<.5?"#a3925a":"#b8453a";
+  ["o-memL","o-memR"].forEach((id,i)=>{const e=$(id);e.setAttribute("x",i?500+cw/2-4:500-cw/2);e.setAttribute("fill",rm>.4?"#b8453a":"#a3925a");e.setAttribute("opacity",1-P(t,43,47))});
+  /* reamer */
+  const rOn=t>22.8&&t<27.2;$("o-reamer").setAttribute("opacity",rOn?1:0);
+  const ry=t<26.2?lerp(-200,1450,P(t,23.0,26.2)):lerp(1450,-1400,P(t,26.2,27.1));
+  $("o-reamer").setAttribute("transform",`translate(0,${ry})`);
+  [...$("o-rflutes").children].forEach((l,i)=>{const y=((i*7+t*160)%49)-24;l.setAttribute("y1",y);l.setAttribute("y2",y+4)});
+  debris.forEach(d=>{const a=t-d.b;if(a<0||a>1){d.c.setAttribute("opacity",0);return}
+    const y0=lerp(-200,1450,P(d.b,23.0,26.2));d.c.setAttribute("cx",500+d.vx*a);d.c.setAttribute("cy",y0+d.vy*a);d.c.setAttribute("r",d.r);d.c.setAttribute("opacity",1-a)});
+  /* irrigation */
+  const wOn=W(t,26.8,28.6,.3);
+  water.forEach(w=>{const y=330+((w.ph+t*.9)%1)*1120;w.c.setAttribute("cx",w.x);w.c.setAttribute("cy",y);w.c.setAttribute("r",w.r);w.c.setAttribute("opacity",wOn*.75)});
+
+  /* back table */
+  $("o-table").setAttribute("opacity",W(t,28.2,36.0,.5));
+  $("o-tibia").setAttribute("opacity",1-.7*W(t,28.2,36.0,.5));
+  powder.forEach(p=>{const a=P(t,28.6+p.d*.6,29.2+p.d*.6);p.c.setAttribute("cx",p.x);p.c.setAttribute("cy",lerp(380,620,a));p.c.setAttribute("opacity",t<29.9?(a>0?1:0):0)});
+  drops.forEach(d=>{const a=P(t,29.3+d.d*.4,29.6+d.d*.4);d.c.setAttribute("cx",d.x);d.c.setAttribute("cy",lerp(380,620,a));d.c.setAttribute("opacity",a>0&&a<1?1:0)});
+  const pu=P(t,29.7,31.4);$("o-putty").setAttribute("rx",lerp(0,110,pu));$("o-putty").setAttribute("ry",lerp(0,26,pu));
+  $("o-putty").setAttribute("opacity",t<31.8?1:0);
+  const sp=t>29.8&&t<31.5;const ang=(t-29.8)*9;$("o-spat").setAttribute("transform",`translate(${670+70*Math.cos(ang)},${625+14*Math.sin(ang)}) rotate(${12*Math.cos(ang)})`);$("o-spat").setAttribute("opacity",sp?1:0);
+  const c30=cl((t-29.8)/1.6);$("o-cntA").setAttribute("stroke-dashoffset",340*(1-c30));$("o-cntT").textContent=Math.round(30*c30);
+  $("o-mPutty").setAttribute("width",500*P(t,31.8,32.5));$("o-mPutty").setAttribute("opacity",t<35.2?1:0);
+  const topY=lerp(-50,40,P(t,32.5,33.1))-lerp(0,200,P(t,34.9,35.3));$("o-mTop").setAttribute("transform",`translate(0,${topY})`);
+  [...document.querySelectorAll("#o-nuts .nut")].forEach((n,i)=>{const cx=[1028,1168,1348,1488][i];const r=P(t,33.1,33.7)*540;n.setAttribute("transform",`rotate(${r} ${cx} 526)`)});
+  const c3=cl((t-33.7)/1.2);$("o-tmA").setAttribute("stroke-dashoffset",340*(1-c3));$("o-tmT").textContent=Math.round(30*c3);
+  const rl=P(t,35.2,35.8);$("o-mRod").setAttribute("opacity",t>35.2?1:0);$("o-mRod").setAttribute("transform",`translate(0,${-90*rl})`);
+
+  /* rod insertion */
+  const rOn2=t>36.2;$("o-rod").setAttribute("opacity",rOn2?1:0);
+  const rodY=lerp(-1300,330,P(t,36.6,40.2));$("o-rod").setAttribute("transform",`translate(0,${rodY})`);
+  $("o-rod").querySelector("rect").setAttribute("opacity",1-P(t,40.4,41.2));
+  /* fluoro */
+  $("o-fluo").setAttribute("opacity",W(t,40.6,42.6,.25)*(t<40.9?(.6+.4*Math.sin(t*60)):1));
+  /* remodel */
+  const rmd=P(t,43,49);
+  $("o-newbone").setAttribute("opacity",rmd);
+  [...$("o-rod").querySelectorAll("rect")].slice(1).forEach(r=>r.setAttribute("opacity",1-.88*rmd));
+  const sw=W(t,42.6,49.6,1);sparks.forEach(s=>{s.c.setAttribute("cx",s.x);s.c.setAttribute("cy",s.y);s.c.setAttribute("opacity",sw*(.5+.5*Math.sin(t*5+s.ph)))});
+  $("o-prog").setAttribute("opacity",W(t,42.6,49.8,.5));$("o-progBar").setAttribute("width",600*rmd);
+
+  LB.forEach(l=>l.g.setAttribute("opacity",W(t,l.a,l.b,.4)));
+
+  let cur=null;CAPS.forEach(c=>{if(t>=c[0][0]&&t<c[0][1])cur=c});
+  if(cur){$("o-capK").textContent=cur[1];$("o-capH").textContent=cur[2];$("o-capS").textContent=cur[3];$("o-capg").setAttribute("opacity",Math.min(cl((t-cur[0][0])/.45),cl((cur[0][1]-t)/.45)))}
+  else $("o-capg").setAttribute("opacity",0);
+  $("o-end").setAttribute("opacity",cl((t-55.6)/.9));
+}
+render(0);
+return {render,DUR};
+})();
+(()=>{const box=document.getElementById('f4'),$=q=>box.querySelector(q),sim=$('.sim'),hv=$('.hud b'),cp=$('.hud p'),pb=$('.prog i'),bt=[...box.querySelectorAll('.sb')],pl=$('.fplay'),sc=$('.fscrub'),fs=$('.fs'),A=4.4,E=54.6,T=[4.4,12.4,17.6,22.6,28.2,36,42.4,50];
+ const CP=['An intramedullary nail runs the length of the tibia, locked proximally and distally.','Locking screws out, proximal and distal.','The nail comes out through its proximal start point. An empty canal is left behind.','Canal opened to 13 mm or greater, debrided and irrigated.','Powder to putty in 30 seconds. Closed mold, 30 minutes, a 13 mm rod.','Seated under fluoroscopy through the proximal start point.','Resorbed and replaced with bone by creeping substitution. Timing varies.','The patient\u2019s own bone.'];
+ let t=40.2,raf=0,last=null,on=false;
+ const draw=()=>{OrFilm.render(t);let k=0;T.forEach((x,i)=>{if(t>=x-.01)k=i});bt.forEach((b,i)=>b.classList.toggle('on',i===k));hv.textContent=bt[k].textContent;cp.textContent=CP[k];const u=(t-A)/(E-A);pb.style.width=u*100+'%';sc.value=Math.round(u*1000);pl.textContent=raf?'\u275A\u275A Pause':on&&t>=E-.05?'\u21BA Play again':'\u25B6 Play'};
+ const tick=n=>{if(last==null)last=n;t+=Math.min(.05,(n-last)/1000);last=n;if(t>=E-.01){t=E-.01;raf=0;draw();return}raf=requestAnimationFrame(tick);draw()};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0;draw()},go=()=>{on=true;sim.classList.add('fstarted');if(!raf){last=null;raf=requestAnimationFrame(tick)}},play=()=>{if(!on||t>=E-.05)t=A;go()};
+ $('.fbig').onclick=e=>{e.stopPropagation();play()};pl.onclick=sim.onclick=()=>raf?stop():play();$('.fre').onclick=()=>{t=A;go()};
+ const set=v=>{cancelAnimationFrame(raf);raf=0;on=true;sim.classList.add('fstarted');t=Math.min(E-.01,v);draw()};sc.oninput=()=>set(A+sc.value/1000*(E-A));sc.addEventListener('keydown',e=>e.stopPropagation());
+ bt.forEach((b,k)=>b.onclick=()=>{t=T[k]+.05;go()});
+ const tog=()=>{const o=box.classList.toggle('big');document.documentElement.classList.toggle('big',o);fs.textContent=o?'Close':'Full screen'};fs.onclick=tog;addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('big'))tog()});
+ draw();window.FILMS['Tibial nail to bone']={start:draw,stop(){cancelAnimationFrame(raf);raf=0;last=null},set,get:()=>[t,E],running:()=>!!raf}})();
 </script>
 <script>
 {
