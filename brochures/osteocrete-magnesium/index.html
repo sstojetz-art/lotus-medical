@@ -217,6 +217,27 @@ tr.main td{background:var(--gold);color:#000;font-weight:700}
 .qr{display:block;text-align:center;text-decoration:none;color:#fff}.qr img{display:block;width:min(100%,15.5rem);margin:0 auto;border:.35rem solid var(--gold);image-rendering:pixelated}.qr b{display:block;font-size:1.35rem;margin-top:.9rem;color:var(--hi)}.qr span{display:inline-block;background:var(--gold);color:#000;font-weight:700;font-size:1.15rem;padding:.75rem 1.3rem;margin-top:.8rem}
 @media (orientation:portrait){.pap{grid-template-columns:1fr;gap:2rem}.qr img{width:13rem}}
 
+.gal.g6{grid-template-columns:repeat(6,1fr);gap:.7rem}.gal.g6 figcaption{padding:.7rem .75rem .8rem}.gal.g6 b{font-size:1.2rem}.gal.g6 span{font-size:1.04rem}@media (orientation:portrait){.gal.g6{grid-template-columns:repeat(3,1fr)}.gal.g6 img{height:20vh}}@media (max-width:640px){.gal.g6{grid-template-columns:1fr 1fr}.gal.g6 img{height:17vh}}
+.mh{display:flex;align-items:center;gap:1rem 1.6rem;flex-wrap:wrap}.mh h2{margin:0}.nots{border:2px solid var(--gold);color:var(--hi);font-weight:700;font-size:1.08rem;padding:.5rem .85rem}
+.gal.g5{grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1.2rem}.gal.g5 img{object-position:50% 45%}.gal.g5 figcaption,.two figcaption{padding:.75rem .8rem .85rem}
+.two{display:grid;grid-template-columns:4fr 3fr;gap:1.8rem;margin-top:1.2rem;align-items:start}.two h3{color:var(--gold);font-size:1.4rem}.two .gal{margin-top:.8rem;gap:.7rem}.two .g4{grid-template-columns:repeat(4,1fr)}.two .g3{grid-template-columns:repeat(3,1fr)}.two figcaption{min-height:6.9rem}.two .gal img{height:min(38vh,17rem);object-position:50% 50%}.two .gal b{font-size:1.16rem}.two .gal span{font-size:1.02rem}
+@media (orientation:portrait){.gal.g5{grid-template-columns:repeat(6,1fr)}.gal.g5 figure{grid-column:span 2}.gal.g5 figure:nth-child(n+4){grid-column:span 3}.gal.g5 img{height:20vh}.two{grid-template-columns:1fr;gap:1.2rem}.two .gal img{height:14.5vh}}
+@media (max-width:640px){.gal.g5 img{height:15vh}.two .g4{grid-template-columns:1fr 1fr}.two .gal img{height:12vh}.two .g3 span{font-size:.9rem}}
+.hand.h4{grid-template-columns:.8fr 1.3fr .8fr 1.1fr;margin-top:1.1rem}.hand.h4 img{height:min(29vh,14rem)}.hand.h4 .ph{object-fit:cover;object-position:50% 72%;mix-blend-mode:normal}.hand.h4 p b{color:var(--hi)}
+@media (orientation:portrait){.hand.h4{grid-template-columns:1fr 1fr}.hand.h4{gap:.8rem;margin-top:1rem}.hand.h4>div{padding:.9rem 1rem}.hand.h4 img{height:12.5vh}}
+@media (max-width:640px){.hand.h4{gap:.7rem}.hand.h4>div{padding:.8rem}.hand.h4 img{height:12vh}.hand.h4 p{font-size:1rem}}
+.pair{height:min(29vh,14rem);display:grid;grid-template-rows:1fr 1fr;gap:.4rem}.pair.mo{grid-template-rows:1fr}.pair figure{margin:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}.hand.h4 .pair img{height:auto;flex:1;min-height:0;mix-blend-mode:normal}.pair figcaption{font-size:.8rem;line-height:1.3;text-align:center;color:#cfcabb;margin:.2rem 0 0}
+@media (orientation:portrait) and (min-width:641px){.hand.h4{gap:.7rem;margin-top:.7rem}.hand.h4>div{padding:.7rem .9rem}.pair{height:12vh}.hand.h4>div>img{height:12vh!important}}
+@media (orientation:landscape) and (max-height:720px){.hand.h4{margin-top:.8rem;gap:.8rem}.hand.h4>div{padding:.8rem .9rem}.pair,.hand.h4>div>img{height:27vh!important}}
+@media (max-width:640px){.hand.h4{grid-template-columns:1fr;gap:.6rem}.hand.h4>div>img{height:7rem!important;grid-row:1/3}.hand.h4>div:has(>img){display:grid;grid-template-columns:42% 1fr;column-gap:.9rem}.hand.h4>div:has(>img) h3{align-self:end;margin-top:0}.pair{height:11rem}.pair.mo{height:10.5rem}}
+.film canvas{display:block;width:100%;height:calc(100dvh - 22.2rem);touch-action:manipulation;cursor:pointer}.film .whead{margin-bottom:.6rem}.film h2{margin:0}.film .sbs{max-width:56rem;flex-basis:40rem}.film .sb{padding:.75rem .5rem;font-size:1.08rem;white-space:nowrap}.film .hud{padding:.55rem 1.1rem}.film .hud p{min-height:1.3em}.film .hud b{flex-basis:12.5rem;font-size:1.7rem}.film .small{margin-top:.55rem}.film.big canvas{height:calc(100dvh - 14.6rem)}.film.big .small{display:none}
+#f4 svg{display:block;width:100%;height:calc(100dvh - 19.4rem);background:#000;cursor:pointer}#f4 svg text{font-family:Arial,Helvetica,sans-serif}#f4 #o-fine{display:none}#f4 .sbs{max-width:none;flex:1 1 36rem}#f4 .sb{font-size:1rem;padding:.75rem .2rem}#f4.big svg{height:calc(100dvh - 14.6rem)}
+@media (orientation:landscape) and (max-width:1300px){html.mini #f4:not(.big) svg{height:calc(100dvh - 22.2rem)}}
+@media (orientation:landscape){#f4:not(.big) .hud{position:absolute;right:0;top:0;padding:.6rem;background:none;border:0;width:auto}#f4:not(.big) .hud b,#f4:not(.big) .hud p{display:none}#f4>.r:nth-of-type(2),#f4 .sim+.hud{z-index:4}}
+@media (orientation:portrait){#f4 svg{height:auto;aspect-ratio:16/9.6}#f4.big svg{height:auto}#f4 #o-capg{display:none}#f4 .sbs{flex-wrap:wrap}#f4 .sb{flex:1 1 22%}}
+@media (orientation:portrait){.film canvas{height:45vh}.film .hud{gap:.2rem 1rem}.film .hud p{min-height:2.6em}.film.big canvas{height:calc(100dvh - 19rem)}.film .sb{white-space:normal;padding:.6rem .3rem}.film .hud b{flex:1}}
+@media (max-width:640px){.film canvas{height:42vh}.film .sb{font-size:.86rem}}
+
 #xs{display:none}.hud b{flex:0 0 8.4rem}
 #appr{position:fixed;top:.75rem;right:1.2rem;z-index:45;background:#b23a2e;color:#fff;font-weight:700;font-size:1rem;padding:.55rem .9rem}
 html.big #appr{display:none}
@@ -266,7 +287,7 @@ html.big #home,html.big #lshare{display:none!important}
  <p class="small" id="srcn">Averages reported in the text, after subtracting the magnesium already in serum; study units, nm per 20 ml per gram. White lines show standard deviation, which was wide. Five tubes. Tube drawing is an illustration. Roller et al., 2020.</p><div id="xs"><img id="ps" src="img/s17.webp" alt=""></div></div>
 </section>
 <section class="panel" data-name="Why magnesium"><div class=bg></div>
-<div class="wrap mgx"><div class="p"><canvas id="mg" role="img" aria-label="Illustration: the filler resorbs from its edge, magnesium is released, and new bone fills in."></canvas></div>
+<div class="wrap mgx"><div class="p"><canvas id="mg" role="img" aria-label="Illustration: OsteoCrete resorbs from its edge, magnesium is released, and new bone fills in."></canvas></div>
  <div><h2 class="r">Why release matters.</h2><ul class="ser"><li class="r" style="--d:1"><b>Bone cells respond to it.</b> In earlier lab studies, magnesium helped bone-forming cells attach, grow and lay down mineral.</li><li class="r" style="--d:2"><b>The level is in range.</b> The authors report release at levels shown in those studies to affect bone remodeling.</li><li class="r" style="--d:3"><b>It lasts.</b> The highest reading came at 17 weeks, the last one taken. Slow-healing bone may still be at work then.</li></ul>
  <p class="small r" style="--d:5">Illustration of the intended process, not a patient image. Whether this release improves healing in patients was not tested. Roller et al., J Clin Orthop Trauma 2020;11:S729&ndash;S734.</p></div></div>
 </section>
@@ -279,7 +300,7 @@ html.big #home,html.big #lshare{display:none!important}
  <p class="small r" style="--d:5">Roller BL, Stoker AM, Cook JL. J Clin Orthop Trauma 2020;11:S729&ndash;S734. doi.org/10.1016/j.jcot.2020.06.011. Opens on the journal&rsquo;s website, where full text may need a subscription.</p></div>
 </section>
 <section class="panel" data-name="The full picture"><div class=bg></div>
-<div class="wrap"><h2 class="r">What it does not prove.</h2><div class="lim"><div class="f r" style="--d:1"><b>Lab only</b><p>No animals and no patients. Release in the body may differ.</p></div><div class="f r" style="--d:2"><b>Small</b><p>Ten samples in five tubes of serum.</p></div><div class="f r" style="--d:3"><b>Wide spread</b><p>Magnesium readings varied widely from tube to tube.</p></div><div class="f r" style="--d:4"><b>Strength</b><p>Hardness was judged by hand. Mechanical strength was not measured.</p></div><div class="f r" style="--d:5"><b>No comparison</b><p>It did not measure magnesium from any other bone filler.</p></div><div class="f r" style="--d:6"><b>Disclosure</b><p>Bone Solutions helped fund it, and the lead author is a paid consultant for the company.</p></div></div><p class="small r" style="--d:8">The authors call for further study, including in the body, to confirm these findings. Roller BL, Stoker AM, Cook JL. J Clin Orthop Trauma 2020;11:S729&ndash;S734. This brochure covers the magnesium findings only.</p></div>
+<div class="wrap"><h2 class="r">What it does not prove.</h2><div class="lim"><div class="f r" style="--d:1"><b>Lab only</b><p>No animals and no patients. Release in the body may differ.</p></div><div class="f r" style="--d:2"><b>Small</b><p>Ten samples in five tubes of serum.</p></div><div class="f r" style="--d:3"><b>Wide spread</b><p>Magnesium readings varied widely from tube to tube.</p></div><div class="f r" style="--d:4"><b>Strength</b><p>Hardness was judged by hand. Mechanical strength was not measured.</p></div><div class="f r" style="--d:5"><b>No comparison</b><p>It did not measure magnesium from any other bone material.</p></div><div class="f r" style="--d:6"><b>Disclosure</b><p>Bone Solutions helped fund it, and the lead author is a paid consultant for the company.</p></div></div><p class="small r" style="--d:8">The authors call for further study, including in the body, to confirm these findings. Roller BL, Stoker AM, Cook JL. J Clin Orthop Trauma 2020;11:S729&ndash;S734. This brochure covers the magnesium findings only.</p></div>
 </section>
 <section class="panel" data-name="Cleared use">
 <div class="wrap"><h2 class="r">Know the cleared use.</h2><div class="stop"><div class="r" style="--d:1"><h3>FDA 510(k) cleared</h3><ul><li>Bone voids or defects of the arms, legs and pelvis that the bone does not depend on for stability</li><li>Voids from injury, from surgery, or from benign cysts and tumors, in adults and children over 6</li><li>Resorbed and replaced with bone during healing</li></ul></div>
@@ -292,7 +313,7 @@ html.big #home,html.big #lshare{display:none!important}
   <h2 class="r" style="--d:1">The science of magnesium, plainly told.</h2>
   <div class="cts"><div class="r" style="--d:2"><b>Scott Stojetz</b><i>Owner / Principal</i><a href="tel:+15133176971">513-317-6971</a><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a></div><div class="r" style="--d:3"><b>John Callahan</b><i>Vice President, Sales</i><a href="tel:+13308586718">330-858-6718</a><a href="mailto:john@lotusmedcompany.com">john@lotusmedcompany.com</a></div></div>
   <p class="tag r" style="--d:4">Integrity First. Patient First. Always.</p>
-  <p class="fine r" style="--d:5">OsteoCrete is a trademark of Bone Solutions, Inc., and is an FDA-cleared bone void filler. For healthcare professionals. Refer to the instructions for use for indications, contraindications, warnings and precautions. Study images: Roller BL, Stoker AM, Cook JL. Elution properties of a resorbable magnesium phosphate cement. J Clin Orthop Trauma 2020;11:S729&ndash;S734. &copy; 2020 Delhi Orthopedic Association. The study authors did not prepare or endorse this brochure.</p>
+  <p class="fine r" style="--d:5">OsteoCrete is a trademark of Bone Solutions, Inc., and is FDA cleared for use in bony voids or gaps. For healthcare professionals. Refer to the instructions for use for indications, contraindications, warnings and precautions. Study images: Roller BL, Stoker AM, Cook JL. Elution properties of a resorbable magnesium phosphate cement. J Clin Orthop Trauma 2020;11:S729&ndash;S734. &copy; 2020 Delhi Orthopedic Association. The study authors did not prepare or endorse this brochure.</p>
  </div>
 </section>
 </main>
@@ -349,7 +370,7 @@ const sim=(()=>{let t=0,last=null,raf=0,s0=-1;const bt=[...document.querySelecto
  return{draw,start(keep){if(!window.SIMGO||raf)return;last=null;if(!keep)t=0;raf=requestAnimationFrame(tick)},stop,get(){return[t,T[5]]},set(v){t=Math.max(0,Math.min(T[5]-.001,v));draw()},running(){return!!raf}}})();window.SIMAPI=sim;
 {const w=$('watch'),b=$('fs'),tog=()=>{const on=w.classList.toggle('big');document.documentElement.classList.toggle('big',on);b.textContent=on?'Close':'Full screen';sim.draw()};b.addEventListener('click',tog);addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('big'))tog()})}
 
-/* magnesium: filler shrinks from the edge, bone follows it in */
+/* magnesium: it shrinks from the edge, bone follows it in */
 const mag=(()=>{const c=$('mg'),x=c.getContext('2d'),S=620;c.width=c.height=S;let raf=0,t0=null;
  const wob=a=>1+.07*Math.sin(a*3+.6)+.05*Math.sin(a*5+2)+.03*Math.sin(a*8);
  const tr=(host,sd)=>{seed=sd;const[k,y]=(()=>{const k=document.createElement('canvas');k.width=k.height=S;return[k,k.getContext('2d')]})();y.fillStyle=host?'#e8d3a0':'#f6e7bd';y.fillRect(0,0,S,S);const n=host?420:560,o=[];let q=0;while(o.length<n&&q++<30000){const r=(host?8:6)+rnd()*(host?15:11),a=rnd()*S,b=rnd()*S;if(o.every(p=>Math.hypot(p[0]-a,p[1]-b)>p[2]+r+(host?5:5.5)))o.push([a,b,r])}
@@ -371,7 +392,7 @@ const hero=(()=>{const c=$('hc'),x=c.getContext('2d'),S=760;c.width=c.height=S;l
  const tick=n=>{draw(n/1000);raf=requestAnimationFrame(tick)};draw(4);return{start(){if(!reduce&&!raf)raf=requestAnimationFrame(tick)},stop(){cancelAnimationFrame(raf);raf=0}}})();
 
 /* deck */
-const deck=$('deck'),pn=[...document.querySelectorAll('.panel')],by=n=>pn.findIndex(p=>p.dataset.name===n),acts={[by('Watch it release')]:sim,[by('Why magnesium')]:mag,[by('Home')]:hero};let cur=-1;
+const deck=$('deck'),pn=[...document.querySelectorAll('.panel')],by=n=>pn.findIndex(p=>p.dataset.name===n),acts={[by('Watch it release')]:sim,[by('Why magnesium')]:mag,[by('Home')]:hero};for(const k in window.FILMS||{})acts[by(k)]=window.FILMS[k];let cur=-1;
 pn.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p.dataset.name);b.addEventListener('click',()=>go(i));$('dots').appendChild(b)});
 const go=i=>{i=Math.max(0,Math.min(pn.length-1,i));deck.scrollTo({top:pn[i].offsetTop,behavior:reduce?'auto':'smooth'})};
 $('next').addEventListener('click',()=>go(cur+1>=pn.length?0:cur+1));
