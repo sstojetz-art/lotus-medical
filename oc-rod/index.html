@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mg OsteoRod | Lotus Medical</title>
+<style>
+/* Lotus black and gold, bone ivory. One knob (root size) scales every panel to the screen. */
+:root{--gold:#D5B863;--hi:#F1DC9C;--bone:#EFE8D0;--gray:#b1a998;--line:rgba(213,184,99,.32);color-scheme:dark}
+html{font-size:clamp(14px,min(1.4vw,2.28vh),25px)}
+html.mini{font-size:clamp(15px,min(1.56vw,2.36vh),22px)}
+@media (orientation:portrait){html,html.mini{font-size:clamp(14px,min(2.42vw,1.78vh),24px)}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#000;color:#fff;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{overflow:hidden}
+#deck{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.panel{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;padding:3.5rem 3.2rem 3.1rem;overflow:hidden}
+.wrap{width:100%;max-width:76rem;margin:auto;position:relative;z-index:2}
+h1,h2,h3{font-weight:700;line-height:1.02;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:4.5rem}h2{font-size:3.1rem}h3{font-size:1.35rem;letter-spacing:-.01em;line-height:1.15}
+p{line-height:1.42}
+.gold{color:var(--gold)}
+.lede{font-size:1.32rem;color:#ebe6d9;margin-top:1.2rem;max-width:34em}
+.small{font-size:.95rem;color:var(--gray);margin-top:1rem;line-height:1.45}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 74% 44%,rgba(213,184,99,.24),transparent 52%),radial-gradient(ellipse at 8% 100%,rgba(213,184,99,.10),transparent 46%)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:50;transition:width .5s}
+#brand{position:fixed;top:.6rem;left:1.1rem;z-index:40;height:3rem;width:auto;transition:opacity .4s}
+#dots{position:fixed;right:.35rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;z-index:40}
+#dots button{width:2rem;height:1.75rem;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+#dots button::before{content:"";width:.62rem;height:.62rem;border-radius:50%;border:2px solid var(--gold);transition:.3s}
+#dots button.on::before{background:var(--gold);transform:scale(1.35)}
+#next{position:fixed;bottom:.2rem;left:50%;margin-left:-1.5rem;width:3rem;height:2.6rem;z-index:40;background:none;border:0;color:var(--gold);cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+#next svg{width:1.9rem;height:1.9rem}
+@keyframes bob{50%{transform:translateY(6px)}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+/* entrances: visible at rest, replayed each time a panel arrives */
+.in .r{animation:r .85s cubic-bezier(.2,.9,.25,1.08) both;animation-delay:calc(var(--d,0)*.11s)}
+.in .p{animation:p .75s cubic-bezier(.3,1.5,.4,1) both;animation-delay:calc(var(--d,0)*.11s)}
+@keyframes r{from{opacity:0;transform:translateY(2.6rem)}}
+@keyframes p{from{opacity:0;transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero .name{font-size:1.5rem;font-weight:700;color:var(--hi);margin-bottom:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem}
+.chips span{border:2px solid var(--gold);padding:.6rem 1rem;font-weight:700;font-size:1.08rem;color:var(--hi)}
+.chips span:first-child{background:var(--gold);color:#000}
+.pic{position:relative;display:grid;place-items:center}
+.pic .g{position:absolute;height:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(241,220,156,.34),transparent 66%);animation:glow 5s ease-in-out infinite}
+.pic img{position:relative;height:min(78vh,38rem);max-width:100%;object-fit:contain;animation:flo 8s ease-in-out infinite;filter:drop-shadow(0 2rem 2.4rem rgba(0,0,0,.65))}
+@keyframes flo{50%{transform:translateY(-1rem) rotate(2.4deg)}}
+@keyframes glow{50%{transform:scale(1.14);opacity:.65}}
+
+/* watch */
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:.9rem}
+.sbs{display:flex;gap:.45rem;flex:1 1 34rem;max-width:44rem}
+.sb{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;padding:.75rem .3rem;font:700 1.12rem Arial,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.sb.on{background:var(--gold);border-color:var(--gold);color:#000}
+.sim{position:relative;background:#070707;border:1px solid var(--line);overflow:hidden}
+.sim canvas{display:block;width:100%;height:calc(100dvh - 18.6rem)}
+.prog{height:5px;background:#1d1a12}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+.hud{display:flex;align-items:center;gap:1.4rem;border:1px solid var(--line);border-top:0;padding:.8rem 1.1rem;background:#0c0b09}
+.hud b{font-size:2rem;color:var(--gold);flex:0 0 8.4rem;letter-spacing:-.02em}
+.hud p{font-size:1.28rem;line-height:1.3;min-height:2.6em;display:flex;align-items:center;flex:1}
+.fs{flex:none;background:none;border:2px solid var(--gold);color:var(--hi);font:700 1rem Arial,sans-serif;padding:.7rem .9rem;cursor:pointer}
+html.big #brand,html.big #dots,html.big #next,html.big #bar{display:none}
+html.big #deck{overflow:hidden}
+.wrap.big{position:fixed;inset:0;max-width:none;z-index:60;background:#000;padding:.7rem;display:flex;flex-direction:column;justify-content:center}
+.wrap.big h2{display:none}.wrap.big .whead{margin-bottom:.5rem}.wrap.big .sbs{max-width:none}
+.wrap.big .sim canvas{height:calc(100dvh - 11rem)}
+
+/* why it matters */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.dots100{display:grid;grid-template-columns:repeat(10,1fr);gap:.5rem;max-width:30rem;margin:0 auto;width:100%}
+.dots100 svg{width:100%;display:block;color:#3b372e}
+.dots100 svg.hit{color:var(--gold)}
+.in .dots100 svg.hit{animation:hit .5s both;animation-delay:calc(.7s + var(--i)*.085s)}
+@keyframes hit{from{color:#3b372e;transform:scale(.6)}60%{transform:scale(1.4)}}
+.huge{font-size:7rem;font-weight:700;line-height:.9;color:var(--gold);letter-spacing:-.05em}
+.stat{border-top:2px solid var(--gold);padding-top:1rem;margin-top:1.6rem;font-size:1.28rem;line-height:1.4}
+.stat b{color:var(--hi)}
+
+/* implant */
+.imp{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.6rem;align-items:center}
+.imp .pic img{height:min(66vh,32rem)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.6rem}
+.f{background:#14120d;border:1px solid var(--line);padding:1.15rem 1.2rem;position:relative;overflow:hidden}
+.f b{display:block;font-size:2.15rem;color:var(--gold);letter-spacing:-.03em;line-height:1;margin-bottom:.5rem}
+.f p{font-size:1.12rem;color:#e4dfd2}
+.f::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.2),transparent);transform:skewX(-18deg)}
+.in .f::after{animation:sh 1.4s both;animation-delay:calc(.9s + var(--d,0)*.12s)}
+@keyframes sh{to{left:130%}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:8.6rem 1fr 1fr;margin-top:1.5rem}
+.cmp>div{padding:.85rem 1.1rem;font-size:1.2rem;line-height:1.3;border-bottom:1px solid #2b2820;display:flex;align-items:center}
+.cmp .k{color:var(--gray);font-size:1.08rem;padding-left:0}
+.cmp .o{background:#1b170c;border-left:3px solid var(--gold);color:#fff;font-weight:700}
+.cmp .h{padding:0;border:0;display:block;position:relative}
+.cmp .h canvas{width:100%;display:block;height:min(24vh,12rem);object-fit:contain;background:#0d0c0a}
+.cmp .h strong{display:block;padding:.7rem 1.1rem;font-size:1.5rem}
+.cmp .h.o strong{color:var(--gold)}
+
+/* technique */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:1.8rem}
+.flow figure{text-align:center}
+.cir{aspect-ratio:1;border-radius:50%;overflow:hidden;border:.28rem solid #3a3527;transition:border-color .5s,transform .5s,box-shadow .5s;background:#222}
+.cir img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);display:block;transition:transform 2.6s}
+.flow figure.on .cir{border-color:var(--gold);transform:scale(1.045);box-shadow:0 0 2.2rem rgba(213,184,99,.4)}
+.flow figure.on .cir img{transform:scale(1.22)}
+.flow h3{margin:1rem 0 .4rem;font-size:1.5rem}.flow figure.on h3{color:var(--gold)}
+.flow p{font-size:1.1rem;color:#ddd6c6}
+
+/* evidence */
+.ev{display:grid;grid-template-columns:1.12fr .88fr;gap:2.6rem;margin-top:1.4rem;align-items:start}
+.bars{display:grid;gap:.85rem}
+.bars label{font-size:1.15rem;font-weight:700;display:block;margin-bottom:.3rem}
+.tr{height:3.1rem;background:#1a1813;position:relative}
+.tr i{position:absolute;inset:0 auto 0 0;background:var(--gold);transform-origin:left}
+.tr i.a{background:#b4534a}
+.in .tr i{animation:fx 1.5s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(.3s + var(--d)*.28s)}
+@keyframes fx{from{transform:scaleX(0)}}
+.tr b{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1.8rem;color:#000;letter-spacing:-.03em}
+.tr i.a+b{color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.3rem}
+.trio b{display:block;font-size:3.1rem;color:var(--gold);letter-spacing:-.04em;line-height:1}
+.trio span{font-size:1.06rem;line-height:1.3;display:block;margin-top:.3rem}
+.full{background:#14120d;border:1px solid var(--line);padding:1.3rem 1.4rem}
+.full h3{color:var(--hi);margin-bottom:.8rem}
+.full li{list-style:none;font-size:1.08rem;line-height:1.38;padding:.55rem 0;border-top:1px solid #2f2b20;color:#e4dfd2}
+
+/* healing */
+.heal{display:grid;grid-template-columns:1fr 1fr .72fr;gap:1.3rem;margin-top:1.2rem;align-items:center}
+.heal .big{font-size:5.4rem;font-weight:700;color:var(--gold);letter-spacing:-.05em;line-height:.9}.heal .big small{display:block;font-size:1.7rem;letter-spacing:-.01em;margin-top:.4rem}.heal .lede{margin-top:1.2rem;min-height:5.8em}
+.slot{position:relative;aspect-ratio:1;max-height:calc(100dvh - 18.5rem);width:100%;background:#111;overflow:hidden;border:1px solid var(--line)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.slot img.on{opacity:1}
+.slot span{position:absolute;left:0;bottom:0;background:#000;padding:.5rem .8rem;font-size:1.05rem;font-weight:700;z-index:2}
+.wk{display:flex;gap:.6rem;margin-top:1.2rem}
+.wk button{flex:1;background:#12110e;border:2px solid var(--line);color:#fff;font:700 1.35rem Arial,sans-serif;padding:.8rem;cursor:pointer;position:relative;overflow:hidden}
+.wk button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:1.6rem}
+.kit div{background:#14120d;border:1px solid var(--line);padding:1.1rem;text-align:center}
+.kit svg{width:100%;height:min(20vh,9.5rem);display:block;margin-bottom:.8rem}
+.kit h3{font-size:1.25rem}.kit p{font-size:1.06rem;color:#ddd6c6;margin-top:.4rem}
+.ord{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.9rem}
+.ord div{background:var(--gold);color:#000;padding:1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ord b{font-size:2rem;letter-spacing:-.03em}.ord span{font-size:1.06rem;line-height:1.3;text-align:right}
+
+/* orders */
+table{width:100%;border-collapse:collapse;margin-top:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.46rem .8rem;border-bottom:1px solid #2b2820;font-size:1.13rem}
+th{color:var(--gold);font-size:1.05rem}
+td:nth-child(n+2){font-weight:700;white-space:nowrap}
+tr.main td{background:var(--gold);color:#000;font-weight:700}
+.cons{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1rem;margin-top:1.3rem}
+.cons span{display:block;font-size:1rem;color:var(--gray)}.cons b{font-size:1.18rem;white-space:nowrap}
+
+/* close */
+.close{text-align:center}
+.close img{height:min(28vh,15rem);width:auto;margin-bottom:1.1rem}
+.cts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:50rem;margin:1.2rem auto 0}
+.cts div{border:2px solid var(--gold);padding:.9rem 1.2rem;text-align:left;background:#14120d}
+.cts b{font-size:1.6rem;display:block}.cts i{font-style:normal;color:var(--gold);font-size:1.05rem;display:block;margin:.2rem 0 .6rem}
+.cts a{display:block;color:#fff;text-decoration:none;font-size:1.18rem;padding:.2rem 0}
+.tag{color:var(--gold);font-weight:700;font-size:1.25rem;margin-top:1rem}
+.fine{font-size:.86rem;color:#aaa290;line-height:1.42;max-width:74em;margin:.8rem auto 0}
+
+@media (orientation:portrait){
+ .panel{padding:4.2rem 2.4rem 3.6rem 1.7rem}
+ h1{font-size:4.3rem}h2{font-size:3.1rem}
+ .hero,.two,.imp,.ev{grid-template-columns:1fr;gap:1.8rem}
+ .pic img{height:36vh}.imp .pic img{height:25vh}
+ .dots100{max-width:24rem}
+ .whead{margin-bottom:1.2rem}.sbs{flex-basis:100%;max-width:none}
+ .hud{flex-wrap:wrap}.hud b{flex:1}.hud p{flex:1 0 100%;order:3}
+ .flow{grid-template-columns:1fr 1fr;gap:1.8rem 1.4rem}.flow .cir{max-width:14.2rem;margin:auto}.flow h3{margin:.7rem 0 .2rem}.flow{margin-top:1.2rem}
+ .full{padding:1rem 1.2rem}.full li{padding:.42rem 0}.tr{height:2.6rem}.bars{gap:.6rem}.ev{gap:1.2rem}.trio{margin-top:.7rem}[data-name="Published results"] h2{font-size:2.7rem}[data-name="Published results"] .small{margin-top:.6rem}.flow p{font-size:1.06rem}
+ .kit{grid-template-columns:1fr 1fr}.kit svg{height:8.5rem}
+ .cmp{grid-template-columns:6.4rem 1fr 1fr}
+ .cons{grid-template-columns:1fr 1fr}
+ .slot{max-height:none}.heal{grid-template-columns:1fr 1fr}.heal>div:last-child{grid-column:1/-1;display:flex;gap:2rem;align-items:center}.heal .lede{margin:0;min-height:3em}
+ .sim canvas{height:54vh}
+ .wrap.big .sim canvas{height:calc(100dvh - 15rem)}
+}
+@media (max-width:600px){html,html.mini{font-size:13.5px}.panel{padding:4rem 2.2rem 3.6rem 1.1rem}h1{font-size:3.1rem}h2{font-size:2.3rem}.facts,.cts,.ord{grid-template-columns:1fr}.sb{font-size:.95rem}.trio b{font-size:2.3rem}.cmp>div{padding:.8rem .6rem;font-size:1.08rem}.cmp .h strong{padding:.6rem;font-size:1.2rem}.cmp{grid-template-columns:4.8rem 1fr 1fr}th,td{padding:.5rem .35rem;font-size:1rem}}
+
+#xs{display:none}.hud b{flex:0 0 10.4rem;white-space:nowrap}
+.offb{display:inline-block;border:2px solid #ef8d82;color:#ffc9c2;font-weight:700;font-size:1.02rem;line-height:1.35;padding:.6rem .9rem;margin-top:1.3rem}
+.lens{position:relative;width:min(66vh,31rem);aspect-ratio:1;border-radius:50%;overflow:hidden;border:.35rem solid var(--gold);box-shadow:0 0 5rem rgba(213,184,99,.35)}
+.lens img{position:absolute;inset:0;width:100%;height:100%!important;max-width:none;object-fit:cover;object-position:30% 50%;animation:none!important;filter:none!important}
+.lens img.b{animation:lf 8s ease-in-out infinite!important}.lens span{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-weight:700;font-size:1.35rem;text-shadow:0 0 .5rem #000,0 0 .5rem #000}.lens span.b{animation:lf 8s ease-in-out infinite}.lens span.a{animation:lg 8s ease-in-out infinite}
+@keyframes lf{0%,32%{opacity:0}50%,86%{opacity:1}100%{opacity:0}}@keyframes lg{0%,32%{opacity:1}44%,92%{opacity:0}100%{opacity:1}}
+.tl{margin-top:1.8rem}.tl .ax{display:grid;grid-template-columns:13rem 1fr;gap:1.2rem;color:#cfc7b4;font-weight:700;font-size:1.05rem}.tl .ax div{display:grid;grid-template-columns:repeat(4,1fr)}.tl .ax div span:last-child{text-align:right}
+.tl .rw{display:grid;grid-template-columns:13rem 1fr;gap:1.2rem;align-items:center;margin-top:.9rem}.tl .rw>b{font-size:1.25rem;line-height:1.15}.tl .tk{position:relative;height:3.9rem;background:#14120d;border:1px solid #2f2b20}
+.tl .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,#6d6656,#8b8270);transform-origin:left}.tl .tk span{position:absolute;inset:0;display:flex;align-items:center;padding:0 1rem;font-size:1.14rem;font-weight:700;line-height:1.2;text-shadow:0 0 .4rem #000,0 0 .3rem #000}
+.tl .me .tk{border:2px solid var(--gold)}.tl .me>b{color:var(--gold)}.tl .me .tk i{background:linear-gradient(90deg,#f1dc9c,#d5b863 30%,rgba(213,184,99,.28))}
+.in .tl .tk i{animation:gx 1.3s cubic-bezier(.3,.9,.3,1) both;animation-delay:var(--dl)}@keyframes gx{from{transform:scaleX(0)}}
+.mgx{display:grid;grid-template-columns:.86fr 1.14fr;gap:2.8rem;align-items:center}.mgx canvas{display:block;width:100%;max-width:calc(100dvh - 11rem);margin:0 auto;border-radius:50%;border:.3rem solid var(--gold)}
+.ser{list-style:none;margin-top:1.2rem}.ser li{font-size:1.24rem;line-height:1.38;padding:.8rem 0;border-top:1px solid #3a3527}.ser b{color:var(--gold)}
+.st{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.8rem;align-items:center;margin-top:1.4rem}.huge{font-size:8.4rem;font-weight:700;color:var(--gold);letter-spacing:-.06em;line-height:.9}.st p.l{font-size:1.3rem;margin-top:.6rem}
+.st .sub{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem}.st .sub b{display:block;font-size:2.1rem;color:var(--hi);letter-spacing:-.03em}.st .sub span{font-size:1.08rem;line-height:1.3;display:block}
+.hb{display:grid;grid-template-columns:15.5rem 1fr;gap:1rem;align-items:center;margin-top:.75rem}.hb span{font-size:1.16rem;line-height:1.2;font-weight:700}.hb div{height:2.7rem;background:#14120d}.hb i{display:flex;align-items:center;justify-content:flex-end;padding-right:.6rem;font-style:normal;font-weight:700;font-size:1.2rem;height:100%;width:var(--w);background:linear-gradient(90deg,#8d7433,#d5b863);color:#000;transform-origin:left}.in .hb i{animation:gx 1s cubic-bezier(.3,.9,.3,1) both;animation-delay:var(--dl)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}.gal figure{border:1px solid var(--line);background:#14120d;overflow:hidden}.gal img{display:block;width:100%;height:min(47vh,23rem);object-fit:cover;object-position:50% var(--y)}.gal figcaption{padding:.9rem 1rem 1rem}.gal b{display:block;color:var(--gold);font-size:1.3rem}.gal span{display:block;font-size:1.08rem;line-height:1.32;margin-top:.2rem}
+.dt{display:grid;grid-template-columns:repeat(14,1fr);gap:.42rem;margin-top:1rem}.dt i{aspect-ratio:1;border-radius:50%;background:var(--gold)}.dt i.x{background:none;border:.22rem solid #ef8d82}.in .dt i{animation:p .5s both;animation-delay:calc(var(--i)*.03s + .3s)}
+.sf{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;margin-top:1.3rem}
+.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.5rem}.hand>div{border:1px solid var(--line);background:#000;padding:1.2rem 1.3rem}.hand img{display:block;mix-blend-mode:screen;height:min(30vh,14.5rem);width:100%;object-fit:contain}.hand h3{color:var(--gold);font-size:1.5rem;margin-top:.8rem}.hand p{font-size:1.14rem;margin-top:.3rem}
+.lim{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}.lim .f b{font-size:2.1rem}
+.stop{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.3rem}.stop>div{border:2px solid var(--gold);background:#14120d;padding:1.3rem 1.5rem}.stop>div.no{border-color:#c4564b}.stop h3{font-size:1.5rem;margin-bottom:.6rem;color:var(--gold)}.stop .no h3{color:#ef8d82}.stop li{list-style:none;font-size:1.16rem;line-height:1.36;padding:.58rem 0;border-top:1px solid #2f2b20}
+@media (orientation:portrait){.lens{width:26vh}.mgx,.st,.sf{grid-template-columns:1fr;gap:1.4rem}.mgx canvas{max-width:30vh}.gal{grid-template-columns:1fr 1fr}.gal img{height:20.5vh}.lim{grid-template-columns:1fr 1fr}.huge{font-size:6rem}.stop{gap:1rem}.tl .ax,.tl .rw{grid-template-columns:10rem 1fr}.hand img{height:11rem}.st .sub{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.stop,.hand,.lim{grid-template-columns:1fr}.hb{grid-template-columns:9rem 1fr}.tl .ax,.tl .rw{grid-template-columns:6.6rem 1fr}.st .sub{grid-template-columns:1fr 1fr}.lens{width:34vh}}
+
+.pap{display:grid;grid-template-columns:1.35fr .65fr;gap:3rem;align-items:center;margin-top:1.8rem}.pap .sheet{background:#fff;padding:1.1rem;box-shadow:0 1.6rem 4rem rgba(213,184,99,.28);transform:rotate(-1.6deg);border:.25rem solid var(--gold)}.pap .sheet img{display:block;width:100%}
+.qr{display:block;text-align:center;text-decoration:none;color:#fff}.qr img{display:block;width:min(100%,15.5rem);margin:0 auto;border:.35rem solid var(--gold);image-rendering:pixelated}.qr b{display:block;font-size:1.35rem;margin-top:.9rem;color:var(--hi)}.qr span{display:inline-block;background:var(--gold);color:#000;font-weight:700;font-size:1.15rem;padding:.75rem 1.3rem;margin-top:.8rem}
+@media (orientation:portrait){.pap{grid-template-columns:1fr;gap:2rem}.qr img{width:13rem}}
+
+.gal.g6{grid-template-columns:repeat(6,1fr);gap:.7rem}.gal.g6 figcaption{padding:.7rem .75rem .8rem}.gal.g6 b{font-size:1.2rem}.gal.g6 span{font-size:1.04rem}@media (orientation:portrait){.gal.g6{grid-template-columns:repeat(3,1fr)}.gal.g6 img{height:20vh}}@media (max-width:640px){.gal.g6{grid-template-columns:1fr 1fr}.gal.g6 img{height:17vh}}
+.mh{display:flex;align-items:center;gap:1rem 1.6rem;flex-wrap:wrap}.mh h2{margin:0}.nots{border:2px solid var(--gold);color:var(--hi);font-weight:700;font-size:1.08rem;padding:.5rem .85rem}
+.gal.g5{grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1.2rem}.gal.g5 img{object-position:50% 45%}.gal.g5 figcaption,.two figcaption{padding:.75rem .8rem .85rem}
+.two{display:grid;grid-template-columns:4fr 3fr;gap:1.8rem;margin-top:1.2rem;align-items:start}.two h3{color:var(--gold);font-size:1.4rem}.two .gal{margin-top:.8rem;gap:.7rem}.two .g4{grid-template-columns:repeat(4,1fr)}.two .g3{grid-template-columns:repeat(3,1fr)}.two figcaption{min-height:6.9rem}.two .gal img{height:min(38vh,17rem);object-position:50% 50%}.two .gal b{font-size:1.16rem}.two .gal span{font-size:1.02rem}
+@media (orientation:portrait){.gal.g5{grid-template-columns:repeat(6,1fr)}.gal.g5 figure{grid-column:span 2}.gal.g5 figure:nth-child(n+4){grid-column:span 3}.gal.g5 img{height:20vh}.two{grid-template-columns:1fr;gap:1.2rem}.two .gal img{height:14.5vh}}
+@media (max-width:640px){.gal.g5 img{height:15vh}.two .g4{grid-template-columns:1fr 1fr}.two .gal img{height:12vh}.two .g3 span{font-size:.9rem}}
+.hand.h4{grid-template-columns:.8fr 1.3fr .8fr 1.1fr;margin-top:1.1rem}.hand.h4 img{height:min(29vh,14rem)}.hand.h4 .ph{object-fit:cover;object-position:50% 72%;mix-blend-mode:normal}.hand.h4 p b{color:var(--hi)}
+@media (orientation:portrait){.hand.h4{grid-template-columns:1fr 1fr}.hand.h4{gap:.8rem;margin-top:1rem}.hand.h4>div{padding:.9rem 1rem}.hand.h4 img{height:12.5vh}}
+@media (max-width:640px){.hand.h4{gap:.7rem}.hand.h4>div{padding:.8rem}.hand.h4 img{height:12vh}.hand.h4 p{font-size:1rem}}
+.pair{height:min(29vh,14rem);display:grid;grid-template-rows:1fr 1fr;gap:.4rem}.pair.mo{grid-template-rows:1fr}.pair figure{margin:0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}.hand.h4 .pair img{height:auto;flex:1;min-height:0;mix-blend-mode:normal}.pair figcaption{font-size:.8rem;line-height:1.3;text-align:center;color:#cfcabb;margin:.2rem 0 0}
+@media (orientation:portrait) and (min-width:641px){.hand.h4{gap:.7rem;margin-top:.7rem}.hand.h4>div{padding:.7rem .9rem}.pair{height:12vh}.hand.h4>div>img{height:12vh!important}}
+@media (orientation:landscape) and (max-height:720px){.hand.h4{margin-top:.8rem;gap:.8rem}.hand.h4>div{padding:.8rem .9rem}.pair,.hand.h4>div>img{height:27vh!important}}
+@media (max-width:640px){.hand.h4{grid-template-columns:1fr;gap:.6rem}.hand.h4>div>img{height:7rem!important;grid-row:1/3}.hand.h4>div:has(>img){display:grid;grid-template-columns:42% 1fr;column-gap:.9rem}.hand.h4>div:has(>img) h3{align-self:end;margin-top:0}.pair{height:11rem}.pair.mo{height:10.5rem}}
+.nd{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:3.6rem;align-items:center}.nd>.small{grid-column:1/-1;margin-top:1rem}.nd .tl{margin-top:1.1rem}.nd .tl .ax,.nd .tl .rw{grid-template-columns:9.6rem 1fr;gap:1rem}.nd .tl .rw>b{font-size:1.16rem}
+.ndr figure{position:relative;margin:0;border:2px solid var(--gold);background:#000;box-shadow:0 0 2.4rem rgba(213,184,99,.22)}.ndr img{display:block;width:100%;height:auto;aspect-ratio:1.62;object-fit:cover}.ndr figcaption{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.78);padding:.35rem .7rem;font-size:1rem;font-weight:700;color:#fff}.ndr figcaption b{color:#F4E6B8}.nring{position:absolute;left:54.5%;top:49%;width:30%;aspect-ratio:1;border:3px solid #FFD75E;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 1.4rem rgba(255,215,94,.55);animation:npul 2.2s ease-in-out infinite}@keyframes npul{50%{transform:translate(-50%,-50%) scale(1.07)}}
+.nq blockquote{margin:.9rem 0 0;font-size:1.28rem;line-height:1.34;font-weight:700;color:#fff}.nq blockquote b{color:#FFD75E}.nq cite{display:block;font-style:normal;font-size:1rem;line-height:1.35;color:#cfc7b4;margin-top:.5rem}.nq cite b{color:#F4E6B8}.nq p{margin:.7rem 0 0;font-size:1.06rem;line-height:1.4;color:#e8e2d2;border-left:3px solid var(--gold);padding-left:.8rem}.nq p b{color:#F4E6B8}
+.narr{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}.narr path{fill:none;stroke-linecap:round;stroke-linejoin:round}.narr .k{stroke:rgba(0,0,0,.75);stroke-width:9}.narr .g{stroke:#FFD75E;stroke-width:4}.narr .h{fill:#FFD75E;stroke:rgba(0,0,0,.7);stroke-width:1.5}.narr .k,.narr .g{stroke-dasharray:1;stroke-dashoffset:1}.narr .h{opacity:0}.in .narr .k,.in .narr .g{animation:ndr 1.1s 1.9s ease-in-out forwards}.in .narr .h{animation:nhd .25s 2.85s forwards}@keyframes ndr{to{stroke-dashoffset:0}}@keyframes nhd{to{opacity:1}}
+.in .tl .cap .tk{animation:ncap .5s 1.8s forwards}@keyframes ncap{to{border-color:#FFD75E;box-shadow:0 0 1.1rem rgba(255,215,94,.4)}}
+@media (orientation:landscape) and (max-height:720px){.nq blockquote{font-size:1.12rem;margin-top:.6rem}.nq p{font-size:.98rem;margin-top:.5rem}.nq cite{font-size:.92rem;margin-top:.35rem}.nd{column-gap:3rem}.nd .tl .tk{height:3.4rem}}
+@media (orientation:portrait){.nd{grid-template-columns:1fr;row-gap:.6rem}.nd .tl{margin-right:2.4rem}.nd .tl .tk{height:3.1rem}.ndr{display:grid;grid-template-columns:1fr 1.15fr;gap:1.2rem;align-items:center}.ndr figure{order:2}.nq blockquote{margin:0;font-size:1.16rem}.nq p{font-size:1rem}.nd>.small{margin-top:0}.nd h2{font-size:2.75rem;white-space:nowrap}.ndr img{aspect-ratio:1.39}.nd .lede{margin-top:.5rem}.nd .tl .rw{margin-top:.55rem}.nd .tl{margin-top:.8rem}}
+@media (max-width:640px){.nd .tl{margin-right:1.7rem}.nd .tl .ax,.nd .tl .rw{grid-template-columns:6.2rem 1fr;gap:.7rem}.nd h2{font-size:2.05rem;white-space:normal}.nd .tl .tk span{font-size:.96rem;padding:0 .6rem}.nd .tl .tk{height:3.3rem}.ndr{grid-template-columns:1fr;gap:.8rem}.ndr figure{order:0}}
+@media (prefers-reduced-motion:reduce){.nring{animation:none}.narr .k,.narr .g{stroke-dashoffset:0}.narr .h{opacity:1}}
+@media (orientation:landscape) and (max-height:720px){.mgx .ser{margin-top:.8rem}.mgx .ser li{padding:.62rem 0;font-size:1.18rem}.mgx .small{margin-top:.7rem}}@media (orientation:portrait) and (min-width:641px){.mgx canvas{max-width:28vh}.mgx .ser{margin-top:.7rem}.mgx .ser li{padding:.65rem 0}.mgx .small{margin-top:.7rem}}
+[data-name="Home"]{position:relative}#siz{position:absolute;right:0;top:0;z-index:3;cursor:pointer}
+#apr{position:absolute;margin:0;z-index:4;text-align:right;font-weight:700;line-height:1.3;color:#f3ead2;text-wrap:balance;pointer-events:none;text-shadow:0 0 .6rem #000,0 0 .2rem #000;opacity:0}#apr b{color:#FFD75E;white-space:nowrap}.in #apr{animation:apr .8s 2.3s ease-out forwards}@keyframes apr{from{opacity:0;transform:translateY(-.4rem)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#apr,.in #apr{opacity:1;animation:none}}@media (orientation:landscape){.hero .pic{margin-top:2.2rem}}@media (orientation:portrait){.hero{padding-top:2.2rem}}@media (max-width:640px){.hero{padding-top:4.1rem}}
+#siz2{position:fixed;right:0;top:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s}html.big #siz2{display:none}
+.fsnd{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}.fsnd svg{width:1.35rem;height:1.35rem;flex:none}.fsnd .x{display:none}.fsnd.off{opacity:.72}.fsnd.off .w{display:none}.fsnd.off .x{display:block}#snd{position:fixed;right:max(.9rem,env(safe-area-inset-right));bottom:max(.9rem,env(safe-area-inset-bottom));z-index:40;width:2.75rem;height:2.75rem;padding:0;justify-content:center;border-radius:50%;background:rgba(0,0,0,.72);border:1px solid var(--gold,#D5B863);color:#F4E6B8;cursor:pointer}html.big #snd{display:none}@media (max-width:640px){.fctl .fsnd span{display:none}}
+#f3 .sb{padding-left:.15rem;padding-right:.15rem}#f3 h2{white-space:nowrap}@media (orientation:landscape) and (max-width:1300px){#f3:not(.big) .sb{font-size:.98rem}#f3:not(.big) canvas{height:calc(100dvh - 22.8rem)}}@media (orientation:portrait){#f3 .sb{white-space:nowrap;font-size:.94rem;letter-spacing:-.01em}}@media (max-width:640px){#f3 .sbs{gap:.25rem}#f3 .sb{font-size:.68rem;padding-left:0;padding-right:0}}#f4 .sbs{flex-basis:22rem}#f4 .sb{padding-left:.15rem;padding-right:.15rem}#f4 h2{white-space:nowrap}.or{color:#E3C566}.or sup{font-size:.36em;vertical-align:1.05em;line-height:0}@media (orientation:landscape) and (max-width:1300px){#f4 h2{font-size:2.7rem}#f4:not(.big) .sb{font-size:.98rem}}@media (orientation:landscape){#f4:not(.big) canvas{height:calc(100dvh - 22.7rem)}}
+@media (orientation:portrait){#f4:not(.big) canvas{height:41.4vh}}@media (max-width:640px){#f4:not(.big) canvas{height:39vh}#f4 h2{font-size:1.72rem}}
+.film canvas{display:block;width:100%;height:calc(100dvh - 22.2rem);touch-action:manipulation;cursor:pointer}.film .whead{margin-bottom:.6rem}.film h2{margin:0}.film .sbs{max-width:56rem;flex-basis:40rem}.film .sb{padding:.75rem .5rem;font-size:1.08rem;white-space:nowrap}.film .hud{padding:.55rem 1.1rem}.film .hud p{min-height:1.3em}.film .hud b{flex-basis:12.5rem;font-size:1.7rem}.film .small{margin-top:.55rem}.film.big canvas{height:calc(100dvh - 14.6rem)}.film.big .small{display:none}
+@media (orientation:portrait){.film canvas{height:45vh}.film .hud{gap:.2rem 1rem}.film .hud p{min-height:2.6em}.film.big canvas{height:calc(100dvh - 19rem)}.film .sb{white-space:normal;padding:.6rem .3rem}.film .hud b{flex:1}}
+@media (max-width:640px){.film canvas{height:42vh}.film .sb{font-size:.86rem}}
+
+.fbig{position:absolute;inset:0;margin:auto;width:104px;height:104px;border-radius:50%;border:2px solid #D5B863;background:rgba(0,0,0,.65);color:#D5B863;font-size:42px;cursor:pointer;display:grid;place-items:center;z-index:8;animation:fbigpulse 1.8s infinite;padding:0}
+@keyframes fbigpulse{0%{box-shadow:0 0 0 0 rgba(213,184,99,.55)}70%{box-shadow:0 0 0 24px rgba(213,184,99,0)}100%{box-shadow:0 0 0 0 rgba(213,184,99,0)}}
+.fstarted .fbig{display:none}
+.fctl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(213,184,99,.28);border-top:0;background:#0b0a08;flex-wrap:wrap}
+.fctl button{background:#000;border:1px solid rgba(213,184,99,.28);color:#fff;padding:8px 14px;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;letter-spacing:.1em;font-size:16px;text-transform:uppercase;cursor:pointer}
+.fctl button.g{background:#D5B863;color:#000;border-color:#D5B863;min-width:120px}
+.fctl input[type=range]{flex:1;min-width:140px;accent-color:#D5B863}
+html.mini .fctl button{font-size:19px;padding:10px 16px}
+.an [data-an="prev"],.an [data-an="next"]{display:none!important}
+.an .an-dots{pointer-events:none}
+html.mini .fsbox .svgw svg{width:min(100%,calc((100svh - 260px) * 1.7778))!important}
+@media (prefers-reduced-motion:reduce){.fbig{animation:none}}
+
+/* app standard: Brochures and Share at top right, one Play button per film */
+#home{position:fixed;top:.75rem;right:clamp(14px,2.4vw,30px);z-index:60;font:700 14px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D5B863;text-decoration:none;border:1px solid rgba(213,184,99,.5);padding:9px 12px;background:rgba(0,0,0,.75)}
+#lshare{letter-spacing:.1em!important;font-family:Arial,sans-serif!important}
+html.big #home,html.big #lshare{display:none!important}
+.sim{position:relative}
+#sim canvas{height:calc(100dvh - 22.6rem)}.wrap.big #sim canvas{height:calc(100dvh - 15rem)}
+.fctl{padding:.55rem .9rem!important;flex-wrap:nowrap!important}.fctl button{font:700 1.05rem Arial,sans-serif!important;letter-spacing:.03em!important;text-transform:none!important;padding:.6rem 1rem!important;white-space:nowrap}.fctl button.g{min-width:8.4rem!important}.fctl input[type=range]{min-width:5rem!important;height:2rem}
+.fbig{font-family:Arial,sans-serif;padding-left:.12em!important}
+@media (orientation:portrait){#sim canvas{height:49vh}.wrap.big #sim canvas{height:calc(100dvh - 19.5rem)}}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}.docs a{display:flex;gap:1.1rem;align-items:center;text-decoration:none;color:#fff;border:1px solid var(--line);background:#14120d;padding:1.2rem 1.3rem}.docs a:hover,.docs a:focus-visible{border-color:var(--gold)}.docs i{font:700 1.05rem Arial;background:var(--gold);color:#000;padding:.55rem .6rem}.docs b{display:block;font-size:1.36rem;line-height:1.2}.docs span{display:block;font-size:1.12rem;line-height:1.35;color:#d6cfbe;margin-top:.25rem}
+@media (max-width:640px){.docs{grid-template-columns:1fr}}
+@media (orientation:portrait) and (min-width:641px){html:not(.mini){font-size:clamp(15px,min(2.3vw,1.62vh),23px)!important}}
+@media (max-width:640px){#sim canvas{height:41vh}.duo{gap:1rem!important}.close .duo img{height:6.4rem!important}.close .duo .sp img{height:2.7rem!important}.duo .sp span{font-size:.8rem!important}.ohead{flex-wrap:wrap;gap:.6rem}#brand img{height:2.2rem!important}#brand img:last-child{height:1.4rem!important}#brand{gap:.5rem!important}.sbs{gap:.3rem!important}.panel{overflow-x:hidden}table{font-size:.86em}.fctl .fre{display:none}}
+
+#f5:not(.big) canvas,#f6:not(.big) canvas,#f4:not(.big) canvas{height:calc(100dvh - 23.6rem)}@media (orientation:portrait){#f5:not(.big) canvas,#f6:not(.big) canvas,#f4:not(.big) canvas{height:41vh}}.sb{white-space:nowrap}#f5 .sb,#f4 .sb{padding-left:.15rem;padding-right:.15rem}#f5 h2,#f6 h2,#f4 h2{white-space:nowrap}#f5 .sbs{flex-basis:26rem}#f6 .sbs{flex-basis:24rem;max-width:40rem}#f6 h2{font-size:2.8rem}#f6 .sb,#f5 .sb{padding-left:0;padding-right:0}@media (orientation:landscape){#f5 .sb{font-size:.98rem}#f6 .sb{font-size:1rem}}@media (orientation:landscape) and (max-width:1300px){#f5 .sb{font-size:.9rem}#f6 .sb{font-size:.88rem}#f6 h2{font-size:2.5rem}#f6 .sbs,#f5 .sbs{gap:.3rem}}.vs td,.vs th{white-space:normal!important}
+@media (orientation:landscape){#f4.big canvas,#f5.big canvas,#f6.big canvas{height:calc(100dvh - 15.6rem)}}.go2{display:flex;gap:.8rem;margin-top:1.5rem;flex-wrap:wrap}.go2 button{display:flex;align-items:center;gap:.8rem;background:#12110e;border:2px solid var(--gold);color:#fff;font:700 1.18rem/1.2 Arial,sans-serif;padding:.8rem 1.2rem .8rem .9rem;cursor:pointer;text-align:left}.go2 i{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--gold);color:#000;font-style:normal;padding-left:.15em}.go2 small{display:block;color:var(--hi);font-size:.92rem;font-weight:700}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;margin-top:1.3rem}.steps{list-style:none;display:grid;gap:.75rem}.steps li{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;align-items:center;border:1px solid var(--line);background:#14120d;padding:.95rem 1.1rem;font-size:1.18rem;line-height:1.36}.steps i{font:700 1.5rem Arial;color:var(--gold);text-align:center}.steps b{color:var(--hi)}
+.canal canvas{display:block;width:100%;height:min(58vh,30rem)}.cap2{text-align:center;color:var(--hi);font-weight:700;font-size:1.1rem;margin-top:.5rem}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.pk button{background:#12110e;border:2px solid var(--line);color:#fff;font:700 2.2rem/1 Arial,sans-serif;padding:1.1rem .4rem;cursor:pointer}.pk button span{display:block;font-size:1rem;margin-top:.3rem;color:inherit}.pk button.on{background:var(--gold);border-color:var(--gold);color:#000}
+.pv{display:grid;grid-template-columns:1fr 1fr 1.1fr;margin-top:.8rem;border:1px solid var(--line);background:#14120d}.pv div{padding:1.1rem 1rem}.pv div+div{border-left:1px solid var(--line)}.pv span{display:block;font-size:1.02rem;color:#cfc7b4;font-weight:700}.pv b{display:block;font-size:2rem;color:var(--hi);margin-top:.3rem;letter-spacing:-.02em;line-height:1.1}.mold canvas{display:block;width:100%;height:min(50vh,26rem)}
+.gal.mix img{height:min(33vh,16rem);object-position:50% 50%}.gal.mix figcaption{font-size:1.08rem;line-height:1.35}.gal.mix b{display:inline-block;margin-right:.4rem}.mh .t30{display:flex;align-items:baseline;gap:.5rem;border:3px solid var(--gold);padding:.35rem .9rem;color:var(--hi);font-weight:700;font-size:1.15rem}.mh .t30 b{font-size:2.3rem;color:#fff;line-height:1}
+.mo{position:relative;height:min(58vh,30rem)}.mo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1.6rem 2rem rgba(0,0,0,.8))}.mo img+img{opacity:0}.in .mo img{animation:mo 12s 1s infinite}.in .mo img:nth-child(2){animation-name:mo2}.in .mo img:nth-child(3){animation-name:mo3}@keyframes mo{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}@keyframes mo2{0%,30%{opacity:0}36%,62%{opacity:1}68%,100%{opacity:0}}@keyframes mo3{0%,62%{opacity:0}68%,94%{opacity:1}100%{opacity:0}}
+.bars{display:grid;gap:1.3rem}.br>div:first-child{display:flex;justify-content:space-between;font-weight:700;font-size:1.24rem}.br>div:first-child b{color:var(--gold);font-size:1.5rem}.br .trk{position:relative;height:2.3rem;background:#14120d;border:1px solid #2f2b20;margin-top:.35rem}.br .trk i{position:absolute;top:0;bottom:0;left:var(--a);width:var(--w);background:linear-gradient(90deg,#6d6656,#a49a83);transform-origin:left}.br.me .trk i{background:linear-gradient(90deg,#f1dc9c,#d5b863)}.in .br .trk i{animation:gx 1.1s cubic-bezier(.3,.9,.3,1) both;animation-delay:var(--dl)}
+.f3{display:grid;gap:.8rem}.f3>div{border:1px solid var(--line);background:#14120d;padding:1.1rem 1.3rem}.f3 b{color:var(--gold);font-size:1.5rem}.f3 p{font-size:1.14rem;margin-top:.2rem}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;align-items:end;height:min(44vh,23rem);border-bottom:2px solid #8d8468;padding:0 .4rem}.rg>div{height:calc(var(--v)*25%);position:relative;background:linear-gradient(#e6cd80,#7b6831);transform-origin:bottom}.rg>div:last-child{background:linear-gradient(#f6e2a0,#b8973f)}.rg b{position:absolute;top:-2.2rem;left:0;right:0;text-align:center;font-size:1.6rem;color:#fff}.in .rg>div{animation:gy .9s cubic-bezier(.3,.9,.3,1) both;animation-delay:var(--dl)}@keyframes gy{from{transform:scaleY(0)}}.rx{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;padding:.5rem .4rem 0;text-align:center;font-weight:700;color:#cfc7b4}
+.vs{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:1.2rem;line-height:1.32}.vs th,.vs td{padding:.85rem 1.1rem;text-align:left;border-bottom:1px solid #2f2b20;vertical-align:top}.vs thead th{font-size:1.3rem;background:#1c1a15;color:#cfc7b4}.vs thead th:nth-child(2){background:var(--gold);color:#000}.vs tbody th{color:var(--gold);width:15%}.vs td:nth-child(2){background:rgba(213,184,99,.11);width:45%}.vs td:last-child{color:#cfc7b4}
+.kt{display:grid;grid-template-columns:1.1fr .9fr;gap:2.6rem;align-items:center;margin-top:1rem}.kt>img{background:radial-gradient(ellipse at 55% 60%,#57534a,transparent 68%);width:100%;max-height:58vh;object-fit:contain;filter:drop-shadow(0 1.6rem 2rem rgba(0,0,0,.8))}.rm{border:2px solid var(--gold);padding:1.2rem 1.4rem;background:#14120d}.rm b{display:block;font-size:3.1rem;color:var(--gold);letter-spacing:-.02em;line-height:1}.rm span{font-size:1.25rem;font-weight:700;display:block;margin-top:.4rem}.kt ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}.kt li{border:1px solid var(--line);padding:.8rem 1rem;font-weight:700;font-size:1.12rem;background:#14120d}
+@media (orientation:portrait){.vs{table-layout:fixed}.vs thead th:first-child{width:17%}.vs thead th:nth-child(2){width:44%}.evd .small{margin-top:.5rem}.evd .f3>div{padding:.75rem 1rem}.evd .two2{margin-top:2.4rem!important;gap:1rem}.evd h2{font-size:2.5rem}.canal canvas{height:27vh!important}.two2,.kt{grid-template-columns:1fr;gap:1.5rem}.canal canvas{height:30vh}.mold canvas{height:24vh}.mo{height:32vh}.rg{height:22vh}.kt>img{max-height:34vh}.gal.mix{grid-template-columns:repeat(3,1fr)}.gal.mix img{height:19vh}#f5 .sb{font-size:.94rem}#f4 .sb{font-size:.98rem}}
+@media (max-width:640px){#f5 .sbs,#f4 .sbs{gap:.22rem}#f5 .sb,#f4 .sb,#f6 .sb{font-size:.68rem;padding-left:0;padding-right:0}#f5 h2,#f6 h2{font-size:1.9rem}.gal.mix{grid-template-columns:1fr 1fr}.gal.mix img{height:14vh}.pk button{font-size:1.7rem}.pv b{font-size:1.4rem}.pv div{padding:.8rem .6rem}.vs{font-size:.86rem}.vs td{overflow-wrap:anywhere}.vs th,.vs td{padding:.55rem .5rem}.vs thead th{font-size:.95rem}.steps li{font-size:1.05rem}.go2 button{width:100%}}
+@media (orientation:landscape) and (max-height:720px){.evd .f3>div{padding:.8rem 1.1rem}.evd .f3{gap:.6rem}.rg{height:40vh}.steps li{padding:.75rem 1rem;font-size:1.12rem}.gal.mix img{height:29vh}.vs th,.vs td{padding:.7rem 1rem}}
+</style>
+<script>(function(){try{var u=navigator.userAgent,i=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);if((i&&Math.min(screen.width,screen.height)<800)||/[?&#]mini/.test(location.href))document.documentElement.classList.add('mini')}catch(e){}})();</script>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="../brochures/icon-180.png"><meta property="og:type" content="website"><meta property="og:title" content="Mg OsteoRod"><meta property="og:description" content="A 13 mm magnesium rod, molded on the back table for the intramedullary canal. Watch TTC nail to bone and tibial nail to bone."><meta property="og:image" content="https://sstojetz-art.github.io/lotus-medical/oc-rod/cover.jpg"><meta property="og:url" content="https://sstojetz-art.github.io/lotus-medical/oc-rod/"><meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<div id="bar"></div>
+<img id="brand" src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer.">
+<nav id="dots" aria-label="Sections"></nav>
+<button id="next" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 9l7 7 7-7"/></svg></button>
+<canvas id="siz2" data-t="OSTEOROD" aria-hidden="true"></canvas><button type="button" id="snd" class="fsnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" fill="currentColor"/><path class="w" d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><main id="deck">
+<section class="panel" data-name="Home"><div class=bg></div>
+<canvas id="siz" data-t="OSTEOROD" role="img" aria-label="OsteoRod"></canvas><p id="apr">A solid <b>13 mm magnesium rod</b>, molded on your back table</p><div class="wrap hero"><div>
+ <div class="name r">Mg OsteoRod&trade; Spacer Mold</div>
+ <h1 class="r" style="--d:1">Your spacer. Your length.</h1>
+ <p class="lede r" style="--d:2">The nail comes out. Mg OsteoCrete, molded into a 13 mm rod, goes into the intramedullary canal. It resorbs, and bone takes its place.</p>
+ <div class="chips"><span class="p" style="--d:4">110, 160 or 220 mm</span><span class="p" style="--d:5">30-second mix</span><span class="p" style="--d:6">30-minute cure</span></div>
+ <div class="go2 r" style="--d:7"><button data-go="TTC nail to bone"><i>&#9654;</i><span><small>Watch</small>TTC nail to bone</span></button><button data-go="Tibial nail to bone"><i>&#9654;</i><span><small>Watch</small>Tibial nail to bone</span></button></div></div>
+ <div class="pic p" style="--d:2"><div class="g"></div><div class="lens"><img src="img/hero0.webp" alt="Illustration: OsteoRod seated across the ankle and subtalar joints"><img class="b" src="img/hero1.webp" alt="The same hindfoot with new bone in the canal"><span class="a">OsteoRod seated</span><span class="b">New bone</span></div></div></div>
+</section>
+<section class="panel" data-name="TTC nail to bone">
+<div class="wrap film" id="f5"><div class="whead"><h2 class="r">TTC nail <span class="gold">to bone.</span></h2><div class="sbs r" style="--d:1" role="group" aria-label="Steps"><button class="sb">Hardware</button><button class="sb">Nail out</button><button class="sb">Ream</button><button class="sb">Mix</button><button class="sb">Mold</button><button class="sb">Seat</button><button class="sb">Resorb</button></div></div>
+ <div class="r" style="--d:2"><div class="sim"><canvas role="img" aria-label="Animated illustration. TTC nail to bone: hardware, nail out, ream, mix, mold, seat, resorb."></canvas><button class="fbig" type="button" aria-label="Play the animation">&#9654;</button><div class="prog"><i></i></div></div>
+ <div class="hud"><b></b><p></p><button class="fs">Full screen</button></div>
+ <div class="fctl"><button type="button" class="g fplay">&#9654; Play</button><input type="range" class="fscrub" min="0" max="1000" value="0" aria-label="Scrub through the animation"><button type="button" class="fsnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" fill="currentColor"/><path class="w" d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound on</span></button><button type="button" class="fre">&#8634; Replay</button></div><audio src="snd/f5.m4a" preload="none" playsinline></audio></div>
+ <p class="small">Illustration, not a patient. Steps follow the Mg OsteoRod Surgical Technique, 10263 Rev A. Resorption timing varies. Not structural support; the healed or fixed bone carries the load. Follow the instructions for use.</p></div>
+</section>
+<section class="panel" data-name="Tibial nail to bone">
+<div class="wrap film" id="f4"><div class="whead"><h2 class="r">Tibial nail <span class="gold">to bone.</span></h2><div class="sbs r" style="--d:1" role="group" aria-label="Steps"><button class="sb">Nail out</button><button class="sb">Ream</button><button class="sb">Mix</button><button class="sb">Mold</button><button class="sb">Seat</button><button class="sb">Resorb</button></div></div>
+ <div class="r" style="--d:2"><div class="sim"><canvas role="img" aria-label="Animated illustration. Tibial nail to bone: nail out, ream, mix, mold, seat, resorb."></canvas><button class="fbig" type="button" aria-label="Play the animation">&#9654;</button><div class="prog"><i></i></div></div>
+ <div class="hud"><b></b><p></p><button class="fs">Full screen</button></div>
+ <div class="fctl"><button type="button" class="g fplay">&#9654; Play</button><input type="range" class="fscrub" min="0" max="1000" value="0" aria-label="Scrub through the animation"><button type="button" class="fsnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" fill="currentColor"/><path class="w" d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound on</span></button><button type="button" class="fre">&#8634; Replay</button></div><audio src="snd/f4.m4a" preload="none" playsinline></audio></div>
+ <p class="small">Illustration, not a patient. Steps follow the Mg OsteoRod Surgical Technique, 10263 Rev A. Resorption timing varies. Not structural support; the healed or fixed bone carries the load. Follow the instructions for use.</p></div>
+</section>
+<section class="panel" data-name="Magnesium and calcium">
+<div class="wrap film" id="f6"><div class="whead"><h2 class="r">Magnesium beside calcium.</h2><div class="sbs r" style="--d:1" role="group" aria-label="Steps"><button class="sb">Fill</button><button class="sb">Bond</button><button class="sb">Magnesium</button><button class="sb">Outside in</button><button class="sb">Bridged</button></div></div>
+ <div class="r" style="--d:2"><div class="sim"><canvas role="img" aria-label="Animated illustration. Magnesium and calcium: fill, bond, magnesium, outside in, bridged."></canvas><button class="fbig" type="button" aria-label="Play the animation">&#9654;</button><div class="prog"><i></i></div></div>
+ <div class="hud"><b></b><p></p><button class="fs">Full screen</button></div>
+ <div class="fctl"><button type="button" class="g fplay">&#9654; Play</button><input type="range" class="fscrub" min="0" max="1000" value="0" aria-label="Scrub through the animation"><button type="button" class="fsnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9z" fill="currentColor"/><path class="w" d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound on</span></button><button type="button" class="fre">&#8634; Replay</button></div><audio src="snd/f6.m4a" preload="none" playsinline></audio></div>
+ <p class="small">Illustration. Calcium behavior is drawn from published descriptions of calcium sulfate and calcium phosphate as a class, not a head-to-head study. Mg OsteoCrete: Bone Solutions, Inc.</p></div>
+</section>
+<section class="panel" data-name="Built for the canal"><div class=bg></div>
+<div class="wrap"><h2 class="r">From the start point to full depth.</h2><div class="two2"><ul class="steps"><li class="r" style="--d:1"><i>1</i><span><b>Upper and lower extremity long bones.</b> Set up and positioned as for intramedullary nailing.</span></li><li class="r" style="--d:2"><i>2</i><span><b>Implant removal.</b> Remove implants when applicable, then debride per accepted practice.</span></li><li class="r" style="--d:3"><i>3</i><span><b>Simple canal access.</b> Any opening intramedullary reamer, or any drill 13 mm or greater.</span></li><li class="r" style="--d:4"><i>4</i><span><b>Seat it under fluoroscopy.</b> Preferred or maximum depth. The rod is radiopaque.</span></li></ul><div class="canal p" style="--d:2"><canvas id="cnl" role="img" aria-label="Illustration: tibia in section with the OsteoRod seated in the canal"></canvas><p class="cap2">Tibia in section, OsteoRod seated</p></div></div></div>
+</section>
+<section class="panel" data-name="Pick a length">
+<div class="wrap"><h2 class="r">One mold. Three lengths.</h2><div class="two2"><div class="mold p" style="--d:1"><canvas id="mld" role="img" aria-label="Mold base with the rod at the chosen length"></canvas></div><div><div class="pk r" style="--d:2" role="group" aria-label="Rod length"><button class="on" data-l="220">220<span>mm</span></button><button data-l="160">160<span>mm</span></button><button data-l="110">110<span>mm</span></button></div><div class="pv r" style="--d:3"><div><span>Mg OsteoCrete</span><b id="rV">30 cc</b></div><div><span>Rod length</span><b id="rL">220 mm</b></div><div><span>Plug</span><b id="rP">None</b></div></div><p class="small r" style="--d:4;font-size:1.1rem">Tap a length. Insert the plug into the lateral end of the mold base before filling. Round end of the plug faces the mold, seated snug so the top seals tight.</p></div></div></div>
+</section>
+<section class="panel" data-name="Mix in 30 seconds"><div class=bg></div>
+<div class="wrap"><div class="mh"><h2 class="r">Powder to putty.</h2><span class="t30 p" style="--d:1"><b>30</b> seconds</span></div><div class="gal g6 mix"><figure class="p" style="--d:1"><img src="img/s1.webp" alt="Step 1"><figcaption><b>1</b>Open the putty solution. Remove the cap and set it on a flat surface.</figcaption></figure><figure class="p" style="--d:2"><img src="img/s2.webp" alt="Step 2"><figcaption><b>2</b>Shake the powder pouch to settle it, tent the foil, then empty into the basin.</figcaption></figure><figure class="p" style="--d:3"><img src="img/s3.webp" alt="Step 3"><figcaption><b>3</b>Empty the putty solution into the basin. <strong>Use only 1 vial.</strong></figcaption></figure><figure class="p" style="--d:4"><img src="img/s4.webp" alt="Step 4"><figcaption><b>4</b>Mix with the wide side of the spatula, vigorous yet controlled.</figcaption></figure><figure class="p" style="--d:5"><img src="img/s5.webp" alt="Step 5"><figcaption><b>5</b>It looks dry at first, then turns to putty when thoroughly mixed.</figcaption></figure><figure class="p" style="--d:6"><img src="img/s6.webp" alt="Step 6"><figcaption><b>6</b>The material is ready to be placed in the mold.</figcaption></figure></div></div>
+</section>
+<section class="panel" data-name="Mold and cure">
+<div class="wrap"><h2 class="r">Close it. Cure it. Seat it.</h2><div class="two2"><div class="mo p" style="--d:1"><img src="img/mo1.webp" alt="Mold top aligned over the filled mold base"><img src="img/mo2.webp" alt="Mold closed over the base"><img src="img/mo3.webp" alt="Underside of the base with wing nuts threaded on"></div><ul class="steps"><li class="r" style="--d:1"><i>1</i><span><b>Shape and place.</b> Form the putty to roughly the rod length and lay it in the base, plug already seated.</span></li><li class="r" style="--d:2"><i>2</i><span><b>Close the mold.</b> Align the posts on the top with the holes in the base.</span></li><li class="r" style="--d:3"><i>3</i><span><b>Lock and cure, 30 minutes.</b> Thread the wing nuts on the underside. Trim any extruded excess now or after curing.</span></li><li class="r" style="--d:4"><i>4</i><span><b>Release.</b> Remove the wing nuts and the top, then lift the rod out with care. Ready for the canal.</span></li></ul></div></div>
+</section>
+<section class="panel" data-name="The material"><div class=bg></div>
+<div class="wrap"><h2 class="r">Sets like a cement. Remodels to bone.</h2><div class="two2"><div class="bars"><div class="br r" style="--d:1"><div><span>Cancellous bone</span><b>2&ndash;12 MPa</b></div><div class="trk"><i style="--a:1.2%;--w:5.9%;--dl:.4s"></i></div></div><div class="br me r" style="--d:2"><div><span>Mg OsteoCrete, 48 hours</span><b>36 MPa</b></div><div class="trk"><i style="--a:0%;--w:21%;--dl:.7s"></i></div></div><div class="br r" style="--d:3"><div><span>Cortical bone</span><b>100&ndash;170 MPa</b></div><div class="trk"><i style="--a:58.8%;--w:41.2%;--dl:1s"></i></div></div><p class="small r" style="--d:5">Compressive strength. Mg OsteoCrete: manufacturer specification (Bone Solutions, Inc.), about 5,200 psi at 48 hours. Bone ranges from the general literature. Mg OsteoCrete is for bone voids, not structural support.</p></div><div class="f3"><div class="r" style="--d:2"><b>Radiopaque</b><p>Seated under fluoroscopy and visible on follow-up imaging.</p></div><div class="r" style="--d:3"><b>Drillable</b><p>Once set, it can be drilled.</p></div><div class="r" style="--d:4"><b>Resorbs</b><p>Replaced with the patient&rsquo;s own bone by creeping substitution.</p></div></div></div></div>
+</section>
+<section class="panel" data-name="The evidence">
+<div class="wrap evd"><h2 class="r">Resorption, documented in Cleveland.</h2><div class="two2" style="margin-top:2.9rem"><div><div class="rg"><div style="--v:1.5;--dl:0.40s"><b>1.5</b></div><div style="--v:1.7;--dl:0.75s"><b>1.7</b></div><div style="--v:2.9;--dl:1.10s"><b>2.9</b></div><div style="--v:3.6;--dl:1.45s"><b>3.6</b></div></div><div class="rx"><span>6 weeks</span><span>3 months</span><span>6 months</span><span>1 year</span></div></div><div class="f3"><div class="r" style="--d:2"><b>3.6 &plusmn; 0.6 at 1 year</b><p>Average resorption grade. Grade 4 means 75 to 100% is gone. Rise over time p&lt;0.001. 42 patients, 18 graded on X-ray.</p></div><div class="r" style="--d:3"><b>FDA 510(k) cleared</b><p>For bony voids or gaps of the extremities and pelvis. The 2025 clearance, K251522, includes patients age 6 and older.</p></div><div class="r" style="--d:4"><b>1,000+ implanted cases</b><p>Reported by Bone Solutions in 2020. A company figure, not a study.</p></div></div></div><p class="small r" style="--d:6">Study of Mg OsteoCrete, not of the molded rod. Magister S, Kolaczko J, Sattar A, Wetzel RJ. Injury 2022;53:947&ndash;952. Retrospective, one surgeon, no control group. Grade 1 is 0&ndash;25% resorbed, 4 is 75&ndash;100%.</p></div>
+</section>
+<section class="panel" data-name="OsteoRod and PMMA"><div class=bg></div>
+<div class="wrap"><h2 class="r"><span class="or">OsteoRod<sup>&trade;</sup></span> beside a PMMA cement rod.</h2><table class="vs"><thead class="r" style="--d:1"><tr><th></th><th>Mg OsteoRod</th><th>PMMA cement rod</th></tr></thead><tbody><tr class="r" style="--d:2"><th>Material</th><td>Magnesium bone replacement technology (Mg OsteoCrete)</td><td>Polymethylmethacrylate bone cement</td></tr><tr class="r" style="--d:3"><th>Over time</th><td><b class="gold">Resorbed and replaced with bone</b></td><td>Permanent. Does not resorb.</td></tr><tr class="r" style="--d:4"><th>Shape</th><td>Closed reusable mold: 13 mm, at 110, 160 or 220 mm</td><td>Formed per surgeon technique</td></tr><tr class="r" style="--d:5"><th>Prep</th><td>30 seconds to mix, 30 minutes to cure in the mold</td><td>Varies by cement and technique</td></tr><tr class="r" style="--d:6"><th>Imaging</th><td>Radiopaque</td><td>Radiopaque with an added contrast agent</td></tr></tbody></table><p class="small r" style="--d:8">General material comparison, not a head-to-head study. OsteoRod details from the Mg OsteoRod Spacer Mold Surgical Technique, 10263 Rev A.</p></div>
+</section>
+<section class="panel" data-name="Ordering">
+<div class="wrap"><h2 class="r">One kit. Every length.</h2><div class="kt"><img class="p" style="--d:1" src="img/kit.webp" alt="OsteoRod mold kit: base, top, wing nuts and two plugs"><div><div class="rm r" style="--d:2"><b>RM44-070</b><span>Mg OsteoRod Spacer Mold Kit</span></div><ul><li class="r" style="--d:3">Mold base</li><li class="r" style="--d:4">Mold top</li><li class="r" style="--d:5">Wing nuts</li><li class="r" style="--d:6">Short plug, 160 mm</li><li class="r" style="--d:7">Long plug, 110 mm</li></ul><p class="small r" style="--d:8;font-size:1.1rem">Reusable. Mg OsteoCrete is sold separately.</p></div></div></div>
+</section>
+<section class="panel" data-name="Lotus Medical"><div class="bg" style="transform:scaleX(-1)"></div>
+ <div class="wrap close">
+  <img class="p" src="img/logo.webp" alt="Lotus Medical. Healing Sooner. Wellness Longer.">
+  <h2 class="r" style="--d:1">Fill the canal with magnesium.</h2>
+  <div class="cts"><div class="r" style="--d:2"><b>Scott Stojetz</b><i>Owner / Principal</i><a href="tel:+15133176971">513-317-6971</a><a href="mailto:scott@lotusmedcompany.com">scott@lotusmedcompany.com</a></div><div class="r" style="--d:3"><b>John Callahan</b><i>Vice President, Sales</i><a href="tel:+13308586718">330-858-6718</a><a href="mailto:john@lotusmedcompany.com">john@lotusmedcompany.com</a></div></div>
+  <p class="tag r" style="--d:4">Integrity First. Patient First. Always.</p>
+  <p class="fine r" style="--d:5">Mg OsteoRod and Mg OsteoCrete are manufactured by Bone Solutions, Inc. Content summarized from the Mg OsteoRod Spacer Mold Surgical Technique, 10263 Rev A. Mg OsteoCrete is FDA cleared for use in bony voids or gaps and is not intended for structural support. For healthcare professionals. Refer to the full surgical technique and the instructions for use for indications, contraindications, warnings and precautions.</p>
+ </div>
+</section>
+</main>
+<div id="plates" hidden><img data-n="t_fib" src="img/t_fib.webp" alt=""><img data-n="r_fill" src="img/r_fill.webp" alt=""><img data-n="r_heal" src="img/r_heal.webp" alt=""><img data-n="r_map" src="img/r_map.webp" alt=""><img data-n="r_new" src="img/r_new.webp" alt=""><img data-n="r_pre" src="img/r_pre.webp" alt=""><img data-n="r_rod" src="img/r_rod.webp" alt=""><img data-n="r_tib" src="img/r_tib.webp" alt=""><img data-n="md_base" src="img/md_base.webp" alt=""><img data-n="md_top" src="img/md_top.webp" alt=""><img data-n="md_closed" src="img/md_closed.webp" alt=""><img data-n="drape" src="img/drape.webp" alt=""><img data-n="powder" src="img/powder.webp" alt=""><img data-n="crumb" src="img/crumb.webp" alt=""><img data-n="mass" src="img/mass.webp" alt=""><img data-n="ball" src="img/ball.webp" alt=""><img data-n="hl" src="img/hl.webp" alt=""><img data-n="hr" src="img/hr.webp" alt=""><img data-n="h_out" src="img/h_out.webp" alt=""><img data-n="h_pre" src="img/h_pre.webp" alt=""><img data-n="h_ream" src="img/h_ream.webp" alt=""><img data-n="h_heal" src="img/h_heal.webp" alt=""><img data-n="h_new" src="img/h_new.webp" alt=""><img data-n="h_fill" src="img/h_fill.webp" alt=""><img data-n="h_map" src="img/h_map.webp" alt=""><img data-n="h_rod" src="img/h_rod.webp" alt=""><img data-n="c_host" src="img/c_host.webp" alt=""><img data-n="c_fill" src="img/c_fill.webp" alt=""><img data-n="c_new" src="img/c_new.webp" alt=""><img data-n="c_map" src="img/c_map.webp" alt=""><img data-n="y_fill" src="img/y_fill.webp" alt=""><img data-n="y_new" src="img/y_new.webp" alt=""><img data-n="y_map" src="img/y_map.webp" alt=""></div>
+<script>
+/* one sound switch for the whole brochure, remembered on this device */
+window.SND=(()=>{let on=true;try{on=localStorage.getItem('lcc-sound')!=='off'}catch(e){}const fs=[];const ui=()=>document.querySelectorAll('.fsnd').forEach(b=>{b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Sound is on. Turn it off':'Sound is off. Turn it on');const s=b.querySelector('span');if(s)s.textContent=on?'Sound on':'Sound off'});
+ return{get on(){return on},hear:f=>fs.push(f),ui,flip(){on=!on;try{localStorage.setItem('lcc-sound',on?'on':'off')}catch(e){}ui();fs.forEach(f=>f(on))}}})();
+(()=>{
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>cl((t-a)/(b-a)),es=(t,a,b)=>ez(seg(t,a,b)),TAU=6.2832;
+const IM={};document.querySelectorAll('#plates img').forEach(m=>{IM[m.dataset.n]=m;m.addEventListener('load',()=>films.forEach(f=>f.vis&&f.draw()))});
+const ok=n=>IM[n]&&IM[n].complete&&IM[n].naturalWidth;const films=[];
+let C,W,H,Z,por,V={s:1,ox:0,oy:0,r:0};
+/* paste and new bone, worked out pixel by pixel from a map of each void */
+function Field(p,dark=1){let w,h,F,N,R,G,A,cv,cx,o,key='',Q;
+ const init=()=>{if(F)return 1;if(!(ok(p+'fill')&&ok(p+'new')&&ok(p+'map')))return 0;const f=IM[p+'fill'];w=f.naturalWidth;h=f.naturalHeight;cv=document.createElement('canvas');cv.width=w;cv.height=h;cx=cv.getContext('2d',{willReadFrequently:true});
+  const g=n=>{cx.clearRect(0,0,w,h);cx.drawImage(IM[p+n],0,0,w,h);return cx.getImageData(0,0,w,h).data};F=g('fill');N=g('new');const m=g('map'),n=w*h;R=new Float32Array(n);G=new Float32Array(n);A=new Float32Array(n);const q=[];
+  for(let i=0;i<n;i++){R[i]=m[i*4]/255;G[i]=m[i*4+1]/255;A[i]=cl((m[i*4+2]/255-.3)/.4);if(A[i]>.6&&i%7===0)q.push(R[i])}q.sort((a,b)=>a-b);Q=q;o=cx.createImageData(w,h);return 1};
+ return{q(f){if(!init())return f;return f<=0?-.2:f>=1?1.3:Q[Math.floor(f*(Q.length-1))]},
+ get(g,k){if(!init())return null;const ky=g.toFixed(3)+'|'+k.toFixed(3);if(ky===key)return cv;key=ky;const d=o.data,n=w*h;
+  for(let i=0,j=0;i<n;i++,j+=4){const a=A[i];if(a===0){d[j+3]=0;continue}const gf=cl((g-G[i])/.035+.5)*(g>0?1:0);let fa=gf*cl((R[i]-k)/.03+.5),na=gf*cl((k-.055-R[i])/.07+.5);if(k<-.1){na=0;fa=gf}
+   if(na>=fa){d[j]=N[j]*dark;d[j+1]=N[j+1]*dark;d[j+2]=N[j+2]*dark}else{const e=k<-.1?0:cl(1-(R[i]-k)/.075)*.62;d[j]=F[j]+(238-F[j])*e;d[j+1]=F[j+1]+(196-F[j+1])*e;d[j+2]=F[j+2]+(92-F[j+2])*e}
+   d[j+3]=255*a*Math.max(fa,na)}
+  cx.putImageData(o,0,0);return cv}}}
+const im=(n,x,y,a=1)=>{if(!ok(n)||a<=0)return;C.globalAlpha=a;C.drawImage(IM[n],x,y);C.globalAlpha=1};
+const tx=(t,x,y,s=24,al='left',c='#fff',a=1)=>{if(a<=0)return;C.save();C.globalAlpha=cl(a);C.font=`700 ${s}px Arial,sans-serif`;C.textAlign=al;C.lineWidth=s*.24;C.lineJoin='round';C.strokeStyle='rgba(0,0,0,.85)';C.strokeText(t,x,y);C.fillStyle=c;C.fillText(t,x,y);C.restore()};
+const pt=(x,y)=>V.r?[V.ox-y*V.s,V.oy+x*V.s]:[V.ox+x*V.s,V.oy+y*V.s];
+/* label in screen space with a leader to a point on the bone */
+const lab=(t,X,Y,wx,wy,a,al='left')=>{if(a<=0)return;const[q,r]=pt(wx,wy),s=por?23:24;C.save();C.globalAlpha=cl(a);C.strokeStyle='#F1DC9C';C.lineWidth=2.5;C.shadowColor='#000';C.shadowBlur=6*Z;C.beginPath();C.font=`700 ${s}px Arial,sans-serif`;const tw=C.measureText(t).width;C.moveTo(al==='left'?(q>X+tw?X+tw+9:X+tw/2):(q<X-tw?X-tw-9:X-tw/2),(al==='left'?q>X+tw:q<X-tw)?Y-s*.34:r>Y?Y+9:Y-s);C.lineTo(q,r);C.stroke();C.fillStyle='#F1DC9C';C.beginPath();C.arc(q,r,5.5,0,7);C.fill();C.restore();tx(t,X,Y,s,al,'#fff',a)};
+const view=(b,d)=>{const r=b.r,w=r?b[3]:b[2],h=r?b[2]:b[3],s=Math.min(d[2]/w,d[3]/h);V={s,r};if(r){V.ox=d[0]+d[2]/2+(b[1]+b[3]/2)*s;V.oy=d[1]+d[3]/2-(b[0]+b[2]/2)*s}else{V.ox=d[0]+d[2]/2-(b[0]+b[2]/2)*s;V.oy=d[1]+d[3]/2-(b[1]+b[3]/2)*s}};
+const world=(fn)=>{C.save();C.translate(V.ox,V.oy);C.scale(V.s,V.s);if(V.r)C.rotate(Math.PI/2);fn();C.restore()};
+const camx=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+const bg=()=>{const g=C.createRadialGradient(W*.42,H*.45,20,W*.42,H*.45,W*.7);g.addColorStop(0,'#1b1811');g.addColorStop(1,'#050504');C.fillStyle=g;C.fillRect(0,0,W,H)};
+const metal=(p,w,hi=1)=>{const st=(c,k,o)=>{C.strokeStyle=c;C.lineWidth=w*k;C.beginPath();p.forEach(([x,y],i)=>{const xx=x-w*o*.5,yy=y-w*o;i?C.lineTo(xx,yy):C.moveTo(xx,yy)});C.stroke()};C.save();C.lineJoin='round';C.lineCap='round';st('#23272b',1.16,0);st('#6c757d',1,0);st('#a9b2b9',.72,.06);st('#dfe5e9',.38,.14);if(hi)st('#ffffff',.12,.2);C.restore()};
+const curve=(a,b,c,n=24)=>[...Array(n+1)].map((_,i)=>{const t=i/n,u=1-t;return[u*u*a[0]+2*u*t*b[0]+t*t*c[0],u*u*a[1]+2*u*t*b[1]+t*t*c[1]]});
+/* bone screw, head at a, tip at b, p = how far it has been driven */
+const screw=(a,b,d,p,hd=1)=>{if(p<=0)return;const L=Math.hypot(b[0]-a[0],b[1]-a[1]),g=Math.atan2(b[1]-a[1],b[0]-a[0]),off=(1-ez(p))*Math.min(300,L*1.1);C.save();C.globalAlpha=cl(p*6);C.translate(a[0],a[1]);C.rotate(g);C.translate(-off,0);
+ const m=C.createLinearGradient(0,-d/2,0,d/2);m.addColorStop(0,'#59626a');m.addColorStop(.3,'#eef2f4');m.addColorStop(.55,'#a5afb6');m.addColorStop(1,'#343a40');C.fillStyle='rgba(0,0,0,.35)';C.fillRect(0,-d*.5+3,L-d,d);C.fillStyle=m;C.beginPath();C.moveTo(0,-d*.36);C.lineTo(L-d*1.2,-d*.36);C.lineTo(L,0);C.lineTo(L-d*1.2,d*.36);C.lineTo(0,d*.36);C.fill();
+ const sp=d*.62,ph=(off*.5)%sp;C.lineWidth=d*.2;for(let x=ph;x<L-d*.8;x+=sp){C.strokeStyle='#dfe5e8';C.beginPath();C.moveTo(x,-d*.52);C.lineTo(x+d*.24,d*.52);C.stroke();C.strokeStyle='rgba(30,36,40,.55)';C.lineWidth=d*.09;C.beginPath();C.moveTo(x+d*.18,-d*.46);C.lineTo(x+d*.42,d*.46);C.stroke();C.lineWidth=d*.2}
+ if(hd){C.fillStyle=m;C.beginPath();C.moveTo(-d*.5,-d*.85);C.lineTo(d*.35,-d*.62);C.lineTo(d*.35,d*.62);C.lineTo(-d*.5,d*.85);C.closePath();C.fill()}C.restore()};
+const drill=(x,y,ang,d,L,sp)=>{C.save();C.translate(x,y);C.rotate(ang);const m=C.createLinearGradient(0,-d/2,0,d/2);m.addColorStop(0,'#4c545b');m.addColorStop(.35,'#f3f6f7');m.addColorStop(1,'#30363b');C.fillStyle=m;C.beginPath();C.moveTo(0,0);C.lineTo(-d,-d/2);C.lineTo(-L,-d/2);C.lineTo(-L,d/2);C.lineTo(-d,d/2);C.fill();C.strokeStyle='rgba(20,24,28,.75)';C.lineWidth=d*.22;const q=d*1.7;for(let i=(sp*q)%q;i<L*.8;i+=q){C.beginPath();C.moveTo(-d-i,-d/2);C.quadraticCurveTo(-d-i-d*.2,0,-d-i-d*.9,d/2);C.stroke()}C.restore()};
+/* bone growing over the metal. The hardware is drawn on its own sheet, then eaten away from its edges in
+   by irregular islands, so the bone underneath closes over it. S = [[from,to,width],...]; v = [x,y,r]: the void, last to close */
+const OFF=document.createElement('canvas'),OX=OFF.getContext('2d'),hs=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+const isles=(S,v)=>{const o=[];let n=1;S.forEach(([a,b,d])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L,st=Math.min(13,d*.55);for(let s=-d*.4;s<=L+d*.4;s+=st)for(const e of[-1,1]){n++;const k=s+(hs(n)-.5)*st,w=e*d*(.5+.2*hs(n+.3)),x=a[0]+ux*k-uy*w,y=a[1]+uy*k+ux*w,c=v?cl(1-Math.hypot(x-v[0],y-v[1])/v[2]):0;o.push([x,y,d*(.78+.3*hs(n+.6)),Math.min(.64,hs(n+.9)*.5*(1-c)+c*.95),n])}});return o};
+const over=(fn,I,m)=>{if(!(m>0)){fn();return}const P=C,M=P.getTransform();if(OFF.width!==P.canvas.width||OFF.height!==P.canvas.height){OFF.width=P.canvas.width;OFF.height=P.canvas.height}else{OX.setTransform(1,0,0,1,0,0);OX.clearRect(0,0,OFF.width,OFF.height)}OX.save();OX.setTransform(M);C=OX;fn();C=P;
+ P.save();P.setTransform(1,0,0,1,0,0);P.globalAlpha=.2*ez(m);P.drawImage(OFF,0,0);P.restore();
+ OX.setTransform(M);OX.globalAlpha=1;OX.globalCompositeOperation='destination-out';OX.beginPath();I.forEach(([x,y,r,s,n])=>{const g=ez((m-s)/.34)*r;if(g<.4)return;for(let i=0;i<9;i++){const a=i*.698+n,z=g*(.8+.34*hs(n*3.1+i));i?OX.lineTo(x+Math.cos(a)*z,y+Math.sin(a)*z):OX.moveTo(x+Math.cos(a)*z,y+Math.sin(a)*z)}OX.closePath()});OX.fill();OX.restore();
+ P.save();P.setTransform(1,0,0,1,0,0);P.drawImage(OFF,0,0);P.restore()};
+/* where metal sits outside the bone: new cortical bone builds up under and around it */
+const sleeve=(pts,m)=>{if(!(m>0))return;const g=ez(m*1.25);C.save();[['#4a3018',3.5,0],['#a97f48',1,0],['#d9b87d',-2.5,-1],['#ecd5a2',-6.5,-3]].forEach(([c,e,o])=>{C.fillStyle=c;C.beginPath();pts.forEach(([x,y,r],i)=>{const z=Math.max(0,(r*(.9+.2*hs(i*1.7))+e)*g);C.moveTo(x+o+z,y+o);C.arc(x+o,y+o,z,0,7)});C.fill()});C.globalAlpha=.4*g;C.strokeStyle='#9b7440';C.lineWidth=1.4;pts.forEach(([x,y,r],i)=>{if(i%2)return;const nx=pts[Math.min(pts.length-1,i+2)];if(Math.hypot(nx[0]-x,nx[1]-y)>40)return;const o=(hs(i+.4)-.5)*r*.9;C.beginPath();C.moveTo(x+o,y);C.lineTo(nx[0]+o,nx[1]);C.stroke()});C.restore()};
+const beads=(p,r,st=7)=>{const o=[];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let s=0;s<L;s+=st)o.push([mix(a[0],b[0],s/L),mix(a[1],b[1],s/L),r])}o.push([...p[p.length-1],r]);return o},segs=(p,w)=>p.slice(1).map((b,i)=>[p[i],b,w]);
+/* big handheld syringe. Tip at the origin pointing along -x. c = fill 0..1, pl = plunger 0 empty .. 1 full */
+const syringe=(D,c,pl,o={})=>{const B=D*4.1,N=D*.55,inr=D*.78,px=N+mix(D*.25,B-D*.2,pl),rd=B+N+pl*B*.82+D*.5;C.save();
+ C.fillStyle='rgba(0,0,0,.28)';C.beginPath();C.ellipse(N+B*.6,D*.95,B*.75,D*.22,0,0,7);C.fill();
+ const w=C.createLinearGradient(0,-D*.2,0,D*.2);w.addColorStop(0,'#c3c8ca');w.addColorStop(.4,'#fff');w.addColorStop(1,'#8f979b');C.fillStyle=w;C.fillRect(px,-D*.17,rd-px,D*.34);C.fillStyle='#d9dddd';C.beginPath();C.roundRect(rd,-D*.62,D*.24,D*1.24,D*.1);C.fill();C.fillStyle='#aab1b4';C.fillRect(rd+D*.15,-D*.55,D*.06,D*1.1);
+ if(c>0){C.save();C.beginPath();C.rect(N,-inr/2,Math.max(0,px-N),inr);C.clip();if(o.powder!=null&&o.powder<1){C.globalAlpha=1-o.powder;C.fillStyle='#f4f2ea';C.fillRect(N,-inr/2,B,inr);for(let i=0;i<130;i++){C.fillStyle=i%3?'rgba(160,156,146,.55)':'#fff';C.beginPath();C.arc(N+(i*71.7%B),-inr/2+(i*37.3%inr),1+i%3*.7,0,7);C.fill()}C.globalAlpha=1}if(ok('paste')){C.globalAlpha=o.powder==null?1:o.powder;const sh=(o.tw||0)*60%620;C.drawImage(IM.paste,N-sh,-inr*.62,B*1.4,inr*1.24);C.drawImage(IM.paste,N-sh+B*1.4,-inr*.62,B*1.4,inr*1.24);C.globalAlpha=1}C.restore()}
+ C.fillStyle='#5b6468';C.fillRect(px-D*.02,-inr/2,D*.2,inr);C.fillStyle='#889297';C.fillRect(px+D*.02,-inr/2,D*.05,inr);
+ const g=C.createLinearGradient(0,-D/2,0,D/2);g.addColorStop(0,'rgba(235,244,248,.5)');g.addColorStop(.16,'rgba(255,255,255,.62)');g.addColorStop(.26,'rgba(210,225,232,.1)');g.addColorStop(.75,'rgba(170,190,200,.1)');g.addColorStop(1,'rgba(120,140,150,.5)');C.fillStyle=g;C.beginPath();C.roundRect(N,-D/2,B,D,D*.08);C.fill();C.strokeStyle='rgba(225,236,241,.75)';C.lineWidth=2.5;C.stroke();
+ C.strokeStyle='rgba(40,52,60,.8)';C.lineWidth=2;for(let i=1;i<14;i++){const x=N+B*i/14.5;C.beginPath();C.moveTo(x,D*.5);C.lineTo(x,D*(i%5?.36:.26));C.stroke()}
+ C.fillStyle='#e6eaeb';C.strokeStyle='#9aa4a8';C.beginPath();C.roundRect(N+B-D*.06,-D*.86,D*.2,D*1.72,D*.08);C.fill();C.stroke();
+ const k=C.createLinearGradient(0,-D*.45,0,D*.45);k.addColorStop(0,'#cfd5d7');k.addColorStop(.35,'#fff');k.addColorStop(1,'#8b9498');C.fillStyle=k;C.beginPath();C.moveTo(0,-D*.16);C.lineTo(D*.25,-D*.16);C.lineTo(D*.32,-D*.54);C.lineTo(D*.72,-D*.54);C.lineTo(D*.72,D*.54);C.lineTo(D*.32,D*.54);C.lineTo(D*.25,D*.16);C.lineTo(0,D*.16);C.closePath();C.fill();C.strokeStyle='rgba(110,122,128,.6)';C.lineWidth=2;for(let i=-4;i<5;i++){C.beginPath();C.moveTo(D*.34,i*D*.11);C.lineTo(D*.7,i*D*.11);C.stroke()}C.restore()};
+/* clear cannula lying along +x from x0 to x1 at y=0, paste inside up to f */
+const cannula=(x0,x1,d,f)=>{C.save();if(f>0){C.fillStyle='#f1efe7';C.fillRect(f>=1?x0:mix(x1,x0,f),-d*.34,f>=1?x1-x0:(x1-x0)*f,d*.68)}const g=C.createLinearGradient(0,-d/2,0,d/2);g.addColorStop(0,'rgba(150,175,190,.85)');g.addColorStop(.22,'rgba(255,255,255,.85)');g.addColorStop(.42,'rgba(215,230,238,.28)');g.addColorStop(1,'rgba(95,120,135,.85)');C.fillStyle=g;C.beginPath();C.roundRect(x0,-d/2,x1-x0,d,d*.2);C.fill();C.strokeStyle='rgba(60,80,92,.6)';C.lineWidth=Math.max(1,d*.05);C.stroke();C.restore()};
+const ION=[...Array(26)].map((_,i)=>[(i*.618)%1,(i*.377)%1,.6+(i*.271)%1*.6,(i*2.39)%TAU]);
+const ions=(t,a,c,r,s,n=26)=>{if(a<=0)return;ION.slice(0,n).forEach(([p,q,v,g])=>{const u=(p+t*.2*v)%1,d=r*(.28+.85*u),x=c[0]+Math.cos(g+q)*d,y=c[1]+Math.sin(g+q)*d*.9;C.globalAlpha=Math.sin(u*3.14)*a;C.fillStyle='rgba(16,13,6,.9)';C.beginPath();C.arc(x,y,s,0,7);C.fill();C.strokeStyle='#F1DC9C';C.lineWidth=s*.11;C.stroke();C.fillStyle='#F1DC9C';C.font=`700 ${s*.92}px Arial`;C.textAlign='center';C.fillText('Mg',x,y+s*.32)});C.globalAlpha=1};
+/* magnifier: the same bone drawn again, closer */
+const under=(t,X,y,a)=>{C.font='700 22px Arial,sans-serif';tx(t,Math.min(X,W-14-C.measureText(t).width/2),y,22,'center','#F4E6B8',a)};
+const fade=()=>{if(!por||V.r||V.nf)return;const e=Math.min(H*.94,pt(0,990)[1]),g=C.createLinearGradient(0,e-H*.3,0,e);g.addColorStop(0,'rgba(8,7,5,0)');g.addColorStop(1,'rgba(8,7,5,1)');C.fillStyle=g;C.fillRect(0,e-H*.3,W,H)};
+const lens=(X,Y,R,f,r,fn,a,cap)=>{fade();if(a<=0)return;const v=V;const[q,w]=pt(f[0],f[1]),rr=r*V.s;C.save();C.globalAlpha=a;C.strokeStyle='rgba(241,220,156,.85)';C.lineWidth=2.5;C.beginPath();C.arc(q,w,rr,0,7);C.stroke();const g=Math.atan2(Y-w,X-q);C.beginPath();C.moveTo(q+Math.cos(g)*rr,w+Math.sin(g)*rr);C.lineTo(X-Math.cos(g)*R,Y-Math.sin(g)*R);C.stroke();C.restore();
+ C.save();C.beginPath();C.arc(X,Y,R,0,7);C.clip();C.fillStyle='#0b0907';C.fillRect(X-R,Y-R,2*R,2*R);C.globalAlpha=1;const b=[f[0]-r,f[1]-r,2*r,2*r];b.r=v.r;view(b,[X-R,Y-R,2*R,2*R]);fn(1);C.restore();V=v;C.save();C.strokeStyle='#D5B863';C.lineWidth=5;C.shadowColor='rgba(213,184,99,.5)';C.shadowBlur=26*Z;C.beginPath();C.arc(X,Y,R,0,7);C.stroke();C.restore();if(cap)under(cap,X,Y+R+32,a)};
+const drape=()=>{if(ok('drape')){const m=IM.drape,s=Math.max(W/m.naturalWidth,H/m.naturalHeight);C.drawImage(m,(W-m.naturalWidth*s)/2,(H-m.naturalHeight*s)/2,m.naturalWidth*s,m.naturalHeight*s)}else{C.fillStyle='#0d2c4c';C.fillRect(0,0,W,H)}};
+const pour=(x,y,y1,t,pw)=>{for(let i=0;i<(pw?70:1);i++){if(pw){const u=(i*.137+t*1.9)%1;C.fillStyle=i%4?'#fbfaf5':'#d9d6cc';C.beginPath();C.arc(x+Math.sin(i*7.3)*(6+u*10),mix(y,y1,u),2+i%3,0,7);C.fill()}else{const g=C.createLinearGradient(x-6,0,x+6,0);g.addColorStop(0,'rgba(190,220,235,.7)');g.addColorStop(.5,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(150,190,210,.7)');C.fillStyle=g;C.beginPath();C.moveTo(x-6,y);C.lineTo(x+6,y);C.lineTo(x+4,y1);C.lineTo(x-4,y1);C.fill()}}};
+const pouch=(x,y,a,al,s=1)=>{C.save();C.globalAlpha=al;C.translate(x,y);C.rotate(a);C.scale(s,s);const g=C.createLinearGradient(-60,0,60,0);g.addColorStop(0,'#9ba5ab');g.addColorStop(.3,'#f4f7f8');g.addColorStop(.55,'#c2cace');g.addColorStop(.8,'#fbfcfc');g.addColorStop(1,'#8d979d');C.fillStyle=g;C.beginPath();C.moveTo(-18,0);C.lineTo(-62,-34);C.lineTo(-62,-190);C.lineTo(62,-190);C.lineTo(62,-34);C.lineTo(18,0);C.closePath();C.fill();C.strokeStyle='rgba(90,102,110,.5)';C.lineWidth=2;C.stroke();C.beginPath();C.moveTo(-62,-172);C.lineTo(62,-172);C.stroke();C.fillStyle='#1f3f6b';C.font='700 22px Arial';C.textAlign='center';C.save();C.rotate(Math.PI);C.fillText('POWDER',0,112);C.restore();C.restore()};
+const vial=(x,y,a,al,lv,s=1)=>{C.save();C.globalAlpha=al;C.translate(x,y);C.rotate(a);C.scale(s,s);const g=C.createLinearGradient(-42,0,42,0);g.addColorStop(0,'rgba(180,205,218,.75)');g.addColorStop(.25,'rgba(255,255,255,.65)');g.addColorStop(.5,'rgba(205,225,235,.3)');g.addColorStop(1,'rgba(150,178,192,.75)');C.fillStyle=g;C.beginPath();C.moveTo(-20,0);C.lineTo(-20,-24);C.lineTo(-42,-44);C.lineTo(-42,-150);C.lineTo(42,-150);C.lineTo(42,-44);C.lineTo(20,-24);C.lineTo(20,0);C.closePath();C.fill();C.strokeStyle='rgba(235,246,250,.85)';C.lineWidth=2.5;C.stroke();C.fillStyle='rgba(200,232,246,.65)';C.fillRect(-38,-44-96*lv,76,96*lv);C.restore()};
+/* back table, putty: basin and spatula */
+const mixPutty=(u,a=1)=>{drape();const s=Math.min(H/560,W/760),X=W/2,Y=H*.64;C.save();C.translate(X,Y);C.scale(s,s);
+ const p1=es(u,.3,1.9),wet=es(u,2.2,3.3),cr=es(u,3.4,4.3),pu=es(u,4.8,6),up=es(u,6.2,6.9),R=205,bs=es(u,6.5,7.4);C.save();C.globalAlpha=1-bs;C.translate(0,bs*330);
+ C.fillStyle='rgba(0,0,0,.4)';C.beginPath();C.ellipse(10,118,235,34,0,0,7);C.fill();
+ C.fillStyle='rgba(205,225,235,.2)';C.beginPath();C.ellipse(0,-110,R,40,0,0,7);C.fill();
+ const st=u>3.3&&u<6.2,an=u*9,sx=st?Math.cos(an)*74:150,sy=st?Math.sin(an)*13:0;
+ C.save();C.beginPath();C.moveTo(-R,-110);C.lineTo(-R+36,96);C.ellipse(0,96,R-36,24,0,Math.PI,0,true);C.lineTo(R,-110);C.ellipse(0,-110,R,40,0,0,Math.PI,false);C.clip();
+ const put=(n,al,k,dy=0,sw=1)=>{if(ok(n)&&al>0){C.globalAlpha=al;const w=330*sw,h=IM[n].naturalHeight/IM[n].naturalWidth*330*k;C.drawImage(IM[n],-w/2+(st?Math.sin(an)*7:0),112-h+dy,w,h);C.globalAlpha=1}};
+ put('powder',p1*(1-cr),.35+.65*p1);if(wet>0&&cr<1){C.globalAlpha=wet*(1-cr)*.5;C.fillStyle='#b9d7e4';C.beginPath();C.ellipse(0,78,150*wet,20,0,0,7);C.fill();C.globalAlpha=1}put('crumb',cr*(1-pu),1);put('mass',pu*(1-up),1.02-.1*up,0,1-.25*up);C.restore();
+ if(p1>0&&p1<1)pour(-20,-232,40,u,1);if(u>2.1&&u<3.2)pour(26,-236,50,u,0);
+ if(u>3.2&&up<1){const q=es(u,3.2,3.6)*(1-es(u,6.1,6.5));if(q>0){C.globalAlpha=q;metal([[sx,66+sy],[sx*.6+120,-120],[sx*.4+210,-320]],15);C.save();C.translate(sx,60+sy);C.rotate(-.45);const g=C.createLinearGradient(-22,0,22,0);g.addColorStop(0,'#7b858c');g.addColorStop(.5,'#eef2f4');g.addColorStop(1,'#68727a');C.fillStyle=g;C.beginPath();C.roundRect(-21,-46,42,86,20);C.fill();C.restore();C.globalAlpha=1}}
+ const g=C.createLinearGradient(-R,0,R,0);g.addColorStop(0,'rgba(235,247,252,.5)');g.addColorStop(.1,'rgba(255,255,255,.2)');g.addColorStop(.5,'rgba(200,225,235,.04)');g.addColorStop(.86,'rgba(255,255,255,.22)');g.addColorStop(1,'rgba(215,235,243,.5)');C.fillStyle=g;C.beginPath();C.moveTo(-R,-110);C.lineTo(-R+36,96);C.ellipse(0,96,R-36,24,0,Math.PI,0,true);C.lineTo(R,-110);C.ellipse(0,-110,R,40,0,0,Math.PI,false);C.fill();C.strokeStyle='rgba(240,250,253,.85)';C.lineWidth=3;C.stroke();C.beginPath();C.ellipse(0,-110,R,40,0,0,7);C.stroke();
+ C.restore();C.globalAlpha=1;pouch(-20,-232+(1-es(u,0,.5))*-40,-.12,es(u,0,.4)*(1-es(u,1.9,2.2)));vial(26,-236,.1,es(u,1.9,2.2)*(1-es(u,3.1,3.4)),1-es(u,2.1,3.2));
+ if(u>6.2){/* two gloved hands roll the mass into a ball */
+  const hi=es(u,6.5,7.5),kn=es(u,7.4,7.8)*(1-es(u,10.5,10.9)),w=(u-7.4)*5.4,off=es(u,10.7,11.7),rd=es(u,7.8,10),kx=Math.cos(w)*26*kn,ky=Math.sin(w)*15*kn,Y0=-26;
+  if(ok('hl')){C.globalAlpha=Math.min(1,hi*3);C.drawImage(IM.hl,-422-(1-hi)*300-kx*.35,Y0-332+(1-hi)*330-ky*.3);C.globalAlpha=1}
+  const bx=mix(0,kx*.35,kn),by=mix(60,Y0,hi)+ky*.2,sq=1-.1*kn*(.5+.5*Math.sin(w*2));C.save();C.translate(bx,by);C.shadowColor='rgba(10,8,30,.6)';C.shadowBlur=24*Z;C.shadowOffsetY=8*Z;
+  C.save();C.rotate(Math.sin(w)*.28*kn-.12);if(ok('ball')){const z=mix(146,158,rd),fx=mix(1.34,1,rd)/sq,fy=mix(.74,1,rd)*sq;C.scale(fx,fy);C.drawImage(IM.ball,-z/2,-z/2,z,z)}C.restore();C.restore();
+  if(ok('hr')&&off<1){C.save();C.globalAlpha=Math.min(1,hi*3);C.translate((1-hi)*340+kx+off*460,(1-hi)*330+ky+off*330-12*kn*Math.sin(w*2));C.shadowColor='rgba(6,6,20,.5)';C.shadowBlur=26*Z;C.shadowOffsetY=12*Z;C.drawImage(IM.hr,-322+92*kn,Y0-322+58+34*kn);C.restore();C.globalAlpha=1}}
+ C.restore();
+ const l=u<2?'Powder into the basin':u<3.3?'Add the putty solution':u<4.9?'Mix with the spatula':u<6.6?'It comes together':u<10.8?'Molded by hand':'Magnesium putty, ready to place';tx(l,por?W/2:34,por?46:52,por?30:32,por?'center':'left','#fff');};
+/* back table, paste: big syringe, funnel, twist and plunge, cannula on */
+const mixPaste=(u,capn)=>{drape();const s=Math.min(H/560,W/(por?690:980)),rot=es(u,3,3.9),D=mix(76,por?84:104,rot),a=mix(Math.PI/2,0,0);C.save();C.translate(W/2,H*.56);C.scale(s,s);
+ const ang=mix(-Math.PI/2,0,rot),B=D*4.1,mixing=u>4.1&&u<6.4,pl=mixing?.62+.36*Math.cos((u-4.1)*7.5):u<4.1?1:mix(.98,.86,es(u,6.4,6.9)),c=u<.4?0:1,pw=seg(u,.4,1.7),done=es(u,4.2,6);
+ const ux=mix(0,-B*.5,rot),uy=mix(D*3.05,10,rot);C.save();
+ if(rot<1){C.translate(0,uy);C.rotate(Math.PI/2+mix(0,0,0)-mix(0,Math.PI/2,rot));C.translate(-B-D*.55+mix(B*.1,B*.4,rot),0)}else C.translate(-B*.6-(por?20:60),10);
+ const fx=-es(u,6.8,7.8);if(u>6.6){const q=es(u,6.6,7.5),L=por?190:330;C.globalAlpha=q;C.save();C.translate(-(1-q)*160,0);cannula(-L,12,26,es(u,7.5,8.3));C.restore();C.globalAlpha=1;const be=es(u,8.2,8.8);if(be>0&&ok('ball')){const z=44*be;C.drawImage(IM.ball,-L-z*.8,-z/2,z,z)}}
+ if(u<1.8){C.save();C.beginPath();const lv=ez(pw)*B*.6;C.restore();const sv=ok('paste');syringe(D,0,1);C.save();C.beginPath();C.rect(D*.55+B*.92-lv,-D*.39,lv,D*.78);C.clip();C.fillStyle='#f4f2ea';C.fillRect(0,-D,B*1.4,D*2);for(let i=0;i<120;i++){C.fillStyle=i%3?'rgba(160,156,146,.5)':'#fff';C.beginPath();C.arc(D*.5+(i*71.7%B),-D*.4+(i*37.3%(D*.8)),1+i%3*.6,0,7);C.fill()}C.fillStyle='#fffdf6';C.beginPath();C.ellipse(D*.55+B*.92-lv,0,5,D*.38,0,0,7);C.fill();C.restore()}
+ else syringe(D,c,pl,{powder:mix(.12*es(u,1.9,2.8),1,done),tw:mixing?u*3:0});
+ if(rot<=0){const f=1-es(u,2.7,3);if(f>0){C.globalAlpha=f;C.fillStyle='rgba(230,240,245,.55)';C.strokeStyle='rgba(245,252,255,.9)';C.lineWidth=3;C.beginPath();C.moveTo(6,-18);C.lineTo(-60,-118);C.lineTo(-60,118);C.lineTo(6,18);C.closePath();C.fill();C.stroke();C.globalAlpha=1}}
+ C.restore();
+ if(rot<=0){const top=uy-B-D*.55+B*.1-70;if(u>.3&&u<1.7)pour(0,top-64,top+70,u,1);if(u>1.9&&u<2.7)pour(0,top-64,top+70,u,0);pouch(0,top-60,.1,es(u,0,.4)*(1-es(u,1.6,1.9)),.8);vial(0,top-60,.1,es(u,1.6,1.9)*(1-es(u,2.6,2.9)),1-es(u,1.9,2.7),.85)}
+ C.restore();const l=u<1.8?'Powder into the syringe':u<3?'Add the injectable solution':u<6.5?'Twist and plunge to mix':capn;tx(l,por?W/2:34,por?46:52,por?30:32,por?'center':'left','#fff')};
+const lay=()=>por?{m:[0,H*.03,W*.82,H*.74],L:[W*.77,H*.69,Math.min(W*.2,H*.225)]}:{m:[W*.085,0,W*.53,H],L:[W*.805,H*.47,H*.385]};
+const rib=(a,b,t)=>{/* time rail */const w=por?W*.8:W*.3,x=por?W*.1:W*.805-w/2,y=H-(por?16:18);return[x,y,w]};
+
+/* ---------- 1. tibial plateau ---------- */
+const HT=[445,81];
+const kF=Field('k_'),kC=Field('k_',.6);
+const KS=[[[322,432],[902,428],18],[[330,462],[896,470],18],[[470,690],[846,470],18],[[506,800],[806,800],17],[[518,880],[796,880],17]],KP=[[317,410],[317,434],[326,470],[352,516],[392,570],[434,634],[468,700],[492,770],[506,840],[514,930]],KI=isles([...KS,...segs(KP,24)],[455,520,135]),KB=beads(KP,17).concat(KS.map(([a])=>[a[0]-2,a[1],19]));
+const Kn=(q)=>{const{lift,g,k,hw}=q;world(()=>{im('k_fem',0,mix(26,0,q.back));sleeve(KB,q.cov);im('k_base',0,0);
+  const dy=(1-lift)*q.drop*62;if(lift<1){const c=kC.get(1,1.3);if(c){C.save();C.globalAlpha=1-lift*lift;C.beginPath();C.rect(340,408+dy-4,260,300);C.clip();C.drawImage(c,356,396);C.restore()}}
+  const f=kF.get(g,k);if(f)C.drawImage(f,356,396);
+  if(q.tamp)metal(curve([338,1040],[432,790],q.tamp),17);if(q.tamp){C.save();C.translate(q.tamp[0],q.tamp[1]);C.fillStyle='#e8edf0';C.strokeStyle='#59636b';C.lineWidth=3;C.beginPath();C.ellipse(0,0,24,10,.12,0,7);C.fill();C.stroke();C.restore()}
+  C.save();C.translate(460,384+dy);C.rotate((1-lift)*q.drop*-.075);im('k_frag',-100,-40);C.restore();
+  if(q.bol&&ok('ball')){const z=q.bol[2];C.save();C.translate(q.bol[0],q.bol[1]);C.rotate(q.bol[0]*.01);C.drawImage(IM.ball,-z/2,-z/2,z,z);C.restore()}
+  if(q.hand&&ok('hp')){C.save();C.shadowColor='rgba(0,0,0,.55)';C.shadowBlur=22*Z;C.shadowOffsetX=6*Z;C.shadowOffsetY=10*Z;C.translate(q.hand[0],q.hand[1]);C.scale(1.12,1.12);C.drawImage(IM.hp,-HT[0],-HT[1]);C.restore()}
+  if(q.dr!=null){drill(q.dr,432,0,15,520,q.t*2.2);if(q.dr>340)for(let i=0;i<14;i++){const u=(i*.17+q.t*1.5)%1;C.globalAlpha=1-u;C.fillStyle=i%3?'#f3f1ea':'#e8cf9b';C.beginPath();C.arc(326-u*52-(i%4)*5,432+Math.sin(i*5)*20+u*u*54,2.4+i%3,0,7);C.fill()}C.globalAlpha=1}
+  if(hw>0)over(()=>{KS.forEach(([a,b,d],i)=>screw(a,b,d,seg(hw,.34+i*.12,.5+i*.12)));const p=es(hw,0,.3);C.save();C.globalAlpha=p;C.translate(-70*(1-p),0);metal(KP,19);C.restore()},KI,q.cov)
+ })};
+const kTime=m=>{const a=[[0,0],[1.5,.25],[3,.3],[6,.6],[12,.78]];for(let i=1;i<5;i++)if(m<=a[i][0])return mix(a[i-1][1],a[i][1],(m-a[i-1][0])/(a[i][0]-a[i-1][0]));return .78};
+const F1=(t,s,T)=>{const l=lay(),u=t-T[s];if(s===1){mixPutty(u);return}
+ bg();const A=[170,210,820,500],B_=[190,330,640,420],C_=[150,300,900,650],D_=[200,330,680,450];
+ const q={t,drop:0,lift:0,back:1,g:0,k:-.2,hw:0};let b=A,foc=[470,510],cap='',r=125;
+ if(s===0){q.drop=es(u,.8,1.25);q.back=1-es(u,.5,1.2)+es(u,1.5,2.4);const L=es(u,4.1,5.8);q.lift=L;if(u>3)q.tamp=u<4.1?[mix(400,458,es(u,3,4.1)),mix(820,494,es(u,3,4.1))]:u<6.1?[462,mix(494,428,L)]:[mix(462,400,es(u,6.1,6.9)),mix(428,900,es(u,6.1,6.9))];if(u>6.9)q.tamp=null;b=camx(A,B_,es(u,2.4,4));cap=u<4.2?'Articular depression':u<6?'Articular surface elevated':'Residual metaphyseal void'}
+ if(s===2){q.drop=1;q.lift=1;b=B_;const n=3,c=2.5,i=Math.min(n-1,Math.floor(u/c)),v=cl((u-i*c)/c);const base=i/n,inn=es(v,.44,.8);q.g=u>=n*c?1.05:(base+inn/n)*1.04;if(u<n*c){const fr=[340,1010],wn=[440,650],tp=[[462,470],[462,540],[458,608]][i],a1=es(v,0,.3),a2=es(v,.3,.5),out=es(v,.82,1),pr=v>.5&&v<.82?Math.sin((v-.5)*39)*9:0;let x=mix(mix(fr[0],wn[0],a1),tp[0],a2),y=mix(mix(fr[1],wn[1],a1),tp[1],a2)+pr;x=mix(x,fr[0],out);y=mix(y,fr[1],out);q.hand=[x+pr*.8,y];if(v<.56)q.bol=[x+5,y-24-(1-a2)*10,mix(96,70,es(v,.42,.56))]}cap=u<n*c?'Packed into the void':'Void filled';foc=[470,520]}
+ if(s===3){q.drop=1;q.lift=1;q.g=1.05;b=camx(B_,C_,es(u,3.2,4.6));if(u<3.5){q.dr=mix(180,905,es(u,.3,2.2))-es(u,2.5,3.4)*760}q.hw=seg(u,3.5,9.3);foc=u<3.5?[cl((Math.min(q.dr,620)-380)/240)*200+390,450]:[470,470];r=u<3.5?95:125;cap=u<3.5?'Drilled through the OsteoCrete':'Screws pass through it'}
+ if(s===4){q.drop=1;q.lift=1;q.g=1.05;q.hw=1;const m=seg(u,1,8.6)*12,z=es(u,8.9,11.9);q.k=u<1?-.2:z>=1?1.3:mix(kF.q(kTime(m)),kF.q(.995),z);q.m=m;q.z=z;q.cov=seg(u,3.6,12.6);b=camx(C_,D_,es(u,0,1.6));cap=u<1?'OsteoCrete in place':u<7?'Resorbs from the edge, bone follows':u<12?'Bone grows over the screws':'New bone over the screws'}
+ view(b,l.m);Kn(q);lens(...l.L,foc,r,()=>{Kn(q);if(s===4)ions(t,es(u,1.2,2.2)*(1-es(u,10.6,11.8))*.95,[l.L[0],l.L[1]],l.L[2]*.9,por?15:17,17)},es(t,.4,1),cap);
+ const X=por?24:30;
+ if(s===0){lab('Tibial plateau fracture',X,por?40:46,460,392+q.drop*(1-q.lift)*62,seg(u,1.4,1.9)*(1-seg(u,5.6,6)));lab('Void',X,por?40:46,455,500,seg(u,6.2,6.7))}
+ if(s===2){if(u<7.5)tx('Packed by hand',X,por?40:46,por?28:30,'left','#fff');else lab('Contact on every wall',X,por?40:46,450,540,seg(u,7.5,8))}
+ if(s===3)tx(u<3.5?'Drill':'Plate and screws carry the load',X,por?40:46,por?28:30,'left','#fff');
+ if(s===4){const m=q.m;tx(m<.4?'At surgery':m<2.3?'6 weeks':m<4.5?'3 months':m<9?'6 months':u<9.6?'1 year':'As healing continues',X,por?46:54,por?38:42,'left','#F4E6B8');if(u<9.6)tx('Mostly resorbed on average',X,por?78:90,por?22:23,'left','#fff',seg(m,11,11.8));if(u>=9.6)tx('Bone closes over the hardware',X,por?78:90,por?22:23,'left','#fff',seg(u,9.6,10.1))}};
+
+/* ---------- 2. trimalleolar ---------- */
+const aF=Field('a_');const CA={p:[560,474],d:Math.atan2(-76,290)};
+const AM=[[[848,700],[786,452],17],[[820,716],[744,470],17]],AS=[[[300,352],[402,352],14],[[292,412],[404,412],14],[[280,478],[412,520],14],[[276,640],[404,640],14],[[286,694],[396,690],14]],AP=[[308,310],[300,360],[288,430],[277,500],[271,580],[274,650],[288,716]],AI=isles([...AM,...AS,...segs(AP,19),[[582,470],[598,470],42],[[642,452],[658,452],42]],[600,462,110]),AB=beads(AP,14).concat(AS.map(([a])=>[a[0]-2,a[1],15])),AB2=[[848,702,20],[820,718,20],[834,712,17]];
+const An=q=>{const o=1-q.red;world(()=>{im('a_cal',-8*o,4*o);im('a_tal',-14*o,4*o);im('a_tib',0,0);const f=aF.get(q.g,q.k);if(f)C.drawImage(f,484,356);
+  if(q.pm>0){C.save();C.globalAlpha=q.pm;C.setLineDash([11,9]);C.strokeStyle='#ffe9a8';C.lineWidth=4;C.beginPath();C.moveTo(446,584);C.lineTo(470,512);C.lineTo(540,490);C.lineTo(622,512);C.lineTo(676,574);C.stroke();C.restore()}
+  if(q.hw>0)over(()=>AM.forEach(([a,b,d],i)=>screw(a,b,d,seg(q.hw,.5+i*.1,.66+i*.1))),AI,q.cov);sleeve(AB2,q.cov);
+  C.save();C.translate(805+18*o,600+20*o);C.rotate(.12*o);im('a_mm',-75,-60);C.restore();
+  if(q.hw>0)over(()=>{AM.forEach(([a,b,d],i)=>{const p=seg(q.hw,.5+i*.1,.66+i*.1);if(p>0){C.save();C.beginPath();C.rect(700,560,400,400);C.clip();screw(a,b,d,p);C.restore()}})},AI,q.cov);
+  sleeve(AB,q.cov);im('a_fibp',260,0);C.save();C.translate(345-24*o,620+14*o);C.rotate(.07*o);im('a_fibd',-85,-180);C.restore();
+  if(q.hw>0)over(()=>{AS.forEach(([a,b,d],i)=>screw(a,b,d,seg(q.hw,.14+i*.07,.26+i*.07)));const p=es(q.hw,0,.14);C.save();C.globalAlpha=p;C.translate(-60*(1-p),0);metal(AP,14);C.restore();
+   [[590,470],[650,452]].forEach(([x,y],i)=>{const p=es(q.hw,.74+i*.08,.86+i*.08);if(p>0){C.save();C.globalAlpha=p;C.translate(x,y);C.scale(2-p,2-p);const g=C.createRadialGradient(-6,-7,2,0,0,21);g.addColorStop(0,'#fff');g.addColorStop(.5,'#aab4bb');g.addColorStop(1,'#3b434a');C.fillStyle=g;C.beginPath();C.arc(0,0,20,0,7);C.fill();C.fillStyle='#22282d';C.beginPath();for(let k=0;k<6;k++)C.lineTo(Math.cos(k*1.047+p*5)*9,Math.sin(k*1.047+p*5)*9);C.fill();C.restore()}})},AI,q.cov);
+  if(q.can!=null){C.save();C.translate(CA.p[0],CA.p[1]);C.rotate(CA.d);C.translate(q.can,0);cannula(0,470,32,q.flow);C.translate(462,0);syringe(120,1,q.pl,{});C.restore();if(q.bead){C.globalAlpha=.9;C.fillStyle='#f4f2ea';const a=[CA.p[0]+Math.cos(CA.d)*q.can,CA.p[1]+Math.sin(CA.d)*q.can];C.beginPath();C.arc(a[0]-6,a[1]+2,15+2*Math.sin(q.t*9),0,7);C.fill();C.globalAlpha=1}}
+ })};
+const side=(X,Y,R,o,a)=>{if(a<=0)return;fade();C.save();C.globalAlpha=a;C.beginPath();C.arc(X,Y,R,0,7);C.clip();C.fillStyle='#0b0907';C.fillRect(X-R,Y-R,2*R,2*R);const s=R/235;C.translate(X-360*s,Y-362*s);C.scale(s,s);im('s_base',0,0,a);C.save();C.translate(17*o,-15*o);C.rotate(.02*o);im('s_pm',380,180,a);C.restore();im('s_fib',0,0,.26*a);C.restore();C.save();C.globalAlpha=a;C.strokeStyle='#D5B863';C.lineWidth=5;C.beginPath();C.arc(X,Y,R,0,7);C.stroke();C.restore();under('Lateral view: posterior malleolus',X,Y+R+33,a)};
+const F2=(t,s,T)=>{const l=lay(),u=t-T[s];if(s===1){mixPaste(u,'Cannula on, ready to inject');return}bg();
+ const A=[180,250,780,560],I=por?[330,240,700,470]:[190,120,1500,690],D_=[210,300,700,500];const q={t,red:1,g:0,k:-.2,hw:0,pm:0};let b=A;const X=por?24:30,Y=por?40:46;
+ if(s===0){q.red=es(u,4.4,5.8);q.pm=.95*seg(u,1.4,2)*(1-seg(u,5.4,6));view(b,l.m);An(q);side(...l.L,1-q.red,es(t,.3,.9)*(1-es(u,6.1,6.5)));const a=1-seg(u,4.2,4.6);const bx=por?W-20:W*.58;lab('Lateral',X,H*(por?.42:.5),330,600,seg(u,.5,.9)*a);lab('Medial',bx,H*(por?.4:.93),812,620,seg(u,.9,1.3)*a,'right');lab('Posterior',bx,Y,560,492,seg(u,1.4,1.8)*a,'right');if(u>6.1){lens(...l.L,[600,460],125,()=>An(q),es(u,6.1,6.6),'A deep void, hard to reach by hand')}tx(u<4.4?'Trimalleolar fracture':u<6.1?'Reduced':'A deep void remains',X,Y,por?28:30,'left','#F4E6B8',por?(u<1.2||u>4.5?1:0):1)}
+ if(s===2){b=camx(A,I,es(u,0,1.2));const inn=es(u,.9,2.4),fl=seg(u,3,8);q.g=fl*1.06;q.can=mix(560,0,inn)+es(fl,.35,1)*215+es(u,8.3,9.3)*640;q.flow=cl((u-2.3)/.8);q.pl=mix(.86,.2,fl);q.bead=fl>0&&fl<1;view(b,por?l.m:[0,0,W,H]);An(q);const L=por?l.L:[W*.84,H*.72,H*.215];lens(...L,[610,460],125,()=>An(q),es(u,2.2,2.8),por?(fl<1?'Filled from the deepest point out':'Void filled'):'');tx(u<3?'The cannula reaches the void':fl<1?'Filled from the deepest point out':'Void filled',X,Y,por?28:30,'left','#fff')}
+ if(s===3){q.g=1.06;q.hw=seg(u,.5,8.2);b=camx(A,[200,270,760,540],es(u,0,2));view(b,l.m);An(q);const c=q.hw<.48?[345,560]:q.hw<.74?[770,630]:[620,460];lens(...l.L,c,q.hw<.48?165:130,()=>An(q),es(u,.2,.7),q.hw<.48?'Fibular plate':q.hw<.74?'Medial screws':'AP screws, through the OsteoCrete');tx('Plate and screws carry the load',X,Y,por?27:30,'left','#fff')}
+ if(s===4){q.g=1.06;q.hw=1;const m=seg(u,1,11.5);q.k=u<1?-.2:aF.q(ez(m)*1.0);if(m>=1)q.k=1.3;q.cov=seg(u,4,12.2);b=camx([200,270,760,540],D_,es(u,0,1.6));view(b,l.m);An(q);lens(...l.L,[600,460],118,()=>{An(q);ions(t,es(u,1.2,2.2)*(1-es(u,9.6,11))*.95,[l.L[0],l.L[1]],l.L[2]*.9,por?15:17,16)},1,m<.05?'OsteoCrete in place':m<.6?'Resorbs from the edge, bone follows':m<.97?'Bone grows over the screws':'New bone over the screws');tx(m<.05?'After surgery':m<.97?'Over the months that follow':'Bone over the hardware',X,Y+6,por?32:36,'left','#F4E6B8')}};
+
+/* ---------- 3. tibial shaft ---------- */
+const tF=Field('t_');
+const TS=[[195,68,392],[265,104,356],[1455,158,304],[1510,154,306]],TI=isles([...TS.map(([x,a,b])=>[[x,a-6],[x,b],18]),[[125,230],[1557,230],46]]),TB=TS.flatMap(([x,a,b])=>[[x-8,a-2,17],[x+8,a-2,17],[x,a+8,19],[x,b-3,12]]);
+/* bleeding bone: the reamed walls weep, and blood wells up in the fracture */
+const GAPS=[[[872,163],[958,163],[972,180],[986,196],[1002,212],[1022,232],[1014,236],[990,214],[966,201],[940,196],[904,182]],[[1018,263],[1050,256],[1078,262],[1106,274],[1142,296],[1040,297]]],WEEP=[...Array(150)].map((_,i)=>{const f=i<96;return{x:f?1005+(hs(i)+hs(i+.11)-1)*175:170+hs(i+.2)*1440,top:i%2,r:(f?2.6:1.5)+hs(i+.5)**2*(f?6.5:3),d:hs(i+.8)*.6}}),FALL=[...Array(9)].map((_,i)=>[905+hs(i+.15)*200,hs(i+.45),.5+hs(i+.75)*.35]);
+const blood=(y0,y1)=>{const g=C.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#a3140e');g.addColorStop(.45,'#7c0a08');g.addColorStop(1,'#430303');return g};
+WEEP2=[...Array(150)].map((_,i)=>({x:104+hs(i+.31)*1480,top:i%2,r:2+hs(i+.52)**2*5.5,d:hs(i+.83)*.55}));
+const bleed=(t,a,wall)=>{C.save();
+ /* the fracture gaps fill from their raw edges */
+ if(!wall)GAPS.forEach((p,k)=>{C.save();C.beginPath();p.forEach(([x,y],i)=>i?C.lineTo(x,y):C.moveTo(x,y));C.closePath();C.clip();C.fillStyle=blood(k?256:160,k?298:236);C.globalAlpha=.92;C.beginPath();for(let i=0;i<40;i++){const c=p[i%p.length],n=p[(i+1)%p.length],h=hs(i+k*50),z=ez((a-h*.45)/.5)*(13+9*hs(i+.6));if(z>0){const x=mix(c[0],n[0],h),y=mix(c[1],n[1],h);C.moveTo(x+z,y);C.arc(x,y,z,0,7)}}C.fill();
+  C.globalAlpha=a;for(let i=0;i<9;i++){const x=(k?1030:885)+hs(i+k*9)*95,y=(k?268:170)+hs(i+.4+k*9)*(k?20:22),w=3+hs(i+.7)*6;C.fillStyle=i%3?'rgba(214,52,36,.6)':'rgba(255,214,200,.7)';C.beginPath();C.ellipse(x,y+Math.sin(t*1.5+i)*.5,w,w*.22,.35,0,7);C.fill()}C.restore()});
+ /* blood collects along the lower wall of the canal */
+ const v=ez((a-.25)/.75);if(v>0&&!wall){C.beginPath();C.moveTo(800,264);for(let x=800;x<=1215;x+=9){const e=Math.sin((x-800)/415*Math.PI)**.8;C.lineTo(x,264-v*e*(9.5+3*Math.sin(x*.045+1)+1.6*Math.sin(x*.11+t*1.4)))}C.lineTo(1215,264);C.closePath();C.fillStyle=blood(250,266);C.globalAlpha=.94;C.fill();C.globalAlpha=.75*v;C.strokeStyle='#e0513c';C.lineWidth=1.5;C.beginPath();for(let x=850;x<=1165;x+=9){const e=Math.sin((x-800)/415*Math.PI)**.8,y=265.4-v*e*(9.5+3*Math.sin(x*.045+1)+1.6*Math.sin(x*.11+t*1.4));x===850?C.moveTo(x,y):C.lineTo(x,y)}C.stroke();C.globalAlpha=1}
+ /* punctate bleeding: beads welling out of the reamed walls */
+ (wall||WEEP).forEach(({x,top,r,d},i)=>{const w=r*ez((a-d)/.4);if(w<.3)return;const y=top?197:264,s=top?1:-1,h=w*(1.05+.1*Math.sin(t*2+i));C.fillStyle=blood(y-w*1.2,y+w*1.3);C.beginPath();C.ellipse(x,y,w*1.25,h,0,top?0:Math.PI,top?Math.PI:TAU);C.fill();if(w>2.4){C.fillStyle='rgba(236,92,70,.75)';C.beginPath();C.ellipse(x-w*.3,y+s*h*.45,w*.42,w*.16,0,0,7);C.fill();C.fillStyle='rgba(255,228,218,.85)';C.beginPath();C.arc(x-w*.38,y+s*h*.42,w*.13,0,7);C.fill()}});
+ /* and drips across */
+ if(a>.45&&!wall)FALL.forEach(([x,p,k],i)=>{const u=(t*k+p)%1,y=199+Math.max(0,(u-.35)/.65)**2*56,r=2.6*Math.min(1,u*3);C.globalAlpha=cl((a-.45)*4);C.fillStyle='#95100c';C.beginPath();C.moveTo(x,y-r*2.4);C.quadraticCurveTo(x+r*1.1,y-r*.4,x+r,y+r*.3);C.arc(x,y+r*.3,r,0,Math.PI);C.quadraticCurveTo(x-r*1.1,y-r*.4,x,y-r*2.4);C.fill();C.fillStyle='rgba(255,200,186,.8)';C.beginPath();C.arc(x-r*.3,y,r*.25,0,7);C.fill()});C.restore()};
+const Ti=q=>{const o=1-q.red;world(()=>{im('t_fib',0,352);sleeve(TB,q.cov);if(q.ream<1||q.rm!=null){C.save();C.translate(1000-34*o,230+34*o);C.rotate(.045*o);im('t_od',-160,-200);C.restore();im('t_op',0,30)}if(q.rm==null)im('t_r',0,30,q.ream);else if(q.rm>0){C.save();C.beginPath();C.rect(0,0,q.rm,520);C.clip();im('t_r',0,30);C.restore()}
+  if(q.bl>0)bleed(q.t,q.bl);if(q.siz>0){C.save();C.globalAlpha=q.siz;C.strokeStyle='#FFD75E';C.lineWidth=5;C.shadowColor='#FFB52E';C.shadowBlur=16*Z;[197,264].forEach(y=>{C.beginPath();C.moveTo(128,y);C.lineTo(1640,y);C.stroke()});C.lineWidth=4;[420,1400].forEach(x=>{C.beginPath();C.moveTo(x,206);C.lineTo(x,255);C.moveTo(x-8,214);C.lineTo(x,204);C.lineTo(x+8,214);C.moveTo(x-8,247);C.lineTo(x,257);C.lineTo(x+8,247);C.stroke()});C.restore()}
+  if(q.wire>0)metal([[-900,230],[mix(-60,1628,q.wire),230]],7);if(q.rx!=null&&q.rx>-60)reamer(q.rx,q.t,q.cut);
+ 
+  const f=tF.get(q.g,q.k);if(f)C.drawImage(f,110,140);
+  if(q.tip!=null){const hub=q.tip-1820;C.save();C.translate(0,230);if(q.push<1){const px=hub-40-q.push*900;C.save();const cg=C.createLinearGradient(0,-40,0,40);cg.addColorStop(0,'#ff9a52');cg.addColorStop(.4,'#e8590f');cg.addColorStop(1,'#8e2f02');C.strokeStyle='#39424a';C.lineWidth=12;C.beginPath();C.moveTo(px,0);C.lineTo(q.push>0?px+1700:q.tip-10,0);C.stroke();C.fillStyle=cg;C.beginPath();C.moveTo(px,-15);C.lineTo(px,15);C.quadraticCurveTo(px-34,20,px-44,74);C.quadraticCurveTo(px-84,82,px-92,40);C.lineTo(px-92,-40);C.quadraticCurveTo(px-84,-82,px-44,-74);C.quadraticCurveTo(px-34,-20,px,-15);C.fill();C.restore()}
+   C.fillStyle='rgba(176,222,244,.5)';C.fillRect(hub,-12,q.tip-hub,24);cannula(hub,q.tip,27,q.flow);C.fillStyle='#eef1f2';C.strokeStyle='#8a959b';C.lineWidth=2;C.beginPath();C.roundRect(hub-34,-25,62,50,8);C.fill();C.stroke();for(let i=0;i<4;i++){C.beginPath();C.moveTo(hub-26+i*9,-25);C.lineTo(hub-20+i*9,25);C.stroke()}
+   if(q.syr>0){C.save();C.translate(hub-24-(1-ez(q.syr))*420,0);C.scale(-1,1);syringe(130,1,q.pl,{tw:0});C.restore()}
+   if(q.bead&&ok('ball')){const z=62+3*Math.sin(q.t*11);C.drawImage(IM.ball,q.tip-14,-z/2,42,z)}C.restore()}
+  if(q.nail!=null)over(()=>{C.save();const x1=q.nail,x0=x1-1432,d=44,g=C.createLinearGradient(0,230-d/2,0,230+d/2);g.addColorStop(0,'#3d454c');g.addColorStop(.22,'#c9d1d6');g.addColorStop(.38,'#ffffff');g.addColorStop(.62,'#9aa5ad');g.addColorStop(1,'#2c3238');C.fillStyle='rgba(0,0,0,.35)';C.fillRect(x0,230-d/2+4,x1-x0-20,d);C.fillStyle=g;C.beginPath();C.moveTo(x0,230-d/2);C.lineTo(x1-34,230-d/2);C.quadraticCurveTo(x1,230-d/2+4,x1,230);C.quadraticCurveTo(x1,230+d/2-4,x1-34,230+d/2);C.lineTo(x0,230+d/2);C.fill();[70,140,1330,1385].forEach(h=>{C.fillStyle='#15191c';C.beginPath();C.ellipse(x0+h,230,9,12,0,0,7);C.fill()});C.restore();
+   TS.forEach(([x,a,b],i)=>screw([x,a],[x,b],17,seg(q.lock,i*.22,.34+i*.22)))},TI,q.cov)
+ })};
+const F3=(t,s,T)=>{const u=t-T[s];if(s===2){mixPaste(u,'Magnesium paste, ready to inject');return}bg();const X=por?24:30,Y=por?40:46;
+ const mk=a=>{a.r=por?1:0;return a},d=por?[0,56,W*.56,H-76]:[0,H*.3,W,H*.7],L=por?[W*.775,H*.36,W*.2]:[W*.815,H*.29,H*.255];
+ const All=[0,10,2000,460],Fr=por?[620,10,760,460]:[560,112,880,236],In=[-420,10,2440,460],Sy=por?[-860,10,1900,460]:[-900,10,2560,460],Re=por?[640,10,720,460]:[600,122,800,216],q={t,red:1,ream:1,g:0,k:-.2,lock:0,push:0,syr:0,flow:0,pl:.9};let b=All,cap='',f=[1000,230],ti='';
+ if(s===0){q.red=es(u,3.4,5);q.ream=0;b=camx(All,Fr,es(u,.8,2.4));cap=u<3.6?'Cortical gaps and comminution':'Reduced, with gaps left behind';ti=u<3.6?'Midshaft spiral fracture':'Reduced'}
+ if(s===3){q.tip=mix(-120,1625,es(u,.8,4));q.push=es(u,4.5,5.8);q.syr=seg(u,5.9,7.2);b=camx(camx(Fr,All,es(u,0,.8)),In,es(u,.5,1.8));if(u>4.4)b=camx(In,Sy,es(u,4.4,5.6));ti=u<.8?'The canal is reamed':u<4.4?'T-HAN cannula to full depth':u<5.9?'Pusher out, cannula stays':'Syringe twists on';cap='Flexible 4.2 mm cannula'}
+ if(s===4){const v=seg(u,.6,7.2);q.syr=1;q.push=1;q.flow=1;q.g=v*.735;q.tip=1625-v*1530-es(u,7.2,8.2)*500;q.pl=mix(.9,.08,v);q.bead=v>0&&v<.985;b=camx(camx(Sy,All,es(u,.8,2.2)),Fr,es(u,2.4,3.4)-es(u,5,6));ti=v<1?'Inject while withdrawing':'Canal filled';cap=v<.4?'':v<1?'Paste reaches the fracture':'Paste in the canal'}
+ if(s===5){const v=es(u,.4,4.4);q.nail=mix(-60,1557,v);q.g=.735+.3*es((q.nail-820)/560,0,1);q.lock=seg(u,4.6,7.6);b=camx(All,Fr,es(u,1.2,2.2)-es(u,3.4,4.4));ti=u<4.5?'The nail goes in':'Locked. The nail carries the load';cap=q.g<.9?'The nail displaces the paste':'Pressed into the crevices'}
+ if(s===6){q.nail=1557;q.lock=1;q.g=1.04;const m=seg(u,1.2,12.5);q.k=u<1.2?-.2:m>=.64?1.3:tF.q(ez(m/.64));q.cov=seg(u,7.2,13.5);b=camx(All,Re,es(u,.4,2.4));ti=m<.05?'After surgery':m<.97?'Over the months that follow':'New bone over the nail';cap=m<.05?'OsteoCrete around the nail':m<.6?'Resorbs, bone follows':m<.97?'Bone grows over the nail':'New bone';q.m=m}
+ if(s===1){const v=es(u,1,3.4),w=es(u,3.5,4.4);q.wire=es(u,.05,.85)*(1-es(u,4.2,4.7));q.rx=u<1?-60:w>0?1640-w*2400:mix(-60,1640,v);q.rm=w>0?2000:Math.max(0,q.rx-8);q.cut=v>.03&&v<.99;q.bl=es(u,2.6,7.2);q.siz=es(u,4.3,4.9)*(1-es(u,5.6,6.1));b=camx(camx(Fr,All,es(u,0,.9)),Fr,es(u,5.2,6.3));ti=u<1?'Guide wire across the fracture':u<4.3?'Ream the canal':u<5.7?'The canal is sized':'Bleeding bone at the fracture';cap=u<1?'Reduced and aligned':u<3?'Reamer over the wire':u<5.7?'Room for the nail and the OsteoCrete':'Fresh bleeding bone to heal from'}
+ if(s>2)q.bl=s<6?1:1-es(u,.2,1.2);
+ const la=s===3?(por?1:0):s===4?es(u,1,1.8):es(t,.4,1);view(mk(b),d);Ti(q);lens(...L,f,s===6?58:78,()=>{Ti(q);if(s===6)ions(t,es(u,1.4,2.4)*(1-es(u,10.4,12))*.95,[L[0],L[1]],L[2]*.92,por?13:14,12)},la,por?'':'');
+ if(cap&&la>0){if(por){const w=cap.split(' '),h=Math.ceil(w.length/2);tx(w.slice(0,h).join(' '),L[0],L[1]+L[2]+32,21,'center','#F4E6B8',la);tx(w.slice(h).join(' '),L[0],L[1]+L[2]+58,21,'center','#F4E6B8',la)}else tx(cap,L[0]-L[2]-26,L[1]-L[2]*.62,24,'right','#F4E6B8',la)}
+ tx(ti,X,Y,por?28:32,'left','#fff');if(s===0&&!por)tx('Proximal',26,H*.7-118,20,'left','#cfc7b4',1-seg(u,.8,1.4));};
+
+/* ---------- 4. OsteoRod: empty canal to bone ---------- */
+const rF=Field('r_'),RX=236;
+/* magnesium drifting out of the whole rod into the cortex */
+const flow=(t,a,x0,x1)=>{if(a<=0)return;ION.slice(0,22).forEach(([p,q,v],i)=>{const u=(p+t*.24*v)%1,x=mix(x0,x1,(i*.618+.07)%1)+Math.sin(t*.7+i)*8,s=i%2?1:-1,y=230+s*(20+u*62),r=10;C.globalAlpha=Math.sin(u*3.14)*a;C.fillStyle='rgba(16,13,6,.92)';C.beginPath();C.arc(x,y,r,0,7);C.fill();C.strokeStyle='#F1DC9C';C.lineWidth=1.3;C.stroke();C.save();C.translate(x,y);if(V.r)C.rotate(-Math.PI/2);C.fillStyle='#F1DC9C';C.font='700 10px Arial';C.textAlign='center';C.fillText('Mg',0,3.4);C.restore()});C.globalAlpha=1};
+const Ro=(q,lz)=>{world(()=>{im('t_fib',0,352);if(q.rm!=null){im('r_pre',0,30);if(q.rm>0){C.save();C.beginPath();C.rect(0,0,q.rm,520);C.clip();im('r_tib',0,30);C.restore()}}else im('r_tib',0,30);im('r_heal',0,30,q.heal);
+  if(q.nail!=null){const x1=q.nail,x0=x1-1432,n=44,g=C.createLinearGradient(0,230-n/2,0,230+n/2);g.addColorStop(0,'#3d454c');g.addColorStop(.22,'#c9d1d6');g.addColorStop(.38,'#ffffff');g.addColorStop(.62,'#9aa5ad');g.addColorStop(1,'#2c3238');C.fillStyle='rgba(0,0,0,.35)';C.fillRect(x0,230-n/2+4,x1-x0-20,n);C.fillStyle=g;C.beginPath();C.moveTo(x0,230-n/2);C.lineTo(x1-34,230-n/2);C.quadraticCurveTo(x1,230-n/2+4,x1,230);C.quadraticCurveTo(x1,230+n/2-4,x1-34,230+n/2);C.lineTo(x0,230+n/2);C.fill();[70,140,1330,1385].forEach(h=>{C.fillStyle='#15191c';C.beginPath();C.ellipse(x0+h,230,9,12,0,0,7);C.fill()});
+   [[195,68,392],[265,104,356],[1455,158,304],[1510,154,306]].forEach(([x,a,b],i)=>screw([x,a],[x,b],17,1-seg(q.out,i*.2,.4+i*.2)))}
+  if(q.bl>0)bleed(q.t,q.bl,WEEP2);if(q.siz>0)sized(q.siz,74,1600);if(q.wire>0)metal([[-900,230],[mix(-60,1570,q.wire),230]],7);if(q.rx!=null)reamer(q.rx,q.t,q.cut);
+  if(q.rod!=null&&ok('r_rod')){const x=RX+q.rod;const sh=1-cl((q.m||0)*5);if(sh>0){C.fillStyle=`rgba(0,0,0,${.34*sh})`;C.fillRect(x+10,238,1340,34)}if(q.k<-.1)C.drawImage(IM.r_rod,x,190);}
+  if(q.rod===0&&q.k>=-.1){C.save();C.beginPath();C.rect(RX,140,1364,180);C.clip();const f=rF.get(1.3,q.k);if(f)C.drawImage(f,RX,140);C.restore()}
+  if(!lz&&q.ion>0)flow(q.t,q.ion,q.ix[0],q.ix[1])})};
+const reamer=(x,t,cut)=>{const D=70,g=C.createLinearGradient(0,-D/2,0,D/2);g.addColorStop(0,'#454e55');g.addColorStop(.3,'#f4f7f8');g.addColorStop(.6,'#98a3ab');g.addColorStop(1,'#272d32');C.save();C.translate(x,230);
+ metal([[-2400,0],[-90,0]],22);C.strokeStyle='rgba(40,48,54,.5)';C.lineWidth=3;for(let i=0;i<60;i++){const k=-100-((i*16+t*60)%960);C.beginPath();C.moveTo(k,-10);C.lineTo(k-7,10);C.stroke()}
+ C.beginPath();C.moveTo(-96,-12);C.lineTo(-78,-D/2);C.lineTo(-26,-D/2);C.quadraticCurveTo(-4,-D*.34,0,0);C.quadraticCurveTo(-4,D*.34,-26,D/2);C.lineTo(-78,D/2);C.lineTo(-96,12);C.closePath();C.fillStyle=g;C.fill();C.save();C.clip();for(let i=-1;i<5;i++){const y=-D/2+((i*D/3+t*210)%(D*1.34))-8;C.strokeStyle='rgba(18,22,26,.85)';C.lineWidth=8;C.beginPath();C.moveTo(-100,y-10);C.quadraticCurveTo(-46,y+4,4,y+20);C.stroke();C.strokeStyle='rgba(255,255,255,.75)';C.lineWidth=2;C.beginPath();C.moveTo(-100,y-4);C.quadraticCurveTo(-46,y+10,4,y+26);C.stroke()}C.restore();
+ if(cut)for(let i=0;i<26;i++){const u=(i*.137+t*1.7)%1;C.globalAlpha=1-u;C.fillStyle=['#8c3a24','#e6c491','#b8764e'][i%3];C.beginPath();C.arc(-70-u*190-(i%5)*9,Math.sin(i*7.1)*(31-u*8),2+i%4*.9,0,7);C.fill()}C.globalAlpha=1;C.restore()};
+/* gold lines along a canal that has been reamed to size */
+const sized=(a,x0,x1)=>{C.save();C.globalAlpha=a;C.strokeStyle='#FFD75E';C.lineWidth=5;C.shadowColor='#FFB52E';C.shadowBlur=16*Z;[195,265].forEach(y=>{C.beginPath();C.moveTo(x0,y);C.lineTo(x1,y);C.stroke()});C.lineWidth=4;[mix(x0,x1,.22),mix(x0,x1,.8)].forEach(x=>{C.beginPath();C.moveTo(x,204);C.lineTo(x,256);C.moveTo(x-8,212);C.lineTo(x,202);C.lineTo(x+8,212);C.moveTo(x-8,248);C.lineTo(x,258);C.lineTo(x+8,248);C.stroke()});C.restore()};
+/* the product name, big and gold */
+const brand=(sub,a=1,x=por?24:30,y=por?H-58:70,al='left')=>{if(a<=0)return;const z=por?58:74;C.save();C.globalAlpha=cl(a);C.textAlign=al;C.font=`700 ${z}px Arial,sans-serif`;C.lineJoin='round';C.lineWidth=12;C.strokeStyle='rgba(0,0,0,.8)';C.strokeText('OsteoRod',x,y);const w=C.measureText('OsteoRod').width,x0=al==='left'?x:al==='right'?x-w:x-w/2,g=C.createLinearGradient(x0,y-z*.75,x0+w*.25,y+4);g.addColorStop(0,'#FFF6D2');g.addColorStop(.5,'#F0D780');g.addColorStop(1,'#D5B863');C.shadowColor='rgba(241,220,156,.55)';C.shadowBlur=22*Z;C.fillStyle=g;C.fillText('OsteoRod',x,y);C.shadowBlur=0;C.font=`700 ${z*.32}px Arial,sans-serif`;C.textAlign='left';C.fillText('\u2122',x0+w+4,y-z*.42);C.restore();if(sub)tx(sub,x,y+(por?32:36),por?24:26,al,'#fff',a)};
+const moldIt=u=>{drape();const s=Math.min(H/600,W/(por?800:1180)),X=W/2-(por?375:(u>3.5?mix(375,470,es(u,3.5,4.5)):375))*s,Y=H*(por?.5:.54)-235*s;C.save();C.translate(X,Y);C.scale(s,s);
+ C.save();C.shadowColor='rgba(0,0,10,.6)';C.shadowBlur=40*Z;C.shadowOffsetY=22*Z;im('md_base',0,0);C.restore();
+ const put=es(u,.1,.9),dn=es(u,1,1.8),up=es(u,3.3,3.9),out=es(u,3.8,4.8),cured=u>1.9;
+ const rod=(lift,a,k,soft)=>{C.save();C.globalAlpha=a;C.translate(365+lift*(por?10:250),208-lift*(por?250:20));C.rotate(-.527*(1-(por?1:0)*lift)+(por?0:0));C.scale(.384*k,.384*k*(soft?1.12:1));if(lift>0||a<1){C.shadowColor='rgba(0,0,10,.55)';C.shadowBlur=26*Z;C.shadowOffsetY=22*Z*lift+8}if(ok('r_rod'))C.drawImage(IM.r_rod,-682,-40);C.restore()};
+ if(u<1.85)rod((1-put)*.5,Math.min(1,put*2),1,1);else rod(out,1,mix(1,por?1.28:1.45,out),0);
+ const g=(1-dn)+up,al=Math.min(1,es(u,.5,.9))*(1-es(u,3.7,4.1));if(al>0){if(dn>=.98&&up<=.02)im('md_closed',6,-3.5);else im('md_top',103+(up>0?-40*up:0),8-g*190,al)}
+ C.restore();
+ const a=es(u,1.8,2.1)*(1-es(u,3.2,3.5));if(a>0){const R=por?66:78,cx=por?W*.84:W*.86,cy=por?H*.17:H*.34,v=seg(u,1.9,3.1);C.save();C.globalAlpha=a;C.fillStyle='rgba(6,14,28,.82)';C.beginPath();C.arc(cx,cy,R+12,0,7);C.fill();C.lineWidth=9;C.strokeStyle='rgba(241,220,156,.25)';C.beginPath();C.arc(cx,cy,R,0,7);C.stroke();C.strokeStyle='#F1DC9C';C.beginPath();C.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+TAU*v);C.stroke();C.restore();tx(Math.round(30*v)+'',cx,cy+12,48,'center','#fff',a);tx('minutes',cx,cy+38,19,'center','#F4E6B8',a)}
+ brand(u<1?'Putty into the mold':u<1.8?'Close the mold':u<3.3?'Cure':'A solid 13 mm magnesium rod',1,por?W/2:34,por?H-58:72,por?'center':'left')};
+const F4=(t,s,T)=>{const u=t-T[s];if(s===2){mixPutty(u*2.05);tx('30-second mix',por?W/2:W-34,por?84:52,por?24:30,por?'center':'right','#F4E6B8',es(u,1.4,1.9));return}if(s===3){moldIt(u);return}
+ bg();const X=por?24:30,Y=por?40:46,mk=a=>{a.r=por?1:0;return a},d=por?[0,56,W*.56,H-76]:[0,H*.3,W,H*.7],L=por?[W*.775,H*.34,W*.2]:s===5?[W*.8,H*.315,H*.285]:[W*.815,H*.29,H*.255];
+ const All=[0,10,2000,460],Cn=por?[560,10,760,460]:[540,112,900,236],In=[-520,10,2560,460],Re=por?[620,10,720,460]:[590,118,820,222],q={t,k:-.2,heal:0,rod:null,ion:0,ix:[620,1380]};let b=All,f=[1000,230],r=62,cap='',ti='',flu=0,la=1;
+ if(s===0){q.nail=1557-ez(seg(u,1.5,3.1))*2300;q.out=seg(u,.35,1.5);q.rm=0;b=camx(All,In,es(u,1.2,2));ti=u<1.5?'Locking screws out':'Nail out';la=0}
+ if(s===1){const v=es(u,.75,2.4),w=es(u,2.5,3.2);q.wire=es(u,.05,.65)*(1-es(u,3.1,3.5));q.rx=u<.75?-60:w>0?1598-w*2300:mix(-60,1598,v);q.rm=w>0?2000:Math.max(0,q.rx-6);q.cut=v>.03&&v<.99;q.siz=es(u,3.1,3.5)*(1-es(u,4.1,4.5));q.bl=es(u,2.2,5);b=camx(camx(In,All,es(u,0,.9)),Cn,es(u,3.9,4.8));ti=u<.75?'Guide wire':u<3.1?'Ream the canal':u<4.3?'The canal is sized':'Bleeding bone';cap=u<3.1?'Opened to 13 mm or greater':u<4.3?'Room for the 13 mm rod':'Fresh bleeding bone to heal from';f=[1000,230];r=84;la=es(u,.2,.6)}
+ if(s===4){const v=es(u,.25,3);q.bl=1;q.rod=mix(-1700,0,v);b=camx(In,All,es(u,1.6,3));ti=u<3?'The rod goes in':'Seated in the canal';f=[1120,230];r=84;flu=1;la=es(u,1.5,2.1);cap=u<3?'Seated under fluoroscopy':'Radiopaque on fluoroscopy'}
+ if(s===5){q.rod=0;q.bl=1-es(u,.2,1.2);const m=seg(u,1,9.6);q.k=u<1?-.2:m>=1?1.3:m<.88?rF.q(ez(m/.88)*.993):mix(rF.q(.993),1.25,(m-.88)/.12);q.m=m;q.heal=es(m,.45,1);q.ion=es(u,.8,1.8)*(1-es(u,8.2,9.6));b=camx(camx(All,Re,es(u,.2,1.8)),All,es(u,10.2,11.9));ti=m<.04?'Magnesium in contact with bone':m<.97?'Over the months that follow':'New bone in the canal';cap=m<.04?'OsteoRod in the canal':m<.5?'Magnesium released':m<.97?'Resorbs from the edge, bone follows':'New bone'}
+ view(mk(b),d);Ro(q);lens(...L,f,r,()=>{Ro(q,1);if(s===5)ions(t,q.ion*.95,[L[0],L[1]],L[2]*.92,por?14:16,20);if(flu){C.setTransform(Z,0,0,Z,0,0);C.globalCompositeOperation='saturation';C.fillStyle='#808080';C.fillRect(L[0]-L[2],L[1]-L[2],2*L[2],2*L[2]);C.globalCompositeOperation='multiply';C.fillStyle='#c6d3d1';C.fillRect(L[0]-L[2],L[1]-L[2],2*L[2],2*L[2]);C.globalCompositeOperation='source-over'}},la);
+ if(cap&&la>0){if(por){const w=cap.split(' '),n=w.length<3?2:Math.ceil(w.length/(w.length>4?3:2));for(let i=0;i*n<w.length;i++)tx(w.slice(i*n,i*n+n).join(' '),L[0],L[1]+L[2]+32+i*26,21,'center','#F4E6B8',la)}else tx(cap,L[0]-L[2]-26,L[1]-L[2]*.62,24,'right','#F4E6B8',la)}
+ if(s>3)brand(ti,1,por?W*.955:30,por?H-58:70,por?'right':'left');else tx(ti,X,Y,por?28:32,'left','#fff')};
+
+/* ---------- TTC nail to bone: lateral hindfoot in section ---------- */
+const hF=Field('h_'),HW=[...Array(90)].map((_,i)=>({x:118+hs(i+.31)*846,top:i%2,r:2+hs(i+.52)**2*5.5,d:hs(i+.83)*.55}));
+/* the nail axis runs up the page. inside(): draw with x along the canal from the plantar entry, y across it, centre 230 */
+const inside=fn=>{C.save();C.transform(0,-1,1,0,270,1300);fn();C.restore()};
+const endScrew=(x,y,p)=>{if(p<=0)return;const z=1+(1-p)*1.6;C.save();C.globalAlpha=cl(p*2.2);C.translate(x+(1-p)*46,y+(1-p)*30);C.scale(z,z);C.shadowColor='rgba(0,0,0,.7)';C.shadowBlur=(6+26*(1-p))*Z;C.shadowOffsetX=10*(1-p)*Z;C.shadowOffsetY=14*(1-p)*Z;const g=C.createRadialGradient(-5,-6,2,0,0,18);g.addColorStop(0,'#fff');g.addColorStop(.5,'#aab4bb');g.addColorStop(1,'#3b434a');C.fillStyle=g;C.beginPath();C.arc(0,0,16.5,0,7);C.fill();C.shadowColor='transparent';C.fillStyle='#22282d';C.beginPath();for(let k=0;k<6;k++)C.lineTo(Math.cos(k*1.047+p*7)*7.6,Math.sin(k*1.047+p*7)*7.6);C.fill();C.restore()};
+const Hi=(q,lz)=>{world(()=>{im('h_out',0,0);
+  if(q.rm!=null){im('h_pre',0,0);if(q.rm>0){C.save();C.beginPath();C.rect(0,1300-q.rm,1400,1500);C.clip();im('h_ream',0,0);C.restore()}}else im('h_ream',0,0);im('h_heal',0,0,q.heal);
+  if(q.nail!=null)inside(()=>{C.translate(q.nail,0);const x0=112,x1=966,n=55,g=C.createLinearGradient(0,230-n/2,0,230+n/2);g.addColorStop(0,'#3d454c');g.addColorStop(.22,'#c9d1d6');g.addColorStop(.38,'#ffffff');g.addColorStop(.62,'#9aa5ad');g.addColorStop(1,'#2c3238');C.fillStyle='rgba(0,0,0,.35)';C.fillRect(x0,230-n/2-4,x1-x0-20,n);C.fillStyle=g;C.beginPath();C.moveTo(x0,230-n/2);C.lineTo(x1-40,230-n/2);C.quadraticCurveTo(x1,230-n/2+5,x1,230);C.quadraticCurveTo(x1,230+n/2-5,x1-40,230+n/2);C.lineTo(x0,230+n/2);C.fill();
+   [892,824,348].forEach(x=>{C.fillStyle='#15191c';C.beginPath();C.ellipse(x,230,17,14,0,0,7);C.fill()});C.fillStyle='#15191c';C.beginPath();C.ellipse(187,230,15,11,0,0,7);C.fill();C.fillStyle='rgba(20,24,28,.55)';C.fillRect(x0,230-11,16,22);
+   if(q.ext){metal([[-1500,230],[x0+6,230]],22)}});
+  if(q.scr!=null){[[500,408],[500,476],[500,952]].forEach(([x,y],i)=>endScrew(x,y,1-seg(q.scr,i*.2,.36+i*.2)));const p=1-seg(q.scr,.6,1);if(p>0)screw([206,1128],[742,1098],21,p)}
+  if(q.bl>0)inside(()=>bleed(q.t,q.bl,HW));if(q.siz>0)inside(()=>sized(q.siz,116,950));
+  if(q.wire>0)inside(()=>metal([[-1500,230],[mix(40,1040,q.wire),230]],7));if(q.rx!=null&&q.rx>20)inside(()=>reamer(q.rx,q.t,q.cut));
+  if(q.rod!=null&&ok('h_rod')){const y=352+q.rod;if(q.k<-.1){if(q.push)inside(()=>metal([[-1500,230],[150-q.rod,230]],20));C.save();C.shadowColor='rgba(0,0,0,.55)';C.shadowBlur=12*Z;C.shadowOffsetX=6*Z;C.drawImage(IM.h_rod,460,y);C.restore()}else{const f=hF.get(1.3,q.k);if(f)C.drawImage(f,440,352)}}
+  if(!lz&&q.ion>0)ION.slice(0,22).forEach(([p,w,v],i)=>{const u=(p+q.t*.24*v)%1,y=mix(400,1120,(i*.618+.07)%1)+Math.sin(q.t*.7+i)*8,x=500+(i%2?1:-1)*(22+u*62);C.globalAlpha=Math.sin(u*3.14)*q.ion;C.fillStyle='rgba(16,13,6,.92)';C.beginPath();C.arc(x,y,12,0,7);C.fill();C.strokeStyle='#F1DC9C';C.lineWidth=1.5;C.stroke();C.fillStyle='#F1DC9C';C.font='700 12px Arial';C.textAlign='center';C.fillText('Mg',x,y+4);C.globalAlpha=1})})};
+const fluoro=L=>{C.save();C.beginPath();C.arc(L[0],L[1],L[2]-2,0,7);C.clip();C.globalCompositeOperation='saturation';C.fillStyle='#808080';C.fillRect(L[0]-L[2],L[1]-L[2],2*L[2],2*L[2]);C.globalCompositeOperation='multiply';C.fillStyle='#c6d3d1';C.fillRect(L[0]-L[2],L[1]-L[2],2*L[2],2*L[2]);C.restore()};
+const F5=(t,s,T)=>{const u=t-T[s];if(s===3){mixPutty(u*2.05);tx('30-second mix',por?W/2:W-34,por?84:52,por?24:30,por?'center':'right','#F4E6B8',es(u,1.4,1.9));return}if(s===4){moldIt(u);return}
+ bg();const d=por?[0,H*.05,W*.84,H*.86]:[W*.02,0,W*.62,H],L=por?[W*.79,H*.27,W*.185]:[W*.815,H*.43,H*.345];
+ const All=[140,290,1260,1000],An_=por?[200,640,620,620]:[130,600,1000,660],Dn=[60,420,1200,1400],q={t,k:-.2,heal:0,rod:null,ion:0};let b=All,f=[500,960],r=120,cap='',ti='',flu=0,la=1;
+ if(s===0){q.nail=0;q.scr=0;q.rm=0;b=camx(All,An_,es(u,.6,2.6));ti='TTC nail in place';cap='Ankle and subtalar joints fused';la=es(u,1.8,2.4)}
+ if(s===1){q.rm=0;q.scr=seg(u,.2,2.3);const v=es(u,2.5,4.7);q.nail=-v*1500;q.ext=u>2.2;b=camx(camx(An_,Dn,es(u,1.9,3)),All,es(u,4.5,5.2));ti=u<2.4?'Locking screws out':'Nail out';la=u<2.4?1-es(u,2,2.4):0;cap='Screws back out';f=[430,1060];r=190}
+ if(s===2){const v=es(u,.85,2.7),w=es(u,2.8,3.5);q.wire=es(u,.05,.75)*(1-es(u,3.4,3.8));q.rx=u<.85?0:w>0?968-w*1500:mix(30,968,v);q.rm=w>0?2000:Math.max(0,q.rx-6);q.cut=v>.03&&v<.99;q.siz=es(u,3.4,3.8)*(1-es(u,4.5,4.9));q.bl=es(u,2.6,5.5);b=camx(All,An_,es(u,4.2,5.2));ti=u<.85?'Guide wire':u<3.4?'Debride and ream':u<4.7?'The canal is sized':'Bleeding bone';cap=u<3.4?'Opened to 13 mm or greater':u<4.7?'Room for the 13 mm rod':'Fresh bleeding bone to heal from';la=es(u,.2,.6)}
+ if(s===5){const v=es(u,.3,3.1);q.bl=1;q.push=u<3.9;q.rod=(1-v)*1350+(q.push?0:0);b=camx(Dn,All,es(u,1.6,3.1));ti=u<3.1?'The rod goes in':'Seated across both joints';flu=1;la=es(u,1.5,2.1);f=[500,940];r=150;cap=u<3.1?'Seated under fluoroscopy':'Radiopaque on fluoroscopy'}
+ if(s===6){q.rod=0;q.bl=1-es(u,.2,1.2);const m=seg(u,1,10.4);q.k=u<1?-.2:m>=1?1.3:m<.88?hF.q(ez(m/.88)*.993):mix(hF.q(.993),1.25,(m-.88)/.12);q.m=m;q.heal=es(m,.45,1);q.ion=es(u,.8,1.8)*(1-es(u,9,10.4));b=camx(camx(All,An_,es(u,.2,1.8)),All,es(u,11,12.8));f=[500,960];r=96;ti=m<.04?'Magnesium in contact with bone':m<.97?'Over the months that follow':'New bone through the hindfoot';cap=m<.04?'OsteoRod in the canal':m<.5?'Magnesium released':m<.97?'Resorbs from the edge, bone follows':'New bone'}
+ view(b,d);V.nf=1;Hi(q);lens(...L,f,r,()=>{Hi(q,1);if(s===6)ions(t,q.ion*.95,[L[0],L[1]],L[2]*.92,por?13:17,20)},la,'');if(flu&&la>.9)fluoro(L);
+ if(cap&&la>0){const w=cap.split(' '),n=por?(w.length<3?2:Math.ceil(w.length/(w.length>4?3:2))):99;for(let i=0;i*n<w.length;i++)tx(w.slice(i*n,i*n+n).join(' '),L[0],L[1]+L[2]+(por?32:40)+i*26,por?21:25,'center','#F4E6B8',la)}
+ if(s===0){const a=seg(u,2.5,3)*(1-seg(u,4.3,4.6)),X=por?14:26;lab('Tibia',X,H*(por?.3:.28),440,700,a);lab('Talus',X,H*(por?.44:.5),420,950,a);lab('Calcaneus',X,H*(por?.9:.9),300,1150,a)}
+ if(s>4)brand(ti,1,por?W*.955:30,por?H-58:70,por?'right':'left');else tx(ti,por?24:30,por?40:46,por?28:32,'left','#fff')};
+
+/* ---------- magnesium beside calcium ---------- */
+const mF=Field('c_'),yF=Field('y_'),SW=[[[-30,350],[664,350],44]],SI=isles(SW,[350,350,215]);
+const F6=(t,s,T)=>{const u=t-T[s];bg();const R=por?Math.min(W*.232,H*.34):H*.385,Y=por?H*.46:H*.5,XX=por?[W*.255,W*.745]:[W*.29,W*.71],m=s<3?0:s>3?1:seg(u,.2,6.6),g=s>0?1.06:es(u,.3,2.6)*1.06,drv=s>0?1:seg(u,1.7,3.4);
+ XX.forEach((X,i)=>{const mg=i===1;C.save();C.beginPath();C.arc(X,Y,R,0,7);C.clip();const b=[40,40,620,620];b.r=0;view(b,[X-R,Y-R,2*R,2*R]);
+  world(()=>{im('c_host',0,0);const F=mg?mF:yF,k=m<=0?-.2:m>=1?(mg?1.3:F.q(.9)):F.q(ez(m)*(mg?.995:.9)),f=F.get(g,k);if(f)C.drawImage(f,120,120);
+   const sc=()=>SW.forEach(([a,c,d])=>screw(a,c,d,drv,0));over(sc,SI,mg?(s<3?0:s===3?seg(u,4.2,9.4):seg(u+5.6,4.2,9.4)):0);
+   if(s>=1&&s<4){const a=es(s===1?u:9,.2,1)*(1-es(s===3?u:0,5.6,6.8))*(.65+.35*Math.sin(t*4));C.globalAlpha=a;if(mg){C.strokeStyle='#FFD75E';C.shadowColor='#FFB52E';C.shadowBlur=26*Z;C.lineWidth=7;C.beginPath();C.arc(350,350,203*(1-.9*ez(m)),0,7);C.stroke()}else{C.strokeStyle='#0c0806';C.lineWidth=9;C.setLineDash([46,17,24,12]);C.beginPath();C.arc(350,350,205,0,7);C.stroke();C.setLineDash([])}C.globalAlpha=1;C.shadowBlur=0}});
+  if(mg&&s>=2&&s<4)ions(t,es(s===2?u:9,.1,.9)*(1-es(s===3?u:0,5.6,6.8)),[X,Y],R*.98,por?13:17,26);C.restore();
+  C.save();C.strokeStyle=mg?'#D5B863':'#7d776a';C.lineWidth=5;if(mg){C.shadowColor='rgba(213,184,99,.55)';C.shadowBlur=30*Z}C.beginPath();C.arc(X,Y,R,0,7);C.stroke();C.restore();
+  tx(mg?'Mg OsteoCrete':'Calcium materials',X,Y-R-(por?16:20),por?27:31,'center',mg?'#F1DC9C':'#d8d3c6');
+  const c=(mg?['Fills the void','Bonds to bone and screw','Magnesium released','Bone forms from the outside in','Bone bridges the void and the screw']:['Porous scaffold fills the void','Sits in the void. No bond','No magnesium','Loses density as it dissolves','Gaps or residual ceramic'])[s].split(' ');const n=por&&c.length>3?Math.ceil(c.length/2):99;for(let j=0;j*n<c.length;j++)tx(c.slice(j*n,j*n+n).join(' '),X,Y+R+(por?32:38)+j*27,por?22:26,'center',mg?'#fff':'#c9c3b4',es(u,.15,.6))})};
+/* ---------- player ---------- */
+const make=(id,names,T,caps,fn,poster)=>{const box=$(id);if(!box)return null;const cv=box.querySelector('canvas'),sim=box.querySelector('.sim'),hv=box.querySelector('.hud b'),cp=box.querySelector('.hud p'),pb=box.querySelector('.prog i'),bt=[...box.querySelectorAll('.sb')],pl=box.querySelector('.fplay'),re=box.querySelector('.fre'),sc=box.querySelector('.fscrub'),bg_=box.querySelector('.fbig'),fs=box.querySelector('.fs'),au=box.querySelector('audio');let fixed=0;
+ const seek=()=>{try{if(au&&Math.abs(au.currentTime-t)>.16)au.currentTime=Math.min(t,(au.duration||1e9)-.05)}catch(e){}},hush=()=>{if(au&&!au.paused)au.pause()},sing=()=>{if(!au||!SND.on)return;seek();const p=au.play();if(p)p.catch(()=>{})};
+ if(au)au.addEventListener('loadedmetadata',()=>{if(raf)seek()});SND.hear(v=>{if(v&&raf)sing();else hush()});
+ let t=poster,last=null,raf=0,s0=-1,on=false;const E=T[T.length-1];
+ const st=()=>{let s=0;for(let i=0;i<names.length;i++)if(t>=T[i])s=i;return s};
+ const draw=()=>{const cw=cv.clientWidth,ch=cv.clientHeight;if(!cw||!ch)return;const d=Math.min(2,devicePixelRatio||1),w=Math.round(cw*d),h=Math.round(ch*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}C=cv.getContext('2d');por=w/h<1.56;if(por){W=700;H=W*h/w}else{H=560;W=H*w/h;if(W<1240){W=1240;H=W*h/w}}Z=w/W;C.setTransform(Z,0,0,Z,0,0);C.imageSmoothingQuality='high';const s=st();fn(t,s,T);
+  pb.style.width=t/E*100+'%';sc.value=Math.round(t/E*1000);if(s!==s0){s0=s;hv.textContent=names[s];cp.textContent=caps[s];bt.forEach((b,k)=>b.classList.toggle('on',k===s))}pl.textContent=raf?'❚❚ Pause':on&&t>=E-.05?'↺ Play again':'▶ Play'};
+ const tick=n=>{if(last==null)last=n;t+=Math.min(.05,(n-last)/1000);last=n;if(t>=E-.01){t=E-.01;raf=0;draw();return}if(au&&SND.on&&!au.paused&&!au.seeking&&au.readyState>2&&n-fixed>700&&Math.abs(au.currentTime-t)>.14){fixed=n;if(Math.abs(au.currentTime-t)<.6)t=au.currentTime;else seek()}raf=requestAnimationFrame(tick);draw()};
+ const stop=()=>{cancelAnimationFrame(raf);raf=0;hush();draw()},go=()=>{on=true;sim.classList.add('fstarted');if(!raf){last=null;raf=requestAnimationFrame(tick)}sing()},play=()=>{if(!on||t>=E-.05)t=0;go()};
+ bg_.onclick=e=>{e.stopPropagation();play()};pl.onclick=()=>raf?stop():play();re.onclick=()=>{t=0;go()};sc.oninput=()=>{cancelAnimationFrame(raf);raf=0;hush();on=true;sim.classList.add('fstarted');t=Math.min(E-.01,sc.value/1000*E);draw()};sc.addEventListener('keydown',e=>e.stopPropagation());sim.onclick=()=>raf?stop():play();
+ bt.forEach((b,k)=>b.onclick=()=>{t=T[k]+.01;go()});
+ const tog=()=>{const o=box.classList.toggle('big');document.documentElement.classList.toggle('big',o);fs.textContent=o?'Close':'Full screen';draw()};fs.onclick=tog;addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('big'))tog()});
+ const api={vis:false,draw,start(){api.vis=true;if(au&&au.preload==='none'){au.preload='auto';try{au.load()}catch(e){}}draw()},stop(){api.vis=false;cancelAnimationFrame(raf);raf=0;last=null;hush()},snd:()=>au?[au.paused,au.currentTime,au.readyState]:null,set(v){cancelAnimationFrame(raf);raf=0;hush();on=true;sim.classList.add('fstarted');t=v;draw()},get:()=>[t,E],running:()=>!!raf};films.push(api);return api};
+window.FILMS=Object.fromEntries(Object.entries({
+ 'Tibial plateau':make('f1',['The void','Mix','Pack','Drill, fix','Resorb'],[0,7.6,20.4,29.2,39.4,54],['Elevating the depressed articular surface leaves a metaphyseal void.','Powder and solution come together on the back table, then the putty is molded by hand.','The surgeon’s fingers press the putty in until it meets every wall.','Once set, it can be drilled. The hardware goes through it and carries the load.','It resorbs from the edge inward. New bone follows it in and covers the hardware.'],F1,28.4),
+ 'Trimalleolar ankle':make('f2',['Fracture','Mix','Inject','Fix','Resorb'],[0,8.2,17.4,27,36,49.5],['Lateral, medial and posterior malleolar fractures, with a deep metaphyseal void.','The same magnesium, mixed inside the OsteoCrete syringe. Then the cannula attaches.','The cannula carries paste to the bottom of the void and fills it on the way out.','Plate and screws hold the ankle. Screws can pass through the OsteoCrete.','OsteoCrete gives way to new bone, which grows over the plate and screws.'],F2,23.6),
+ 'Tibial shaft':make('f3',['Fracture','Ream','Mix','T-HAN in','Fill','Nail in','Resorb'],[0,6.6,14.8,24,32,40.8,49.4,63.7],['A spiral diaphyseal fracture with cortical gaps and comminution.','It sizes the canal for the nail and the OsteoCrete, and brings bleeding bone to the fracture.','Injectable OsteoCrete, mixed in the large syringe.','The long T-HAN cannula runs the length of the canal. The filled syringe twists on.','Press and pull back. Paste fills the canal distal to proximal.','The nail follows right away and presses paste into the fracture.','As OsteoCrete resorbs, new bone fills in around the nail, then covers it.'],F3,48.8),
+ 'Tibial nail to bone':make('f4',['Nail out','Ream','Mix','Mold','Seat','Resorb'],[0,3.2,8.6,14,19,23.3,35.9],['Locking screws out, then the nail, through its proximal start point.','Opened to 13 mm or greater. Reaming sizes the canal for the rod and brings bleeding bone.','OsteoCrete putty, mixed on the back table in 30 seconds.','The OsteoRod mold shapes it. Closed and cured 30 minutes, it is a 13 mm rod.','Through the proximal start point, to the preferred or maximum depth.','Magnesium releases as the rod resorbs from the edge inward, and new bone follows it in.'],F4,27.7)
+,
+ 'TTC nail to bone':make('f5',['Hardware','Nail out','Ream','Mix','Mold','Seat','Resorb'],[0,4.8,10.2,16.2,21.6,26.6,31.4,45.4],['A healed tibiotalocalcaneal fusion with a retrograde nail and locking screws.','Locking screws out, then the nail, through its plantar start point.','Opened to 13 mm or greater. Reaming sizes the canal for the rod and brings bleeding bone.','OsteoCrete putty, mixed on the back table in 30 seconds.','The OsteoRod mold shapes it. Closed and cured 30 minutes, it is a 13 mm rod.','Through the plantar start point, across the subtalar and ankle joints, under fluoroscopy.','Magnesium releases as the rod resorbs from the edge inward, and new bone follows it in.'],F5,36.5),
+ 'Magnesium and calcium':make('f6',['Fill','Bond','Magnesium','Outside in','Bridged'],[0,4.2,7.8,12,22,27],['Two materials in the same void, around the same screw.','OsteoCrete bonds to bone and metal as it sets. Calcium materials sit in the void.','Magnesium is released around its whole circumference, where it meets bone.','OsteoCrete stays solid at the core while bone moves in from the edge. A porous scaffold thins as it dissolves.','Bone bridges the void and covers the screw. Calcium sulfate can leave ahead of bone; calcium phosphate can remain for years.'],F6,17.5)}).filter(e=>e[1]));
+addEventListener('resize',()=>setTimeout(()=>films.forEach(f=>f.vis&&f.draw()),140));
+})();
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* cover title: OSTEOCRETE TRAUMA burned in by a running spark, then it stays hot and throws embers */
+const mkSiz=(c,sm)=>{const x=c.getContext('2d'),T=c.dataset.t||'OSTEOCRETE TRAUMA',mk=()=>{const k=document.createElement('canvas');return[k,k.getContext('2d')]};let W,H,D,fs,tx,ty,tw,pts=[],P=[],raf=0,t0=0,pt=0,next=0,m,g,l;
+ const size=()=>{const vw=deck0().clientWidth,vh=deck0().clientHeight,ph=vw<640,por=vw<vh;D=Math.min(2,window.devicePixelRatio||1);const pad=sm?(ph?14:vw<1300?30:vw*.028):ph?16:por?30:Math.max(30,vw*.028),room=vw-pad-(ph?92:por?150:vw*.3);x.font='900 100px Arial';fs=sm?(ph?17:por?25:Math.max(23,Math.min(34,vw*.0195))):Math.min(ph?30:por?52:vw*.043,vh*.074,room/x.measureText(T).width*100);x.font=`900 ${fs}px Arial`;tw=x.measureText(T).width;W=Math.min(vw,tw+pad+(sm?40:90));H=fs*3.1;tx=W-pad-tw;ty=sm?(ph?30:por?40:Math.max(34,vh*.052)):ph?fs*1.5:por?fs*1.22:Math.max(fs*1.28,vh*.085);H=ty+fs*1.9;
+  c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';
+  if(!sm){const e=$('apr'),one=!por&&tw>620;e.style.width=tw+'px';e.style.right=pad+(one||por?0:14)+'px';e.style.top=ty+fs*(ph?.42:.3)+'px';e.style.whiteSpace=one?'nowrap':'';e.style.fontSize='20px';e.style.fontSize=(one?Math.min(19,20*tw/e.scrollWidth):ph?13.5:por?19:18)+'px';if(one){e.style.width='auto';e.style.fontSize=Math.min(19,20*tw/(e.style.fontSize='20px',e.getBoundingClientRect().width))+'px'}}
+  const lay=fn=>{const[k,y]=mk();k.width=c.width;k.height=c.height;y.scale(D,D);y.font=`900 ${fs}px Arial`;y.textBaseline='alphabetic';fn(y);return k};
+  m=lay(y=>{y.fillStyle='#fff';y.fillText(T,tx,ty)});
+  g=lay(y=>{y.shadowColor='#ff7a14';y.fillStyle='#ff8a1e';for(const b of[fs*.9,fs*.42,fs*.18]){y.shadowBlur=b*D;y.fillText(T,tx,ty)}});
+  const d=m.getContext('2d').getImageData(0,0,m.width,m.height).data;pts=[];for(let n=0;n<26000&&pts.length<1500;n++){const a=Math.random()*m.width|0,b=Math.random()*m.height|0;if(d[(b*m.width+a)*4+3]>128)pts.push([a/D,b/D])}pts.sort((a,b)=>a[0]-b[0]);const k=mk();k[0].width=c.width;k[0].height=c.height;l=k};
+ const deck0=()=>$('deck'),cl=v=>v<0?0:v>1?1:v;
+ const spark=(a,b,hot)=>{const s=hot?1:.45,u=Math.random()*6.28,v=(hot?70+Math.random()*230:12+Math.random()*34)*fs/50;P.push({x:a,y:b,vx:Math.cos(u)*v*s+(hot?-40:0),vy:hot?Math.sin(u)*v-60:-v,l:0,d:hot?.35+Math.random()*.75:.9+Math.random()*1.3,r:(hot?.8+Math.random()*1.5:.7+Math.random()*1.3)*Math.max(.7,fs/50),h:hot})};
+ const draw=(t,dt)=>{const B0=sm?.25:.45,B1=sm?1.35:2.15,p=cl((t-B0)/(B1-B0)),fx=tx-10+(tw+20)*p,done=t>B1;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+  /* heat behind the letters */
+  x.save();x.globalCompositeOperation='lighter';x.globalAlpha=done?.36+.07*Math.sin(t*2.1)+.035*Math.sin(t*11.7)+.5*Math.exp(-(t-B1)*1.5):.85;if(done)x.drawImage(g,0,0,W,H);else{const e=fs*1.5,n=14,cut=(a,b)=>{const i=Math.max(0,a*D|0),j=Math.min(c.width,b*D|0)-i;if(j>0)x.drawImage(g,i,0,j,c.height,i/D,0,j/D,H)};cut(0,fx-e);for(let i=0;i<n;i++){x.globalAlpha=.85*(1-(i+.5)/n);cut(fx-e+i*e/n*1.35,fx-e+(i+1)*e/n*1.35)}}x.restore();
+  /* the metal: white hot at the spark, cooling to gold */
+  const[k,y]=l;y.setTransform(1,0,0,1,0,0);y.globalCompositeOperation='copy';y.drawImage(m,0,0);y.globalCompositeOperation='source-in';y.setTransform(D,0,0,D,0,0);
+  let q=y.createLinearGradient(0,ty-fs*.74,0,ty+fs*.04);q.addColorStop(0,'#fff6d2');q.addColorStop(.42,'#f3cf6c');q.addColorStop(.56,'#c9922e');q.addColorStop(.78,'#f0b84a');q.addColorStop(1,'#ff9a34');y.fillStyle=q;y.fillRect(0,0,W,H);y.globalCompositeOperation='source-atop';
+  const heat=(a,w,v)=>{const e=y.createLinearGradient(a-w,0,a+w*.12,0);e.addColorStop(0,'rgba(255,110,20,0)');e.addColorStop(.45,`rgba(255,132,30,${.75*v})`);e.addColorStop(.8,`rgba(255,226,140,${.95*v})`);e.addColorStop(.93,`rgba(255,255,255,${v})`);e.addColorStop(1,'rgba(255,255,255,0)');y.fillStyle=e;y.fillRect(a-w,0,w*1.12,H)};
+  const lp=done?((t-B1-1.1)%4.2)/1.5:-1,sx=tx+(tw+fs*5)*lp;if(!done){heat(fx+4,fs*5.5,1)}else{const z=Math.exp(-(t-B1)*1.3);if(z>.03){y.fillStyle=`rgba(255,150,50,${.6*z})`;y.fillRect(0,0,W,H)}if(lp>0&&lp<1)heat(sx,fs*4,.95)}
+  x.save();x.beginPath();x.rect(0,0,done?W:fx,H);x.clip();x.drawImage(k,0,0,W,H);x.restore();
+  /* sparks */
+  if(!done&&p>0){for(let i=0;i<(sm?4:7);i++){const n=pts.filter(a=>Math.abs(a[0]-fx)<fs*.2),a=n.length?n[Math.random()*n.length|0]:[fx,ty-fs*.36];spark(a[0],a[1],1)}}
+  else if(done&&dt){next-=dt;if(next<0){next=(sm?.09:.03)+Math.random()*(sm?.12:.06);const a=pts[Math.random()*pts.length|0];if(a)spark(a[0],a[1],0)}if(lp>0&&lp<1&&sx<tx+tw)for(let i=0;i<2;i++)spark(sx-fs*.2,ty-Math.random()*fs*.7,1)}
+  x.save();x.globalCompositeOperation='lighter';P=P.filter(a=>(a.l+=dt)<a.d);P.forEach(a=>{a.vy+=(a.h?430:-8)*dt;a.vx*=1-1.4*dt;a.x+=a.vx*dt+(a.h?0:Math.sin(a.l*7+a.r*9)*.25);a.y+=a.vy*dt;const u=a.l/a.d;x.globalAlpha=(1-u)*(a.h?1:.85);x.strokeStyle=x.fillStyle=u<.25?'#fff3c4':u<.6?'#ffc24a':'#ff7a1e';if(a.h){x.lineWidth=a.r;x.lineCap='round';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(a.x-a.vx*.028,a.y-a.vy*.028);x.stroke()}else{x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fill()}});
+  if(!done&&p>0){const r=fs*(1.05+.35*Math.random()),h=x.createRadialGradient(fx,ty-fs*.36,0,fx,ty-fs*.36,r);h.addColorStop(0,'rgba(255,255,255,1)');h.addColorStop(.14,'rgba(255,244,200,.95)');h.addColorStop(.4,'rgba(255,160,50,.45)');h.addColorStop(1,'rgba(255,90,10,0)');x.globalAlpha=1;x.fillStyle=h;x.fillRect(fx-r,ty-fs*.36-r,r*2,r*2)}x.restore()};
+ const tick=n=>{const t=(n-t0)/1000,dt=Math.min(.05,(n-pt)/1000);pt=n;draw(t,dt);raf=requestAnimationFrame(tick)},stop=()=>{cancelAnimationFrame(raf);raf=0},start=()=>{size();stop();P=[];if(reduce){draw(60,0);return}t0=pt=performance.now();raf=requestAnimationFrame(tick);if(!sm)setTimeout(()=>{if(raf)sfx.siz()},430)};
+ let w0;addEventListener('resize',()=>{clearTimeout(w0);w0=setTimeout(()=>{if(raf||reduce){size();if(reduce)draw(60,0)}},140)});if(!sm)c.addEventListener('click',start);
+ return{start,stop}},siz=mkSiz($('siz'),0),hdr=mkSiz($('siz2'),1);
+
+/* page sounds: a soft rush of air between pages, a tick on the buttons, a bell for each X-ray */
+const sfx=(()=>{let A=null,live=false,nb=null;const wake=()=>{live=true;if(!SND.on)return;try{A=A||new(window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended')A.resume()}catch(e){}};['pointerdown','touchend','keydown'].forEach(v=>addEventListener(v,wake,{passive:true,capture:true}));
+ const ok=()=>live&&SND.on&&A&&A.state==='running',ring=(f,v,d,w=0)=>{const n=A.currentTime+.01+w,o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(A.destination);o.start(n);o.stop(n+d+.05)};
+ return{air(){if(!ok())return;if(!nb){nb=A.createBuffer(1,A.sampleRate*.6,A.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const n=A.currentTime+.01,s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=nb;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(380,n);f.frequency.exponentialRampToValueAtTime(2300,n+.42);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.09,n+.16);g.gain.exponentialRampToValueAtTime(.0001,n+.5);s.connect(f);f.connect(g);g.connect(A.destination);s.start(n);s.stop(n+.55)},
+ siz(){if(!ok())return;const d=2.1,L=A.sampleRate*d|0,B=A.createBuffer(1,L,A.sampleRate),c=B.getChannelData(0);let p=0;for(let i=0;i<L;i++){const u=i/L;if(Math.random()<.0011)p=1;p*=.9965;c[i]=(Math.random()*2-1)*(.22+.9*p)*Math.min(1,u*14)*Math.pow(1-u,1.1)}const n=A.currentTime+.01,s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=B;f.type='highpass';f.frequency.value=2600;g.gain.value=.1;s.connect(f);f.connect(g);g.connect(A.destination);s.start(n)},
+ tick(){if(ok())ring(1650,.045,.07)},bell(i){if(ok()){const f=[294,349.2,392,440,587.3][i]||440;ring(f,.07,1.5);ring(f*2,.028,1.1);ring(f*3,.012,.7)}},glint(){if(ok())[1174.7,1396.9,1760,2093].forEach((f,i)=>ring(f,.03,1,i*.13))}}})();
+document.querySelectorAll('.fsnd').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();SND.flip();if(SND.on)setTimeout(()=>sfx.tick(),60)}));SND.ui();
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a');if(b&&!b.matches('.fplay,.fbig,.fre,.fsnd,.film .sb'))sfx.tick()});
+const deck=$('deck'),pn=[...document.querySelectorAll('.panel')],by=n=>pn.findIndex(p=>p.dataset.name===n),acts={[by('Home')]:siz};for(const k in window.FILMS||{})acts[by(k)]=window.FILMS[k];let cur=-1;
+pn.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p.dataset.name);b.addEventListener('click',()=>go(i));$('dots').appendChild(b)});
+const go=i=>{i=Math.max(0,Math.min(pn.length-1,i));deck.scrollTo({top:pn[i].offsetTop,behavior:reduce?'auto':'smooth'})};
+$('next').addEventListener('click',()=>go(cur+1>=pn.length?0:cur+1));
+addEventListener('keydown',e=>{if(document.documentElement.classList.contains('big'))return;const k=e.key,b=e.target.closest&&e.target.closest('button,a');if(k===' '&&b)return;if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}});
+const enter=i=>{if(i===cur)return;if(cur>=0){sfx.air();if(pn[i].dataset.name==='Why magnesium')setTimeout(()=>sfx.glint(),420)}if(acts[cur])acts[cur].stop();cur=i;[...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('bar').style.width=(i+1)/pn.length*100+'%';$('next').style.opacity=i===pn.length-1?.4:1;$('brand').style.opacity=i===pn.length-1?0:1;pn.forEach(p=>p.classList.remove('in'));pn[i].classList.add('in');if(acts[i])acts[i].start();if(pn[i].dataset.name==='Home'){hdr.stop();$('siz2').style.opacity=0}else{$('siz2').style.opacity=1;hdr.start()}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enter(pn.indexOf(e.target))}),{root:deck,threshold:.5});pn.forEach(p=>io.observe(p));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur>=0)deck.scrollTop=pn[cur].offsetTop},120)});
+/* on tall phone pages the header steps aside while the page itself is being scrolled */
+deck.addEventListener('scroll',()=>{if(cur<0||pn[cur].dataset.name==='Home')return;$('siz2').style.opacity=deck.scrollTop-pn[cur].offsetTop>26?0:1},{passive:true});
+enter(0);document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(by(b.dataset.go))));
+/* rod in the canal, and the mold at each length */
+const pic=n=>document.querySelector(`#plates img[data-n="${n}"]`);
+{const c=$('cnl'),x=c.getContext('2d');const d=()=>{const w=c.clientWidth,h=c.clientHeight,D=Math.min(2,devicePixelRatio||1);if(!w)return;c.width=w*D;c.height=h*D;const por=h>w*.62,s=por?Math.min(h*D/2000,w*D/420):w*D/2000;x.translate(w*D/2,h*D/2);if(por)x.rotate(Math.PI/2);x.scale(s,s);x.translate(-1000,-250);[['t_fib',0,352],['r_tib',0,30],['r_rod',236,190]].forEach(([n,a,b])=>{const m=pic(n);if(m&&m.complete&&m.naturalWidth)x.drawImage(m,a,b)})};['t_fib','r_tib','r_rod'].forEach(n=>pic(n).addEventListener('load',d));addEventListener('resize',d);d();new ResizeObserver(d).observe(c)}
+{const c=$('mld'),x=c.getContext('2d');let L=220,cur=220,raf=0;const V={220:['30 cc','None'],160:['20 cc','Short, black'],110:['15 cc','Long, blue']};
+ const d=()=>{const w=c.clientWidth,h=c.clientHeight,D=Math.min(2,devicePixelRatio||1);if(!w)return;c.width=w*D;c.height=h*D;const m=pic('md_base'),r=pic('r_rod');if(!m.naturalWidth||!r.naturalWidth)return;const s=Math.min(w*D/m.naturalWidth,h*D/m.naturalHeight);x.translate((w*D-m.naturalWidth*s)/2,(h*D-m.naturalHeight*s)/2);x.scale(s,s);x.drawImage(m,0,0);
+  x.translate(365,208);x.rotate(-.527);x.scale(.384,.384);const full=1364,len=full*cur/220,x0=-682;x.drawImage(r,0,0,len/2,80,x0,-40,len/2,80);x.drawImage(r,full-len/2,0,len/2,80,x0+len/2,-40,len/2,80);
+  if(cur<219){const a=x0+len+4,e=x0+full,blue=cur<135,g=x.createLinearGradient(0,-34,0,34);(blue?['#5b78ff','#1f3df0','#0b1c8c']:['#6a6f74','#2a2d30','#0c0d0e']).forEach((k,i)=>g.addColorStop(i/2,k));x.fillStyle=g;x.beginPath();x.roundRect(a,-32,e-a,64,[30,4,4,30]);x.fill()}};
+ const run=()=>{cur+=(L-cur)*.16;if(Math.abs(L-cur)<.4)cur=L;d();raf=cur===L?0:requestAnimationFrame(run)};
+ document.querySelectorAll('.pk button').forEach(b=>b.addEventListener('click',()=>{L=+b.dataset.l;document.querySelectorAll('.pk button').forEach(k=>k.classList.toggle('on',k===b));$('rV').textContent=V[L][0];$('rL').textContent=L+' mm';$('rP').textContent=V[L][1];if(!raf)raf=requestAnimationFrame(run)}));
+ ['md_base','r_rod'].forEach(n=>pic(n).addEventListener('load',d));new ResizeObserver(d).observe(c)}
+
+}
+
+</script>
+</body>
+</html>
